@@ -34,6 +34,7 @@ return [
     'pokja2' => [
         'script_url' => env('SHEETS_POKJA2_SCRIPT_URL'),
         'spreadsheet_url' => env('SHEETS_POKJA2_SPREADSHEET_URL'),
+        'trigger_token' => env('SHEETS_POKJA2_TRIGGER_TOKEN'),
     ],
 
     'pokja3' => [
@@ -49,6 +50,7 @@ return [
     'bidang_umum' => [
         'script_url' => env('SHEETS_BIDANG_UMUM_SCRIPT_URL'),
         'spreadsheet_url' => env('SHEETS_BIDANG_UMUM_SPREADSHEET_URL'),
+        'trigger_token' => env('SHEETS_BIDANG_UMUM_TRIGGER_TOKEN'),
     ],
 
     'export_api' => [

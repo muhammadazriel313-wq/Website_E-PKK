@@ -223,6 +223,7 @@
             background: #94a3b8;
         }
     </style>
+  @include('backend.includes.pokja4_pastel_table_css')
 </head>
 
 <body>

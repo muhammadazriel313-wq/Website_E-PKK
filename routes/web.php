@@ -507,6 +507,9 @@ Route::middleware(['auth:web,pengguna', 'prevent-back-history'])->group(function
     Route::get('/api-export/pokja1', [App\Http\Controllers\backend\Pokja1Controller::class, 'getExportData'])->name('pokja1.exportJson');
 
     Route::post('/export-pokja4', [Pokja4ExportController::class, 'exportToSheet'])->name('export.pokja4');
+    Route::post('/export-pokja4/sheets', [App\Http\Controllers\backend\Pokja4SpreadsheetController::class, 'export'])
+        ->middleware(['throttle:6,1'])
+        ->name('pokja4.sheets.export');
     Route::get('/api-export/pokja2', [App\Http\Controllers\backend\Pokja2Controller::class, 'getExportData'])->name('pokja2.exportJson');
     Route::get('/api-export/pokja3', [App\Http\Controllers\backend\Pokja3Controller::class, 'getExportData'])->name('pokja3.exportJson');
     Route::get('/export-excel/pokja3', [App\Http\Controllers\backend\Pokja3Controller::class, 'exportExcel'])->name('pokja3.exportExcel');

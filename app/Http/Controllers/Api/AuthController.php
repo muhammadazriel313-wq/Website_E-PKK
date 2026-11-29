@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -127,6 +128,7 @@ class AuthController extends Controller
                 'id_village' => 'required',
                 'id_role' => 'required',
                 'id_organization' => 'required',
+                'foto' => 'nullable|file|image|mimes:jpeg,jpg,png,webp|max:2048',
             ]);
 
             //  cek nomor sudah dipakai
@@ -183,6 +185,20 @@ class AuthController extends Controller
             //  UUID Laravel
             $uuid = Str::uuid();
 
+            // Simpan foto profil jika dikirim
+            $fileName = null;
+            if ($request->hasFile('foto')) {
+                $destinationPath = public_path('storage/profile');
+                if (!File::exists($destinationPath)) {
+                    File::makeDirectory($destinationPath, 0777, true, true);
+                }
+
+                $file = $request->file('foto');
+                $extension = $file->getClientOriginalExtension() ?: 'jpg';
+                $fileName = 'profile_' . $uuid . '_' . time() . '_' . Str::random(6) . '.' . $extension;
+                $file->move($destinationPath, $fileName);
+            }
+
             DB::beginTransaction();
 
             //  insert user
@@ -190,6 +206,7 @@ class AuthController extends Controller
                 'uuid' => $uuid,
                 'phone_number' => $request->phone_number,
                 'full_name' => $request->full_name,
+                'foto' => $fileName,
                 'password' => $password,
                 'kode_otp' => $request->kode_otp,
                 'status' => 'Active',
@@ -235,6 +252,7 @@ class AuthController extends Controller
                     'uuid' => $data->uuid,
                     'phoneNumber' => $data->phone_number,
                     'fullName' => $data->full_name,
+                    'foto' => !empty($data->foto) ? ($request->root() . '/api/profile/photo/' . $data->foto) : null,
                     'status' => $data->status,
                     'createdAt' => $data->created_at,
                     'updatedAt' => $data->updated_at,

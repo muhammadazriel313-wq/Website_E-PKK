@@ -198,7 +198,7 @@
           <div class="alert alert-primary mt-3" id="infoLinkSheet" style="display:none; border-left:4px solid #0d6efd; background-color: #f0f7ff;">
             {{-- [PERUBAHAN 2026-10-09] Mengambil URL Spreadsheet dari config services; URL hardcode dinonaktifkan --}}
             {{-- <a href="https://docs.google.com/spreadsheets/d/1sG9520UiJQIXg3u7YHXPPIpjU41w8fkyrw3fP37u-9c/edit?usp=sharing" target="_blank" class="btn btn-sm btn-light text-primary" style="font-size:12px; font-weight:600; border: 1px solid #cce3fd;"> --}}
-            <a id="linkSheetPokja4" href="{{ config('services.sheets.spreadsheet_url') ?: '#' }}" target="_blank" class="btn btn-sm btn-light text-primary" style="font-size:12px; font-weight:600; border: 1px solid #cce3fd;">
+            <a id="linkSheetPokja4" href="{{ config('services.sheets.spreadsheet_url') ?: 'https://docs.google.com/spreadsheets/d/1PkbhynJEsWsdzqAmj-5-Y7aRgOUBvAMxp28W5nE9Fuo/edit?usp=sharing' }}" target="_blank" class="btn btn-sm btn-light text-primary" style="font-size:12px; font-weight:600; border: 1px solid #cce3fd;">
               <i class="bi bi-box-arrow-up-right"></i> Buka Spreadsheet
             </a>
           </div>
@@ -214,18 +214,17 @@
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-  // [PERUBAHAN 2026-10-09] Mengambil URL Apps Script dan Spreadsheet dari config services; URL hardcode dinonaktifkan
-  // const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzZHCfXfsAKfF9rdeLGNRnEGmWe8u7Wxzfw4tePj-aXmjypjntzlRkp8-n4LgThYc/exec";
-  const APPS_SCRIPT_URL = "{{ config('services.sheets.script_url') }}";
-  // const SHEET_HREF = "https://docs.google.com/spreadsheets/d/1sG9520UiJQIXg3u7YHXPPIpjU41w8fkyrw3fP37u-9c/edit?usp=sharing";
-  const SHEET_HREF = "{{ config('services.sheets.spreadsheet_url') }}";
+  // Ekspor Google Sheets via server Laravel (URL Apps Script & token tidak dikirim ke browser)
+  const SHEET_HREF = "{{ config('services.sheets.spreadsheet_url') ?: 'https://docs.google.com/spreadsheets/d/1PkbhynJEsWsdzqAmj-5-Y7aRgOUBvAMxp28W5nE9Fuo/edit?usp=sharing' }}";
+  const SHEET_ID = (SHEET_HREF.match(/\/d\/([a-zA-Z0-9-_]+)/) || [])[1] || '1PkbhynJEsWsdzqAmj-5-Y7aRgOUBvAMxp28W5nE9Fuo';
 
   // [PERUBAHAN 2026-10-09] Fungsi navigasi langsung ke tab Google Sheets Pokja 4
   function updateLinkPokja4() {
     const b = document.getElementById("bidangSelect")?.value || '';
     const sub = document.getElementById("subBidangSelect")?.value || '';
     const subKey = sub && sub !== 'semua' ? '_' + sub : '';
-    const saved = localStorage.getItem('sheet_tab_pokja4_' + b + subKey) || localStorage.getItem('sheet_tab_pokja4_' + b) || localStorage.getItem('sheet_tab_pokja4') || SHEET_HREF;
+    const rawSaved = localStorage.getItem('sheet_tab_pokja4_' + b + subKey) || localStorage.getItem('sheet_tab_pokja4_' + b) || localStorage.getItem('sheet_tab_pokja4');
+    const saved = (rawSaved && rawSaved.includes(SHEET_ID)) ? rawSaved : SHEET_HREF;
     const el = document.getElementById("linkSheetPokja4");
     if (el && saved) el.href = saved;
   }
@@ -287,16 +286,6 @@
     
     // EXPORT GOOGLE SHEETS
     if (format === "excel") {
-      // [PERUBAHAN 2026-10-09] Validasi URL Apps Script dari .env
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.trim() === '') {
-        Swal.fire({
-          icon: 'warning',
-          title: 'URL Belum Diatur!',
-          text: 'URL Google Sheets belum diatur di .env'
-        });
-        return;
-      }
-
       if (bidang === 'semua') {
          Swal.fire('Perhatian!', 'Untuk export Excel, pilih bidang spesifik.', 'warning'); return;
       }
@@ -314,59 +303,47 @@
       Swal.fire({ title: 'Mengekspor...', text: 'Mengambil data...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
 
       try {
-        const urlTarget = `{{ route('pokja4.exportJson') }}?bulan=${bulan}&tahun=${tahun}&bidang=${bidang}&sub_bidang=${sub_bidang}`;
-        const dbResponse = await fetch(urlTarget);
-        if (!dbResponse.ok) throw new Error(`Gagal memproses data server.`);
-        
-        const dbResult = await dbResponse.json();
-        if (dbResult.status === 'empty' || !dbResult.data || dbResult.data.length === 0) {
-          Swal.fire('Data Kosong', 'Tidak ada laporan valid pada periode tersebut.', 'info');
-          btn.disabled = false; btnText.textContent = 'Export'; return;
-        }
-
-        // [PERUBAHAN 2026-10-09] Lengkapi metadata identitas pokja dan periode
-        dbResult.pokja = 'POKJA 4';
-        dbResult.bulan = bulan;
-        dbResult.tahun = tahun;
-        dbResult.sub_bidang = sub_bidang;
-
-        Swal.update({ text: `Mengirim ${dbResult.data.length} data ke Google Sheets...` });
-        const googleResponse = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(dbResult)
+        const response = await fetch("{{ route('pokja4.sheets.export') }}", {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': form.querySelector('input[name="_token"]').value
+          },
+          body: JSON.stringify({ bulan, tahun, bidang, sub_bidang })
         });
-        
-        const textResult = await googleResponse.text();
-        try {
-          const result = JSON.parse(textResult);
-          if (result.status === "success") {
-            const directTabUrl = result.tab_url || SHEET_HREF;
-            if (result.tab_url) {
-              try {
-                const subKey = sub_bidang && sub_bidang !== 'semua' ? '_' + sub_bidang : '';
-                localStorage.setItem('sheet_tab_pokja4_' + bidang + subKey, result.tab_url);
-                localStorage.setItem('sheet_tab_pokja4_' + bidang, result.tab_url);
-                localStorage.setItem('sheet_tab_pokja4', result.tab_url);
-                const el = document.getElementById("linkSheetPokja4");
-                if (el) el.href = result.tab_url;
-              } catch(e) {}
-            }
-            Swal.fire({
-              icon: 'success',
-              title: 'Berhasil!',
-              html: `✅ ${result.message}<br><br><a href="${directTabUrl}" target="_blank" class="btn btn-sm btn-primary text-white" style="font-weight:600;"><i class="bi bi-box-arrow-up-right"></i> Buka Langsung Tab Laporan</a>`,
-              confirmButtonText: 'Tutup'
-            }).then(() => {
-              form.reset();
-              document.getElementById("infoLinkSheet").style.display = "none";
-              bootstrap.Modal.getInstance(document.getElementById('modalLaporan'))?.hide();
-            });
-          } else { throw new Error(result.message); }
-        } catch(e) {
-          let debugHTML = textResult.substring(0, 150).replace(/</g, "&lt;").replace(/>/g, "&gt;");
-          throw new Error(`Google Apps Script Error. Pastikan Deploy as Web App di-set ke 'Anyone'.<br><br><small style="color:red;">${debugHTML}...</small>`);
+
+        const result = await response.json().catch(() => null);
+        if (!result) throw new Error('Server tidak mengembalikan respons yang valid.');
+
+        if (result.status === 'empty') {
+          Swal.fire('Data Kosong', result.message || 'Tidak ada laporan valid pada periode tersebut.', 'info');
+          return;
+        }
+        if (!response.ok || result.status !== 'success') {
+          throw new Error(result.message || 'Ekspor gagal diproses.');
         }
 
+        const directTabUrl = result.tab_url || SHEET_HREF;
+        try {
+          const subKey = sub_bidang && sub_bidang !== 'semua' ? '_' + sub_bidang : '';
+          localStorage.setItem('sheet_tab_pokja4_' + bidang + subKey, directTabUrl);
+          localStorage.setItem('sheet_tab_pokja4_' + bidang, directTabUrl);
+          localStorage.setItem('sheet_tab_pokja4', directTabUrl);
+          const el = document.getElementById("linkSheetPokja4");
+          if (el) el.href = directTabUrl;
+        } catch(e) {}
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Berhasil!',
+          html: `✅ ${result.message}<br><br><a href="${directTabUrl}" target="_blank" class="btn btn-sm btn-primary text-white" style="font-weight:600;"><i class="bi bi-box-arrow-up-right"></i> Buka Langsung Tab Laporan</a>`,
+          confirmButtonText: 'Tutup'
+        }).then(() => {
+          form.reset();
+          document.getElementById("infoLinkSheet").style.display = "none";
+          bootstrap.Modal.getInstance(document.getElementById('modalLaporan'))?.hide();
+        });
       } catch (error) {
         Swal.fire({ icon: 'error', title: 'Gagal Mengirim!', html: `<div style="text-align:left;">Terjadi kesalahan:<br><br><code style="color:#d63384;">${error.message}</code></div>` });
       } finally {

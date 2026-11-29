@@ -103,6 +103,7 @@
     .swal2-cancel { font-family: 'Poppins', sans-serif !important; font-size: 15px !important; font-weight: 600 !important; border-radius: 14px !important; padding: 12px 0 !important; flex: 1 !important; background-color: #fff !important; border: 2px solid #e5e7eb !important; color: #374151 !important; }
     .swal2-cancel:hover { background-color: #f9fafb !important; border-color: #d1d5db !important; }
   </style>
+  @include('backend.includes.pokja4_pastel_table_css')
 </head>
 
 <body>

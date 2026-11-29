@@ -919,6 +919,11 @@ class Pokja4Controller extends Controller
                     $row['Imunisasi/Vaksinasi Bayi/Balita'] = $item->imunisasi_vaksinasi ?? 0;
                     $row['PKG'] = $item->pkg ?? 0;
                     $row['TBC'] = $item->tbc ?? 0;
+                    $row['Jumlah Posyandu'] = $item->jumlah_posyandu ?? 0;
+                    $row['Posyandu Integrasi'] = $item->jumlah_posyandu_iterasi ?? 0;
+                    $row['Jumlah KLP'] = $item->jumlah_klp ?? 0;
+                    $row['Jumlah Anggota'] = $item->jumlah_anggota ?? 0;
+                    $row['Kartu Gratis'] = $item->jumlah_kartu_gratis ?? 0;
                     $row['Catatan'] = !empty($item->catatan) ? $item->catatan : '-';
                 } elseif ($bidang == 'kelestarian') {
                     // Kolom 12-18 Buku 4 Pokja IV (Kelestarian Lingkungan Hidup)

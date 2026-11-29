@@ -63,8 +63,14 @@ class Pokja4SpreadsheetController extends Controller
         $rows = $exported['data'];
 
         try {
+            $options = ['allow_redirects' => ['max' => 5, 'strict' => false]];
+            $caBundle = $this->caBundlePath();
+            if ($caBundle !== null) {
+                $options['verify'] = $caBundle;
+            }
+
             $response = Http::timeout(120)
-                ->withOptions(['allow_redirects' => ['max' => 5, 'strict' => false]])
+                ->withOptions($options)
                 ->asJson()
                 ->post($scriptUrl, [
                     'token' => $triggerToken,
@@ -124,11 +130,36 @@ class Pokja4SpreadsheetController extends Controller
                 'tab_url' => $baseUrl . '#gid=' . $sheetId,
             ]);
         } catch (Throwable $exception) {
-            Log::error('Pokja 4 spreadsheet export failed.', ['exception' => $exception::class]);
+            Log::error('Pokja 4 spreadsheet export failed.', [
+                'exception' => $exception::class,
+                'message' => $exception->getMessage(),
+            ]);
             return response()->json([
                 'status' => 'error',
                 'message' => 'Spreadsheet tidak dapat diperbarui. Periksa koneksi dan coba lagi.',
             ], 502);
         }
+    }
+
+    // XAMPP: php.ini tanpa curl.cainfo membuat cURL menolak HTTPS Google.
+    private function caBundlePath(): ?string
+    {
+        if (ini_get('curl.cainfo') !== '') {
+            return null;
+        }
+
+        $xamppRoot = dirname(PHP_BINARY, 2);
+        $candidates = [
+            $xamppRoot . DIRECTORY_SEPARATOR . 'apache' . DIRECTORY_SEPARATOR . 'bin' . DIRECTORY_SEPARATOR . 'curl-ca-bundle.crt',
+            dirname(PHP_BINARY) . DIRECTORY_SEPARATOR . 'extras' . DIRECTORY_SEPARATOR . 'ssl' . DIRECTORY_SEPARATOR . 'cacert.pem',
+        ];
+
+        foreach ($candidates as $path) {
+            if (is_file($path)) {
+                return $path;
+            }
+        }
+
+        return null;
     }
 }

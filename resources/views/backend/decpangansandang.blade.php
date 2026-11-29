@@ -115,7 +115,7 @@
   <main id="main" class="main">
     <div class="pagetitle">
       <div class="d-flex align-items-center gap-3 mb-3">
-        <a href="{{ route('accpangansandang.index') }}" onclick="if (window.history.length > 1) { window.history.back(); return false; }"
+        <a href="{{ route('accpangansandang.index') }}"
           class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
           style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
           <i class="bi bi-arrow-left"></i>

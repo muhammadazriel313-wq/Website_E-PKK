@@ -64,6 +64,36 @@ class Pokja4Controller extends Controller
 
         /*
         |--------------------------------------------------------------------------
+        | STATUS INOVASI (SAMA DENGAN HALAMAN DETAIL INOVASI)
+        |--------------------------------------------------------------------------
+        */
+
+        $statusInovasiKecamatan = [
+            'Proses',
+            'proses',
+            'PROSES',
+            'Menunggu',
+            'menunggu',
+            'MENUNGGU'
+        ];
+
+        $statusInovasiDesaKabupaten = [
+            'Disetujui1',
+            'disetujui1',
+            'DISETUJUI1'
+        ];
+
+        $statusInovasiKecamatanKabupaten = [
+            'Proses',
+            'proses',
+            'PROSES',
+            'Menunggu',
+            'menunggu',
+            'MENUNGGU'
+        ];
+
+        /*
+        |--------------------------------------------------------------------------
         | WEB KABUPATEN
         |--------------------------------------------------------------------------
         */
@@ -119,12 +149,12 @@ class Pokja4Controller extends Controller
                 ->where(function ($query) {
                     $query->where('rekap_desa_bulanan.kategori', 'unggulan')->orWhere('rekap_desa_bulanan.kategori', 'prioritas');
                 })
-                ->where(function ($query) use ($statusDesaKabupaten, $statusKecamatanKabupaten) {
-                    $query->where(function ($q) use ($statusDesaKabupaten) {
-                        $q->where('users_mobile.id_role', 1)->whereIn('rekap_desa_bulanan.status', $statusDesaKabupaten);
+                ->where(function ($query) use ($statusInovasiDesaKabupaten, $statusInovasiKecamatanKabupaten) {
+                    $query->where(function ($q) use ($statusInovasiDesaKabupaten) {
+                        $q->where('users_mobile.id_role', 1)->whereIn('rekap_desa_bulanan.status', $statusInovasiDesaKabupaten);
                     })
-                        ->orWhere(function ($q) use ($statusKecamatanKabupaten) {
-                            $q->where('users_mobile.id_role', 2)->whereIn('rekap_desa_bulanan.status', $statusKecamatanKabupaten);
+                        ->orWhere(function ($q) use ($statusInovasiKecamatanKabupaten) {
+                            $q->where('users_mobile.id_role', 2)->whereIn('rekap_desa_bulanan.status', $statusInovasiKecamatanKabupaten);
                         });
                 })->count();
 
@@ -133,12 +163,12 @@ class Pokja4Controller extends Controller
                 ->where(function ($query) {
                     $query->where('rekap_desa_tahunan.kategori', 'unggulan')->orWhere('rekap_desa_tahunan.kategori', 'prioritas');
                 })
-                ->where(function ($query) use ($statusDesaKabupaten, $statusKecamatanKabupaten) {
-                    $query->where(function ($q) use ($statusDesaKabupaten) {
-                        $q->where('users_mobile.id_role', 1)->whereIn('rekap_desa_tahunan.status', $statusDesaKabupaten);
+                ->where(function ($query) use ($statusInovasiDesaKabupaten, $statusInovasiKecamatanKabupaten) {
+                    $query->where(function ($q) use ($statusInovasiDesaKabupaten) {
+                        $q->where('users_mobile.id_role', 1)->whereIn('rekap_desa_tahunan.status', $statusInovasiDesaKabupaten);
                     })
-                        ->orWhere(function ($q) use ($statusKecamatanKabupaten) {
-                            $q->where('users_mobile.id_role', 2)->whereIn('rekap_desa_tahunan.status', $statusKecamatanKabupaten);
+                        ->orWhere(function ($q) use ($statusInovasiKecamatanKabupaten) {
+                            $q->where('users_mobile.id_role', 2)->whereIn('rekap_desa_tahunan.status', $statusInovasiKecamatanKabupaten);
                         });
                 })->count();
 
@@ -147,12 +177,12 @@ class Pokja4Controller extends Controller
                 ->where(function ($query) {
                     $query->where('posyandu.kategori', 'unggulan')->orWhere('posyandu.kategori', 'prioritas');
                 })
-                ->where(function ($query) use ($statusDesaKabupaten, $statusKecamatanKabupaten) {
-                    $query->where(function ($q) use ($statusDesaKabupaten) {
-                        $q->where('users_mobile.id_role', 1)->whereIn('posyandu.status', $statusDesaKabupaten);
+                ->where(function ($query) use ($statusInovasiDesaKabupaten, $statusInovasiKecamatanKabupaten) {
+                    $query->where(function ($q) use ($statusInovasiDesaKabupaten) {
+                        $q->where('users_mobile.id_role', 1)->whereIn('posyandu.status', $statusInovasiDesaKabupaten);
                     })
-                        ->orWhere(function ($q) use ($statusKecamatanKabupaten) {
-                            $q->where('users_mobile.id_role', 2)->whereIn('posyandu.status', $statusKecamatanKabupaten);
+                        ->orWhere(function ($q) use ($statusInovasiKecamatanKabupaten) {
+                            $q->where('users_mobile.id_role', 2)->whereIn('posyandu.status', $statusInovasiKecamatanKabupaten);
                         });
                 })->count();
 
@@ -161,12 +191,12 @@ class Pokja4Controller extends Controller
                 ->where(function ($query) {
                     $query->where('kegiatan_pokja4.kategori', 'unggulan')->orWhere('kegiatan_pokja4.kategori', 'prioritas');
                 })
-                ->where(function ($query) use ($statusDesaKabupaten, $statusKecamatanKabupaten) {
-                    $query->where(function ($q) use ($statusDesaKabupaten) {
-                        $q->where('users_mobile.id_role', 1)->whereIn('kegiatan_pokja4.status', $statusDesaKabupaten);
+                ->where(function ($query) use ($statusInovasiDesaKabupaten, $statusInovasiKecamatanKabupaten) {
+                    $query->where(function ($q) use ($statusInovasiDesaKabupaten) {
+                        $q->where('users_mobile.id_role', 1)->whereIn('kegiatan_pokja4.status', $statusInovasiDesaKabupaten);
                     })
-                        ->orWhere(function ($q) use ($statusKecamatanKabupaten) {
-                            $q->where('users_mobile.id_role', 2)->whereIn('kegiatan_pokja4.status', $statusKecamatanKabupaten);
+                        ->orWhere(function ($q) use ($statusInovasiKecamatanKabupaten) {
+                            $q->where('users_mobile.id_role', 2)->whereIn('kegiatan_pokja4.status', $statusInovasiKecamatanKabupaten);
                         });
                 })->count();
         }
@@ -194,25 +224,25 @@ class Pokja4Controller extends Controller
                     ->where(function ($query) {
                         $query->where('rekap_desa_bulanan.kategori', 'unggulan')->orWhere('rekap_desa_bulanan.kategori', 'prioritas');
                     })
-                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)->where('users_mobile.id_role', 1)->whereIn('rekap_desa_bulanan.status', $statusKecamatan)->count();
+                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)->where('users_mobile.id_role', 1)->whereIn('rekap_desa_bulanan.status', $statusInovasiKecamatan)->count();
 
                 $modelKeenam = DB::table('rekap_desa_tahunan')->leftJoin('users_mobile', 'rekap_desa_tahunan.id_user', '=', 'users_mobile.id')
                     ->where(function ($query) {
                         $query->where('rekap_desa_tahunan.kategori', 'unggulan')->orWhere('rekap_desa_tahunan.kategori', 'prioritas');
                     })
-                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)->where('users_mobile.id_role', 1)->whereIn('rekap_desa_tahunan.status', $statusKecamatan)->count();
+                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)->where('users_mobile.id_role', 1)->whereIn('rekap_desa_tahunan.status', $statusInovasiKecamatan)->count();
 
                 $modelKetujuh = DB::table('posyandu')->leftJoin('users_mobile', 'posyandu.id_user', '=', 'users_mobile.id')
                     ->where(function ($query) {
                         $query->where('posyandu.kategori', 'unggulan')->orWhere('posyandu.kategori', 'prioritas');
                     })
-                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)->where('users_mobile.id_role', 1)->whereIn('posyandu.status', $statusKecamatan)->count();
+                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)->where('users_mobile.id_role', 1)->whereIn('posyandu.status', $statusInovasiKecamatan)->count();
 
                 $modelKedelapan = DB::table('kegiatan_pokja4')->leftJoin('users_mobile', 'kegiatan_pokja4.id_user', '=', 'users_mobile.id')
                     ->where(function ($query) {
                         $query->where('kegiatan_pokja4.kategori', 'unggulan')->orWhere('kegiatan_pokja4.kategori', 'prioritas');
                     })
-                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)->where('users_mobile.id_role', 1)->whereIn('kegiatan_pokja4.status', $statusKecamatan)->count();
+                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)->where('users_mobile.id_role', 1)->whereIn('kegiatan_pokja4.status', $statusInovasiKecamatan)->count();
             }
         }
 

@@ -56,7 +56,7 @@
         {{-- CARD PENGGUNA --}}
         <div class="col-xxl-6 col-md-6">
           <div class="card info-card sales-card">
-            @if(Auth::guard('web')->check())
+            @if(Auth::guard('web')->check() || (Auth::guard('pengguna')->check() && Auth::guard('pengguna')->user()->id_role == 2))
               <a href="{{ route('pengguna.index') }}" style="text-decoration:none;">
             @endif
               <div class="card-body">
@@ -71,7 +71,7 @@
                   </div>
                 </div>
               </div>
-            @if(Auth::guard('web')->check())
+            @if(Auth::guard('web')->check() || (Auth::guard('pengguna')->check() && Auth::guard('pengguna')->user()->id_role == 2))
               </a>
             @endif
           </div>

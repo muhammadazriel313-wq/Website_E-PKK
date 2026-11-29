@@ -29,9 +29,18 @@
 
                 <div class="card border-0 shadow-sm" style="border-radius: 12px; overflow: hidden;">
                     <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
-                        <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-person-gear text-primary fs-5"></i>
-                            <span class="fw-bold text-dark">Informasi Akun Pengguna</span>
+                        <div class="d-flex align-items-center gap-3">
+                            @if ($pengguna->foto_url)
+                                <img src="{{ $pengguna->foto_url }}" alt="{{ $pengguna->full_name }}" class="avatar-photo" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #e2e8f0;">
+                            @else
+                                <div class="avatar-circle" style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #fff; font-weight: bold; font-size: 20px; display: flex; align-items: center; justify-content: center;">
+                                    {{ strtoupper(substr($pengguna->full_name, 0, 1)) }}
+                                </div>
+                            @endif
+                            <div>
+                                <span class="fw-bold text-dark d-block fs-6">{{ $pengguna->full_name }}</span>
+                                <small class="text-muted"><i class="bi bi-person-badge text-primary me-1"></i>{{ $pengguna->pokja_label }}</small>
+                            </div>
                         </div>
                         <div>
                             @if ($pengguna->id_role == 2)
@@ -85,28 +94,50 @@
                                 </div>
 
                                 {{-- Status Akun --}}
-                                <div class="col-md-4">
+                                <div class="col-md-6">
                                     <label for="status" class="form-label fw-semibold">Status Akun <span class="text-danger">*</span></label>
                                     <select name="status" id="status" class="form-select @error('status') is-invalid @enderror" required>
                                         <option value="Active" {{ old('status', $pengguna->status) == 'Active' ? 'selected' : '' }}>Aktif (Active)</option>
                                         <option value="Inactive" {{ old('status', $pengguna->status) == 'Inactive' ? 'selected' : '' }}>Nonaktif (Inactive)</option>
                                     </select>
+                                    <small class="text-muted d-block mt-1">Sistem otomatis mengubah status menjadi Inactive jika pengguna tidak posting &ge; 1 bulan.</small>
                                     @error('status')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
 
-                                {{-- Kecamatan --}}
-                                <div class="col-md-{{ $pengguna->id_role == 1 ? '4' : '8' }}">
-                                    <label for="id_subdistrict" class="form-label fw-semibold">Kecamatan <span class="text-danger">*</span></label>
-                                    <select name="id_subdistrict" id="id_subdistrict" class="form-select @error('id_subdistrict') is-invalid @enderror" onchange="loadVillages(this.value)">
-                                        <option value="">-- Pilih Kecamatan --</option>
-                                        @foreach ($subdistricts as $sub)
-                                            <option value="{{ $sub->id }}" {{ old('id_subdistrict', $pengguna->id_subdistrict) == $sub->id ? 'selected' : '' }}>
-                                                {{ $sub->name }}
+                                {{-- Kelompok Kerja (Pokja) / Bidang --}}
+                                <div class="col-md-6">
+                                    <label for="id_organization" class="form-label fw-semibold">Kelompok Kerja (Pokja) / Bidang</label>
+                                    <select name="id_organization" id="id_organization" class="form-select @error('id_organization') is-invalid @enderror">
+                                        <option value="">-- Pilih Pokja / Bidang --</option>
+                                        @foreach ($organizations as $org)
+                                            <option value="{{ $org->id }}" {{ old('id_organization', $pengguna->id_organization) == $org->id ? 'selected' : '' }}>
+                                                {{ $org->name }}
                                             </option>
                                         @endforeach
                                     </select>
+                                    @error('id_organization')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                {{-- Kecamatan --}}
+                                <div class="col-md-{{ $pengguna->id_role == 1 ? '6' : '12' }}">
+                                    <label for="id_subdistrict" class="form-label fw-semibold">Kecamatan <span class="text-danger">*</span></label>
+                                    @if (!empty($isKecamatan))
+                                        <input type="text" class="form-control bg-light" value="{{ $pengguna->subdistrict->name ?? '-' }}" readonly>
+                                        <input type="hidden" name="id_subdistrict" value="{{ $pengguna->id_subdistrict }}">
+                                    @else
+                                        <select name="id_subdistrict" id="id_subdistrict" class="form-select @error('id_subdistrict') is-invalid @enderror" onchange="loadVillages(this.value)">
+                                            <option value="">-- Pilih Kecamatan --</option>
+                                            @foreach ($subdistricts as $sub)
+                                                <option value="{{ $sub->id }}" {{ old('id_subdistrict', $pengguna->id_subdistrict) == $sub->id ? 'selected' : '' }}>
+                                                    {{ $sub->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    @endif
                                     @error('id_subdistrict')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -114,7 +145,7 @@
 
                                 {{-- Desa / Kelurahan (hanya jika pengguna tingkat Desa) --}}
                                 @if ($pengguna->id_role == 1)
-                                    <div class="col-md-4" id="village-wrapper">
+                                    <div class="col-md-6" id="village-wrapper">
                                         <label for="id_village" class="form-label fw-semibold">Desa / Kelurahan <span class="text-danger">*</span></label>
                                         <select name="id_village" id="id_village" class="form-select @error('id_village') is-invalid @enderror">
                                             <option value="">-- Pilih Desa --</option>
@@ -161,7 +192,7 @@
                                     Batal
                                 </a>
                                 <button type="submit" class="btn btn-primary" style="background-color: #016AA3; border-color: #016AA3;">
-                                    Simpan Perubahan
+                                    ––Simpan Perubahan
                                 </button>
                             </div>
                         </form>

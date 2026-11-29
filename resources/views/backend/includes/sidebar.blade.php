@@ -171,7 +171,7 @@
         <li class="nav-item">
             <a class="nav-link collapsed text-danger fw-semibold" href="#" onclick="confirmLogout(event)">
                 <i class="bi bi-box-arrow-left text-danger"></i>
-                <span>Logout</span>
+                <span>Keluar</span>
             </a>
         </li>
 

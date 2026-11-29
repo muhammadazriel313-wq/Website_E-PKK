@@ -199,6 +199,7 @@
             {{-- [PERUBAHAN 2026-10-09] Mengambil URL Spreadsheet dari config services; URL hardcode dinonaktifkan --}}
             {{-- <a href="https://docs.google.com/spreadsheets/d/1sG9520UiJQIXg3u7YHXPPIpjU41w8fkyrw3fP37u-9c/edit?usp=sharing" target="_blank" class="btn btn-sm btn-light text-primary" style="font-size:12px; font-weight:600; border: 1px solid #cce3fd;"> --}}
             <a id="linkSheetPokja4" href="{{ config('services.sheets.spreadsheet_url') ?: 'https://docs.google.com/spreadsheets/d/1PkbhynJEsWsdzqAmj-5-Y7aRgOUBvAMxp28W5nE9Fuo/edit?usp=sharing' }}" target="_blank" class="btn btn-sm btn-light text-primary" style="font-size:12px; font-weight:600; border: 1px solid #cce3fd;">
+            <a id="linkSheetPokja4" href="{{ config('services.pokja4.spreadsheet_url') ?: '#' }}" target="_blank" class="btn btn-sm btn-light text-primary" style="font-size:12px; font-weight:600; border: 1px solid #cce3fd;">
               <i class="bi bi-box-arrow-up-right"></i> Buka Spreadsheet
             </a>
           </div>
@@ -217,6 +218,11 @@
   // Ekspor Google Sheets via server Laravel (URL Apps Script & token tidak dikirim ke browser)
   const SHEET_HREF = "{{ config('services.sheets.spreadsheet_url') ?: 'https://docs.google.com/spreadsheets/d/1PkbhynJEsWsdzqAmj-5-Y7aRgOUBvAMxp28W5nE9Fuo/edit?usp=sharing' }}";
   const SHEET_ID = (SHEET_HREF.match(/\/d\/([a-zA-Z0-9-_]+)/) || [])[1] || '1PkbhynJEsWsdzqAmj-5-Y7aRgOUBvAMxp28W5nE9Fuo';
+  // [PERUBAHAN 2026-10-09] Mengambil URL Apps Script dan Spreadsheet dari config services; URL hardcode dinonaktifkan
+  // const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzZHCfXfsAKfF9rdeLGNRnEGmWe8u7Wxzfw4tePj-aXmjypjntzlRkp8-n4LgThYc/exec";
+  const APPS_SCRIPT_URL = "{{ config('services.pokja4.script_url') }}";
+  // const SHEET_HREF = "https://docs.google.com/spreadsheets/d/1sG9520UiJQIXg3u7YHXPPIpjU41w8fkyrw3fP37u-9c/edit?usp=sharing";
+  const SHEET_HREF = "{{ config('services.pokja4.spreadsheet_url') }}";
 
   // [PERUBAHAN 2026-10-09] Fungsi navigasi langsung ke tab Google Sheets Pokja 4
   function updateLinkPokja4() {

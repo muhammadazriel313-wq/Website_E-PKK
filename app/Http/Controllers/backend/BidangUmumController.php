@@ -117,7 +117,18 @@ class BidangUmumController extends Controller
 
     public function filter(Request $request)
     {
-        $statusTarget = Auth::guard('web')->check() ? 'Disetujui2' : 'Disetujui1';
+        // PERBAIKAN: daftar status yang ikut dicetak.
+        // Kabupaten : hanya yang sudah disetujui kabupaten (Disetujui2).
+        // Kecamatan : yang sudah disetujui kecamatan (Disetujui1) dan yang sudah naik ke kabupaten (Disetujui2).
+        // Kalau laporan berstatus Proses juga mau ikut tercetak, tambahkan 'Proses', 'proses', 'PROSES' ke daftar kecamatan.
+        if (Auth::guard('web')->check()) {
+            $statusCetak = ['Disetujui2', 'disetujui2', 'DISETUJUI2'];
+        } else {
+            $statusCetak = [
+                'Disetujui1', 'disetujui1', 'DISETUJUI1',
+                'Disetujui2', 'disetujui2', 'DISETUJUI2',
+            ];
+        }
 
         // [PERUBAHAN 2026-10-09] Tambahkan leftJoin village untuk menyertakan nama_desa sesuai tampilan web
         $query = DB::table('laporan_umum')
@@ -125,31 +136,37 @@ class BidangUmumController extends Controller
             ->leftJoin('subdistrict', 'users_mobile.id_subdistrict', '=', 'subdistrict.id')
             ->leftJoin('village', 'users_mobile.id_village', '=', 'village.id')
             ->select('laporan_umum.*', 'subdistrict.name as nama_kec', 'village.name as nama_desa')
-            ->where('laporan_umum.status', $statusTarget);
+            ->whereIn('laporan_umum.status', $statusCetak);
 
         if (Auth::guard('pengguna')->check()) {
             $user = Auth::guard('pengguna')->user();
             if ($user->id_role == 2) $query->where('users_mobile.id_subdistrict', $user->id_subdistrict);
         }
 
-        $searchTerm = $request->search ?? $request->search2;
-        $bidangumum = $query->where('laporan_umum.created_at', 'LIKE', '%' . $searchTerm . '%')->get();
-
-        if ($bidangumum->isEmpty()) return back()->with('error', 'Tidak ada data laporan untuk periode tersebut');
-
-        $totals = [];
-        for($i=1; $i<=17; $i++) { /* logic sum total di sini jika diperlukan di view */ }
-
+        // PERBAIKAN: filter periode memakai whereYear / whereMonth (bukan LIKE)
         $tanggal = null;
-        if ($request->has('search') && !empty($request->search)) {
-            try {
-                $tanggal = Carbon::parse($request->search)->isoFormat('MMMM Y');
-            } catch (\Exception $e) {
-                $tanggal = $request->search;
+
+        if ($request->filled('search')) {
+            // Format dari tombol PDF: "2026-11" (tahun-bulan)
+            $bagian = explode('-', $request->search);
+            $tahunCetak = (int) ($bagian[0] ?? 0);
+            $bulanCetak = (int) ($bagian[1] ?? 0);
+
+            $query->whereYear('laporan_umum.created_at', $tahunCetak);
+            if ($bulanCetak >= 1 && $bulanCetak <= 12) {
+                $query->whereMonth('laporan_umum.created_at', $bulanCetak);
+                $tanggal = Carbon::create($tahunCetak, $bulanCetak, 1)->isoFormat('MMMM Y');
+            } else {
+                $tanggal = (string) $tahunCetak;
             }
-        } elseif ($request->has('search2') && !empty($request->search2)) {
+        } elseif ($request->filled('search2')) {
+            $query->whereYear('laporan_umum.created_at', (int) $request->search2);
             $tanggal = $request->search2;
         }
+
+        $bidangumum = $query->orderBy('laporan_umum.created_at', 'asc')->get();
+
+        if ($bidangumum->isEmpty()) return back()->with('error', 'Tidak ada data laporan untuk periode tersebut');
 
         $formattedDate = Carbon::now()->isoFormat('dddd, D MMMM YYYY');
         $ketua = Ttd::where('jabatan', 'Sekretaris')->where('pokja', 'Bidang Umum')->get();

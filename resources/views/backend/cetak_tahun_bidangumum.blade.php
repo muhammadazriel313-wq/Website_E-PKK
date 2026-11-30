@@ -1,8 +1,49 @@
+@php
+    // Nama bulan (Indonesia)
+    $namaBulan = [
+        1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+        5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+        9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
+    ];
+
+    // Kolom angka yang dijumlahkan (urutan sama dengan kolom di tabel)
+    $fields = [
+        'dusun_lingkungan', 'PKK_RW', 'PKK_RT', 'desa_wisma', 'KRT', 'KK',
+        'jiwa_laki', 'jiwa_perempuan',
+        'anggota_laki', 'anggota_perempuan',
+        'umum_laki', 'umum_perempuan',
+        'khusus_laki', 'khusus_perempuan',
+        'honorer_laki', 'honorer_perempuan',
+        'bantuan_laki', 'bantuan_perempuan',
+    ];
+
+    // Hitung total tiap kolom dari sekumpulan baris
+    $hitungTotal = function ($rows) use ($fields) {
+        $t = [];
+        foreach ($fields as $f) {
+            $t[$f] = 0;
+            foreach ($rows as $r) {
+                $t[$f] += (int) ($r->$f ?? 0);
+            }
+        }
+        return $t;
+    };
+
+    // PERBAIKAN: kelompokkan data per bulan, hanya bulan yang ada isinya
+    $bulanData = collect($bidangumum)
+        ->groupBy(function ($i) {
+            return (int) \Carbon\Carbon::parse($i->created_at)->format('n');
+        })
+        ->sortKeys();
+
+    $jumlahKolomLabel = Auth::guard('web')->check() ? 3 : 2;
+@endphp
 <!DOCTYPE html>
 <html>
 
 <head>
-    <title>Cetak Laporan Perbulan - Bidang Umum</title>
+    {{-- PERBAIKAN CETAK: judul tab/nama file PDF --}}
+    <title>Laporan Bidang Umum</title>
     <style>
         table {
             width: 100%;
@@ -14,6 +55,10 @@
         td {
             padding: 6px;
             border: 1px solid black;
+        }
+
+        tr {
+            page-break-inside: avoid;
         }
 
         body {
@@ -66,6 +111,20 @@
             margin-bottom: 5px;
         }
 
+        /* PERBAIKAN: judul tiap bulan */
+        .judul-bulan {
+            width: 100%;
+            background: #b5b5b5;
+            text-align: center;
+            padding: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 25px;
+            margin-bottom: 8px;
+            box-sizing: border-box;
+            page-break-after: avoid;
+        }
+
         .container-grid {
             width: 100%;
             border: none;
@@ -75,11 +134,24 @@
             display: grid;
             grid-template-columns: 50% 50%;
             font-size: 14px;
+            page-break-inside: avoid;
         }
 
+        /* PERBAIKAN CETAK: margin 0 supaya browser tidak mencetak
+           tanggal, judul halaman, dan alamat URL (header/footer bawaan).
+           Mode landscape tetap dipakai. */
         @page {
             size: landscape;
-            margin: 10mm;
+            margin: 0;
+        }
+
+        /* PERBAIKAN CETAK: jarak tepi kertas diganti padding */
+        @media print {
+            body {
+                margin: 0;
+                padding: 10mm;
+                box-sizing: border-box;
+            }
         }
     </style>
 </head>
@@ -103,35 +175,21 @@
             <p>Tanggal Cetak : {{ $formattedDate ?? date('d F Y') }}</p>
         </div>
 
+        {{-- PERBAIKAN: satu blok per bulan, hanya bulan yang ada isinya --}}
+        @forelse($bulanData as $bulanKe => $rows)
+
+        @php
+            $total = $hitungTotal($rows);
+            $no = 1;
+            $bulanTerakhir = $loop->last;
+        @endphp
+
+        <div class="judul-bulan">
+            Bulan {{ $namaBulan[$bulanKe] ?? $bulanKe }} {{ $tanggal ?? date('Y') }}
+        </div>
+
         <table align="center">
-            {{-- [PERUBAHAN 2026-10-09] Header lama dinonaktifkan:
             <thead>
-                <tr style="background: #e0f2fe;">
-                    <th align="center"><b>NO</b></th>
-                    <th align="center"><b>Kecamatan</b></th>
-                    <th align="center"><b>Dusun Lingkungan</b></th>
-                    <th align="center"><b>PKK RW</b></th>
-                    <th align="center"><b>Desa Wisma</b></th>
-                    <th align="center"><b>KRT</b></th>
-                    <th align="center"><b>KK</b></th>
-                    <th align="center"><b>Jiwa Laki</b></th>
-                    <th align="center"><b>Jiwa Perempuan</b></th>
-                    <th align="center"><b>Anggota Laki</b></th>
-                    <th align="center"><b>Anggota Perempuan</b></th>
-                    <th align="center"><b>Umum Laki</b></th>
-                    <th align="center"><b>Umum Perempuan</b></th>
-                    <th align="center"><b>Khusus Laki</b></th>
-                    <th align="center"><b>Khusus Perempuan</b></th>
-                    <th align="center"><b>Honorer Laki</b></th>
-                    <th align="center"><b>Honorer Perempuan</b></th>
-                    <th align="center"><b>Bantuan Laki</b></th>
-                    <th align="center"><b>Bantuan Perempuan</b></th>
-                    <th align="center"><b>Keterangan</b></th>
-                </tr>
-            </thead>
-            --}}
-            <thead>
-                {{-- [PERUBAHAN 2026-10-09] Header diselaraskan persis dengan decbidangumum (hierarki merge 3 baris) --}}
                 <tr style="background: #e0f2fe;">
                     <th scope="col" rowspan="3" align="center" style="vertical-align: middle;">NO</th>
                     @if (Auth::guard('web')->check())
@@ -176,35 +234,7 @@
             </thead>
 
             <tbody>
-                @php
-                $no = 1;
-                $t_dusun = 0; $t_pkk_rw = 0; $t_pkk_rt = 0; $t_desa_wisma = 0; $t_krt = 0; $t_kk = 0;
-                $t_jiwa_l = 0; $t_jiwa_p = 0; $t_anggota_l = 0; $t_anggota_p = 0;
-                $t_umum_l = 0; $t_umum_p = 0; $t_khusus_l = 0; $t_khusus_p = 0;
-                $t_honorer_l = 0; $t_honorer_p = 0; $t_bantuan_l = 0; $t_bantuan_p = 0;
-                @endphp
-
-                @forelse($bidangumum as $item)
-                @php
-                $t_dusun += $item->dusun_lingkungan ?? 0;
-                $t_pkk_rw += $item->PKK_RW ?? 0;
-                $t_pkk_rt += $item->PKK_RT ?? 0;
-                $t_desa_wisma += $item->desa_wisma ?? 0;
-                $t_krt += $item->KRT ?? 0;
-                $t_kk += $item->KK ?? 0;
-                $t_jiwa_l += $item->jiwa_laki ?? 0;
-                $t_jiwa_p += $item->jiwa_perempuan ?? 0;
-                $t_anggota_l += $item->anggota_laki ?? 0;
-                $t_anggota_p += $item->anggota_perempuan ?? 0;
-                $t_umum_l += $item->umum_laki ?? 0;
-                $t_umum_p += $item->umum_perempuan ?? 0;
-                $t_khusus_l += $item->khusus_laki ?? 0;
-                $t_khusus_p += $item->khusus_perempuan ?? 0;
-                $t_honorer_l += $item->honorer_laki ?? 0;
-                $t_honorer_p += $item->honorer_perempuan ?? 0;
-                $t_bantuan_l += $item->bantuan_laki ?? 0;
-                $t_bantuan_p += $item->bantuan_perempuan ?? 0;
-                @endphp
+                @foreach($rows as $item)
                 <tr>
                     <td align="center">{{ $no++ }}</td>
                     @if (Auth::guard('web')->check())
@@ -213,57 +243,40 @@
                     @elseif (Auth::guard('pengguna')->check())
                     <td align="center">{{ $item->nama_desa ?? '-' }}</td>
                     @endif
-                    <td align="center">{{ $item->dusun_lingkungan ?? '-' }}</td>
-                    <td align="center">{{ $item->PKK_RW ?? '-' }}</td>
-                    <td align="center">{{ $item->PKK_RT ?? '-' }}</td>
-                    <td align="center">{{ $item->desa_wisma ?? '-' }}</td>
-                    <td align="center">{{ $item->KRT ?? '-' }}</td>
-                    <td align="center">{{ $item->KK ?? '-' }}</td>
-                    <td align="center">{{ $item->jiwa_laki ?? '0' }}</td>
-                    <td align="center">{{ $item->jiwa_perempuan ?? '0' }}</td>
-                    <td align="center">{{ $item->anggota_laki ?? '0' }}</td>
-                    <td align="center">{{ $item->anggota_perempuan ?? '0' }}</td>
-                    <td align="center">{{ $item->umum_laki ?? '0' }}</td>
-                    <td align="center">{{ $item->umum_perempuan ?? '0' }}</td>
-                    <td align="center">{{ $item->khusus_laki ?? '0' }}</td>
-                    <td align="center">{{ $item->khusus_perempuan ?? '0' }}</td>
-                    <td align="center">{{ $item->honorer_laki ?? '0' }}</td>
-                    <td align="center">{{ $item->honorer_perempuan ?? '0' }}</td>
-                    <td align="center">{{ $item->bantuan_laki ?? '0' }}</td>
-                    <td align="center">{{ $item->bantuan_perempuan ?? '0' }}</td>
+                    @foreach($fields as $idx => $f)
+                    <td align="center">{{ $item->$f ?? ($idx < 6 ? '-' : '0') }}</td>
+                    @endforeach
                 </tr>
-                @empty
-                <tr>
-                    <td colspan="{{ Auth::guard('web')->check() ? 21 : 20 }}" align="center"><i>Tidak ada data laporan untuk dicetak</i></td>
-                </tr>
-                @endforelse
+                @endforeach
             </tbody>
 
             <tfoot>
+                {{-- Total bulan ini --}}
                 <tr style="background-color: #f2f2f2;">
-                    <td colspan="{{ Auth::guard('web')->check() ? 3 : 2 }}" align="center"><b>TOTAL KESELURUHAN</b></td>
-                    <td align="center"><b>{{ $t_dusun }}</b></td>
-                    <td align="center"><b>{{ $t_pkk_rw }}</b></td>
-                    <td align="center"><b>{{ $t_pkk_rt }}</b></td>
-                    <td align="center"><b>{{ $t_desa_wisma }}</b></td>
-                    <td align="center"><b>{{ $t_krt }}</b></td>
-                    <td align="center"><b>{{ $t_kk }}</b></td>
-                    <td align="center"><b>{{ $t_jiwa_l }}</b></td>
-                    <td align="center"><b>{{ $t_jiwa_p }}</b></td>
-                    <td align="center"><b>{{ $t_anggota_l }}</b></td>
-                    <td align="center"><b>{{ $t_anggota_p }}</b></td>
-                    <td align="center"><b>{{ $t_umum_l }}</b></td>
-                    <td align="center"><b>{{ $t_umum_p }}</b></td>
-                    <td align="center"><b>{{ $t_khusus_l }}</b></td>
-                    <td align="center"><b>{{ $t_khusus_p }}</b></td>
-                    <td align="center"><b>{{ $t_honorer_l }}</b></td>
-                    <td align="center"><b>{{ $t_honorer_p }}</b></td>
-                    <td align="center"><b>{{ $t_bantuan_l }}</b></td>
-                    <td align="center"><b>{{ $t_bantuan_p }}</b></td>
-                    <td></td>
+                    <td colspan="{{ $jumlahKolomLabel }}" align="center"><b>TOTAL BULAN {{ strtoupper($namaBulan[$bulanKe] ?? $bulanKe) }}</b></td>
+                    @foreach($fields as $f)
+                    <td align="center"><b>{{ $total[$f] }}</b></td>
+                    @endforeach
                 </tr>
+
+                {{-- Total keseluruhan tahun, hanya di tabel bulan terakhir (jika lebih dari satu bulan) --}}
+                @if($bulanTerakhir && $bulanData->count() > 1)
+                @php $totalTahun = $hitungTotal($bidangumum); @endphp
+                <tr style="background-color: #d9d9d9;">
+                    <td colspan="{{ $jumlahKolomLabel }}" align="center"><b>TOTAL KESELURUHAN TAHUN {{ $tanggal ?? date('Y') }}</b></td>
+                    @foreach($fields as $f)
+                    <td align="center"><b>{{ $totalTahun[$f] }}</b></td>
+                    @endforeach
+                </tr>
+                @endif
             </tfoot>
         </table>
+
+        @empty
+
+        <p align="center"><i>Tidak ada data laporan untuk dicetak</i></p>
+
+        @endforelse
 
         @php
 

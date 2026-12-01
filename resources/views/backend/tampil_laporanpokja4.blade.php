@@ -49,7 +49,7 @@
     }
 
     .header {
-      background: #fff !important;
+      background: #0baaff !important;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
       height: 70px !important;
       padding: 0 20px !important;
@@ -75,13 +75,13 @@
       font-weight: 700;
       font-family: "Poppins", sans-serif !important;
       line-height: 1.3;
-      color: #1a1a1a;
+      color: #ffffff;
       white-space: nowrap;
       display: inline-block;
     }
 
     .toggle-sidebar-btn {
-      color: #1a1a1a !important;
+      color: #ffffff !important;
       font-size: 24px !important;
       cursor: pointer !important;
       padding: 10px 15px !important;

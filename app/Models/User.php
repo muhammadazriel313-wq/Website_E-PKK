@@ -62,11 +62,17 @@ class User extends Authenticatable
     public static function getPrimaryAdminContact(): array
     {
         $envPhone = env('ADMIN_WHATSAPP_NUMBER');
-        $fallbackNumber = '6285732425272';
         $adminName = 'Admin E-PKK Kabupaten Nganjuk';
 
-        if (!empty($envPhone)) {
-            $normalized = self::normalizeWhatsAppNumber($envPhone);
+        // Nomor resmi admin, disamakan dengan aplikasi mobile.
+        $officialNumber = '6285732425272';
+
+        foreach ([$envPhone, $officialNumber] as $candidate) {
+            if (empty($candidate)) {
+                continue;
+            }
+
+            $normalized = self::normalizeWhatsAppNumber($candidate);
             if (strlen($normalized) >= 10) {
                 return [
                     'phone_number' => $normalized,
@@ -76,31 +82,9 @@ class User extends Authenticatable
             }
         }
 
-        try {
-            $admin = self::query()
-                ->whereNotNull('nomer_telepon')
-                ->where('nomer_telepon', '>', 0)
-                ->orderByRaw("CASE WHEN email = 'pkknganjuk3005@gmail.com' THEN 0 ELSE 1 END")
-                ->orderBy('id', 'asc')
-                ->first();
-
-            if ($admin) {
-                $normalized = self::normalizeWhatsAppNumber($admin->nomer_telepon);
-                if (strlen($normalized) >= 10) {
-                    return [
-                        'phone_number' => $normalized,
-                        'display_number' => '0' . substr($normalized, 2),
-                        'name' => $admin->name ?: $adminName,
-                    ];
-                }
-            }
-        } catch (\Throwable $e) {
-            // Gunakan fallback jika database tidak dapat diakses
-        }
-
         return [
-            'phone_number' => $fallbackNumber,
-            'display_number' => '0' . substr($fallbackNumber, 2),
+            'phone_number' => $officialNumber,
+            'display_number' => '0' . substr($officialNumber, 2),
             'name' => $adminName,
         ];
     }

@@ -18,10 +18,16 @@ use App\Http\Controllers\Api\RiwayatController;
 //  AUTH GROUP
 Route::prefix('auth')->group(function () {
 
-    //  LOGIN
+    // LOGIN
     Route::post('/login', [AuthController::class, 'login']);
 
-    //  REGISTER
+    // KONTAK ADMIN WHATSAPP
+    Route::get('/admin-contact', [AuthController::class, 'getAdminContact']);
+
+    // CEK BATASAN 1 AKUN PER WILAYAH SEBELUM OTP
+    Route::match(['get', 'post'], '/check-region', [AuthController::class, 'checkRegion']);
+
+    // REGISTER
     Route::post('/register', [AuthController::class, 'register']);
 
     //  GET ROLE

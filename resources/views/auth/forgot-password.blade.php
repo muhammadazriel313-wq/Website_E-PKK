@@ -293,57 +293,57 @@
       <!-- Logo Section -->
       <div class="logo-section">
         <h1>Lupa Kata Sandi</h1>
-        <p>Lupa kata sandi Anda? Tidak masalah. Beri tahu kami alamat email Anda dan kami akan mengirimi Anda tautan setel ulang kata sandi melalui email yang anda inputkan.</p>
+        <p>Untuk menjaga keamanan akun, permintaan reset kata sandi kini ditangani langsung oleh Admin melalui WhatsApp.</p>
       </div>
 
-      <!-- Alert Messages -->
-      @if ($message = Session::get('errors'))
-      <div class="alert alert-danger" role="alert">
-        {{ $message }}
+      @php
+        $waContact = \App\Models\User::getPrimaryAdminContact();
+        $waNumber = $adminWaNumber ?? $waContact['phone_number'];
+        $waDisplay = $adminWaDisplay ?? $waContact['display_number'];
+        $waHref = $adminWaUrl ?? \App\Models\User::getAdminWhatsAppUrl();
+      @endphp
+
+      <div class="form-group">
+        <label for="akunInput">Email atau Nomor WhatsApp Akun Anda (Opsional) :</label>
+        <input
+          type="text"
+          id="akunInput"
+          placeholder="Contoh: 0812xxxx atau email@contoh.com"
+        />
       </div>
-      @endif
 
-      @if ($message = Session::get('success'))
-      <div class="alert alert-success" role="alert">
-        {{ $message }}
+      <a href="{{ $waHref }}"
+         id="btnWaAdmin"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="return openWaAdmin(event)"
+         class="btn-submit"
+         style="display: inline-block; text-align: center; text-decoration: none; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); box-shadow: 0 4px 16px rgba(22, 163, 74, 0.3);">
+        Hubungi Admin via WhatsApp ({{ $waDisplay }})
+      </a>
+
+      <div class="whatsapp-link">
+        <a href="{{ route('login') }}">Kembali ke halaman Login</a>
       </div>
-      @endif
-
-      @if ($errors->any())
-      <div class="alert alert-danger">
-        <ul>
-          @foreach ($errors->all() as $error)
-          <li>{{ $error }}</li>
-          @endforeach
-        </ul>
-      </div>
-      @endif
-
-      <!-- Form -->
-      <form action="{{ route('password.email') }}" method="POST">
-        @csrf
-        
-        <div class="form-group">
-          <label for="email">Email :</label>
-          <input 
-            type="email" 
-            name="email" 
-            id="email"
-            required 
-            oninvalid="this.setCustomValidity('Harap masukkan email anda')"
-            oninput="this.setCustomValidity('')"
-            placeholder="Masukkan email anda"
-          />
-        </div>
-
-        <button type="submit" class="btn-submit">Kirim</button>
-
-        <div class="whatsapp-link">
-          <a href="{{ url('/otp') }}">Atur sandi dengan nomor WhatsApp</a>
-        </div>
-      </form>
     </div>
   </div>
+
+  <script>
+    function openWaAdmin(event) {
+      event.preventDefault();
+      const adminWa = @json($waNumber);
+      const akunInput = document.getElementById('akunInput');
+      const akun = akunInput ? akunInput.value.trim() : '';
+      let message = 'Halo Admin E-PKK Kabupaten Nganjuk, saya lupa kata sandi akun saya';
+      if (akun) {
+        message += ' (Akun: ' + akun + ')';
+      }
+      message += '. Mohon bantuan untuk reset kata sandi.';
+      const url = 'https://wa.me/' + adminWa + '?text=' + encodeURIComponent(message);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return false;
+    }
+  </script>
 
 </body>
 

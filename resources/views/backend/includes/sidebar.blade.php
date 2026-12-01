@@ -10,6 +10,15 @@
             </a>
         </li>
 
+        {{-- Pengguna (Kabupaten) --}}
+        <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('pengguna.*') ? '' : 'collapsed' }}"
+                href="{{ route('pengguna.index') }}">
+                <i class="bi bi-people"></i>
+                <span>Pengguna</span>
+            </a>
+        </li>
+
         {{-- Peringkat --}}
         <li class="nav-item">
             <a class="nav-link {{ request()->routeIs('peringkat') ? '' : 'collapsed' }}"
@@ -162,7 +171,7 @@
         <li class="nav-item">
             <a class="nav-link collapsed text-danger fw-semibold" href="#" onclick="confirmLogout(event)">
                 <i class="bi bi-box-arrow-left text-danger"></i>
-                <span>Logout</span>
+                <span>Keluar</span>
             </a>
         </li>
 

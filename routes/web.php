@@ -513,6 +513,9 @@ Route::middleware(['auth:web,pengguna', 'prevent-back-history'])->group(function
 
     Route::post('/export-pokja4', [Pokja4ExportController::class, 'exportToSheet'])->name('export.pokja4');
     Route::get('/api-export/pokja2', [App\Http\Controllers\backend\Pokja2Controller::class, 'getExportData'])->name('pokja2.exportJson');
+    Route::post('/export-pokja2/sheets', [App\Http\Controllers\backend\Pokja2Controller::class, 'exportToSheet'])
+        ->middleware(['throttle:6,1'])
+        ->name('pokja2.sheets.export');
     Route::get('/api-export/pokja3', [App\Http\Controllers\backend\Pokja3Controller::class, 'getExportData'])->name('pokja3.exportJson');
     Route::get('/export-excel/pokja3', [App\Http\Controllers\backend\Pokja3Controller::class, 'exportExcel'])->name('pokja3.exportExcel');
 
@@ -529,6 +532,14 @@ Route::middleware(['auth:web,pengguna', 'prevent-back-history'])->group(function
         Route::resource('input_berita', App\Http\Controllers\backend\InputBeritaController::class);
         Route::resource('input_pengumuman', App\Http\Controllers\backend\InputPengumumanController::class);
     });
+
+    /*
+    |--------------------------------------------------------------------------
+    | PENGGUNA (ADMIN KABUPATEN & KECAMATAN)
+    |--------------------------------------------------------------------------
+    */
+    Route::get('pengguna/villages/{id_subdistrict}', [App\Http\Controllers\backend\PenggunaController::class, 'getVillages'])->name('pengguna.villages');
+    Route::resource('pengguna', App\Http\Controllers\backend\PenggunaController::class);
     
 
 

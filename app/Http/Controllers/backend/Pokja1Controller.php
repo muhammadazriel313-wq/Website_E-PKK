@@ -13,7 +13,6 @@ class Pokja1Controller extends Controller
     public function index()
     {
         $modelPertama = 0;
-        $modelKedua = 0;
         $modelKetiga = 0;
 
         // =====================================
@@ -32,19 +31,6 @@ class Pokja1Controller extends Controller
                         ->orWhere(function ($q) {
                             $q->where('users_mobile.id_role', 2)
                                 ->whereIn('laporan_penghayatan_n_pengamalan.status', ['Proses', 'proses', 'PROSES', 'Menunggu', 'menunggu', 'MENUNGGU', 'Disetujui2']);
-                        });
-                })->count();
-
-            $modelKedua = DB::table('laporan_gotong_royong')
-                ->leftJoin('users_mobile', 'laporan_gotong_royong.id_user', '=', 'users_mobile.id')
-                ->where(function ($query) {
-                    $query->where(function ($q) {
-                        $q->where('users_mobile.id_role', 1)
-                            ->whereIn('laporan_gotong_royong.status', ['Disetujui1', 'Disetujui2']);
-                    })
-                        ->orWhere(function ($q) {
-                            $q->where('users_mobile.id_role', 2)
-                                ->whereIn('laporan_gotong_royong.status', ['Proses', 'proses', 'PROSES', 'Menunggu', 'menunggu', 'MENUNGGU', 'Disetujui2']);
                         });
                 })->count();
 
@@ -77,13 +63,6 @@ class Pokja1Controller extends Controller
                     ->whereIn('laporan_penghayatan_n_pengamalan.status', $statusKecamatan)
                     ->count();
 
-                $modelKedua = DB::table('laporan_gotong_royong')
-                    ->leftJoin('users_mobile', 'laporan_gotong_royong.id_user', '=', 'users_mobile.id')
-                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)
-                    ->where('users_mobile.id_role', 1)
-                    ->whereIn('laporan_gotong_royong.status', $statusKecamatan)
-                    ->count();
-
                 $modelKetiga = DB::table('laporan_kader_pokja1')
                     ->leftJoin('users_mobile', 'laporan_kader_pokja1.id_user', '=', 'users_mobile.id')
                     ->where('users_mobile.id_subdistrict', $user->id_subdistrict)
@@ -95,7 +74,7 @@ class Pokja1Controller extends Controller
 
         $spreadsheetUrl = config('services.sheets.spreadsheet_url');
 
-        return view('backend.pokja1', compact('modelPertama', 'modelKedua', 'modelKetiga', 'spreadsheetUrl'));
+        return view('backend.pokja1', compact('modelPertama', 'modelKetiga', 'spreadsheetUrl'));
     }
 
     /*
@@ -114,11 +93,6 @@ class Pokja1Controller extends Controller
         })->when($tahun, function ($q) use ($tahun) {
             return $q->whereYear('created_at', $tahun);
         })->count();
-        $modelKedua = DB::table('laporan_gotong_royong')->when($bulan, function ($q) use ($bulan) {
-            return $q->whereMonth('created_at', $bulan);
-        })->when($tahun, function ($q) use ($tahun) {
-            return $q->whereYear('created_at', $tahun);
-        })->count();
         $modelKetiga = DB::table('laporan_kader_pokja1')->when($bulan, function ($q) use ($bulan) {
             return $q->whereMonth('created_at', $bulan);
         })->when($tahun, function ($q) use ($tahun) {
@@ -128,7 +102,7 @@ class Pokja1Controller extends Controller
         // Menyimpan nilai filter untuk ditampilkan lagi di dropdown
         $spreadsheetUrl = config('services.sheets.spreadsheet_url');
 
-        return view('backend.pokja1', compact('modelPertama', 'modelKedua', 'modelKetiga', 'bulan', 'tahun', 'spreadsheetUrl'));
+        return view('backend.pokja1', compact('modelPertama', 'modelKetiga', 'bulan', 'tahun', 'spreadsheetUrl'));
     }
 
     /*
@@ -180,36 +154,6 @@ class Pokja1Controller extends Controller
             );
 
         // =====================================================
-        // QUERY GOTONG ROYONG
-        // =====================================================
-
-        // [PERUBAHAN 2026-10-09] Ditambahkan leftJoin village dan select village.name as nama_desa
-        $queryGotongRoyong = DB::table('laporan_gotong_royong')
-            ->leftJoin(
-                'users_mobile',
-                'laporan_gotong_royong.id_user',
-                '=',
-                'users_mobile.id'
-            )
-            ->leftJoin(
-                'subdistrict',
-                'users_mobile.id_subdistrict',
-                '=',
-                'subdistrict.id'
-            )
-            ->leftJoin(
-                'village',
-                'users_mobile.id_village',
-                '=',
-                'village.id'
-            )
-            ->select(
-                'laporan_gotong_royong.*',
-                'subdistrict.name as nama_kec',
-                'village.name as nama_desa'
-            );
-
-        // =====================================================
         // QUERY KADER POKJA 1
         // =====================================================
 
@@ -254,11 +198,6 @@ class Pokja1Controller extends Controller
                 ['Disetujui2', 'disetujui2', 'DISETUJUI2']
             );
 
-            $queryGotongRoyong->whereIn(
-                'laporan_gotong_royong.status',
-                ['Disetujui2', 'disetujui2', 'DISETUJUI2']
-            );
-
             $queryKaderPokja->whereIn(
                 'laporan_kader_pokja1.status',
                 ['Disetujui2', 'disetujui2', 'DISETUJUI2']
@@ -283,14 +222,6 @@ class Pokja1Controller extends Controller
                         ['Disetujui1', 'disetujui1', 'DISETUJUI1']
                     );
 
-                $queryGotongRoyong
-                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)
-                    ->where('users_mobile.id_role', 1)
-                    ->whereIn(
-                        'laporan_gotong_royong.status',
-                        ['Disetujui1', 'disetujui1', 'DISETUJUI1']
-                    );
-
                 $queryKaderPokja
                     ->where('users_mobile.id_subdistrict', $user->id_subdistrict)
                     ->where('users_mobile.id_role', 1)
@@ -311,10 +242,6 @@ class Pokja1Controller extends Controller
                 ->whereMonth('laporan_penghayatan_n_pengamalan.created_at', $bulan)
                 ->whereYear('laporan_penghayatan_n_pengamalan.created_at', $tahun);
 
-            $queryGotongRoyong
-                ->whereMonth('laporan_gotong_royong.created_at', $bulan)
-                ->whereYear('laporan_gotong_royong.created_at', $tahun);
-
             $queryKaderPokja
                 ->whereMonth('laporan_kader_pokja1.created_at', $bulan)
                 ->whereYear('laporan_kader_pokja1.created_at', $tahun);
@@ -322,9 +249,6 @@ class Pokja1Controller extends Controller
 
             $queryPenghayatan
                 ->whereYear('laporan_penghayatan_n_pengamalan.created_at', $tahun);
-
-            $queryGotongRoyong
-                ->whereYear('laporan_gotong_royong.created_at', $tahun);
 
             $queryKaderPokja
                 ->whereYear('laporan_kader_pokja1.created_at', $tahun);
@@ -336,10 +260,6 @@ class Pokja1Controller extends Controller
 
         $penghayatan = $queryPenghayatan
             ->orderBy('laporan_penghayatan_n_pengamalan.created_at', 'desc')
-            ->get();
-
-        $gotongroyong = $queryGotongRoyong
-            ->orderBy('laporan_gotong_royong.created_at', 'desc')
             ->get();
 
         $laporanpokja1 = $queryKaderPokja
@@ -373,7 +293,6 @@ class Pokja1Controller extends Controller
 
         return view($viewName, compact(
             'penghayatan',
-            'gotongroyong',
             'laporanpokja1',
             'wakil',
             'ketua',
@@ -395,7 +314,6 @@ class Pokja1Controller extends Controller
         // Pilih tabel berdasarkan bidang
         $tabel = '';
         if ($bidang == 'penghayatan') $tabel = 'laporan_penghayatan_n_pengamalan';
-        elseif ($bidang == 'gotongroyong') $tabel = 'laporan_gotong_royong';
         elseif ($bidang == 'kader') $tabel = 'laporan_kader_pokja1';
         else return response()->json(['status' => 'error', 'message' => 'Bidang tidak valid.']);
 
@@ -498,27 +416,6 @@ class Pokja1Controller extends Controller
                     $row['PKBN: Vol'] = $item->pkbn_vol ?? 0;
                     $row['PKBN: Metode'] = $item->pkbn_metode ?? '-';
                     $row['PKBN: Sasaran'] = $item->pkbn_sasaran ?? 0;
-
-                    $row['Sumber Dana'] = $item->sumber_dana ?? '-';
-                    $row['Hasil Kegiatan'] = $item->hasil_kegiatan ?? '-';
-                } elseif ($bidang == 'gotongroyong') {
-                    $row['KERJA BAKTI: Kegiatan'] = $item->kerja_bakti_kegiatan ?? ($item->jenis_kegiatan == 'Kerja Bakti' ? 'Kerja Bakti' : '-');
-                    $row['KERJA BAKTI: Vol'] = $item->kerja_bakti_vol ?? ($item->kerja_bakti > 0 ? $item->kerja_bakti : 0);
-                    $row['KERJA BAKTI: Metode'] = $item->kerja_bakti_metode ?? '-';
-                    $row['KERJA BAKTI: Sasaran'] = $item->kerja_bakti_sasaran ?? 0;
-
-                    $row['BANTUAN YATIM: Kegiatan'] = $item->bantuan_yatim_kegiatan ?? ($item->jenis_kegiatan == 'Bantuan Anak Yatim' ? 'Santunan Yatim' : '-');
-                    $row['BANTUAN YATIM: Vol'] = $item->bantuan_yatim_vol ?? ($item->rukun_kematian > 0 ? $item->rukun_kematian : 0);
-                    $row['BANTUAN YATIM: Metode'] = $item->bantuan_yatim_metode ?? '-';
-                    $row['BANTUAN YATIM: Sasaran'] = $item->bantuan_yatim_sasaran ?? 0;
-
-                    $row['KEGIATAN SOSIAL: Kegiatan'] = $item->kegiatan_sosial_kegiatan ?? ($item->jenis_kegiatan == 'Kegiatan Sosial' ? 'Kegiatan Sosial' : '-');
-                    $row['KEGIATAN SOSIAL: Vol'] = $item->kegiatan_sosial_vol ?? (($item->keagamaan ?? 0) > 0 ? $item->keagamaan : (($item->jimpitan ?? 0) > 0 ? $item->jimpitan : (($item->arisan ?? 0) > 0 ? $item->arisan : 0)));
-                    $row['KEGIATAN SOSIAL: Metode'] = $item->kegiatan_sosial_metode ?? '-';
-                    $row['KEGIATAN SOSIAL: Sasaran'] = $item->kegiatan_sosial_sasaran ?? 0;
-
-                    $row['Sumber Dana'] = $item->sumber_dana ?? '-';
-                    $row['Hasil Kegiatan'] = $item->hasil_kegiatan ?? '-';
                 } elseif ($bidang == 'kader') {
                     $row['Kader PKBN'] = $item->PKBN ?? 0;
                     $row['Kader PKDRT'] = $item->PKDRT ?? 0;

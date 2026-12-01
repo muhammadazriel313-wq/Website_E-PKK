@@ -28,7 +28,7 @@ class Pokja1DistrictSpreadsheetController extends Controller
         $validator = Validator::make($request->all(), [
             'tahun' => ['required', 'integer', 'min:2021', 'max:' . (now()->year + 1)],
             'bulan' => ['nullable', 'integer', 'between:1,12'],
-            'bidang' => ['required', 'in:semua,penghayatan,gotongroyong,kader'],
+            'bidang' => ['required', 'in:semua,penghayatan'],
             'id_kecamatan' => ['prohibited'],
             'nama_kecamatan' => ['prohibited'],
             'target' => ['prohibited'],
@@ -79,7 +79,7 @@ class Pokja1DistrictSpreadsheetController extends Controller
                 return response()->json(['status' => 'error', 'message' => is_array($result) && isset($result['message']) ? (string) $result['message'] : 'Spreadsheet mengembalikan respons yang tidak dapat dibaca.'], 502);
             }
 
-            $allowedTabs = ['penghayatan dan pengamalan pancasila', 'gotong royong', 'KADER POKJA 1'];
+            $allowedTabs = ['penghayatan dan pengamalan pancasila'];
             $rawResults = $result['results'] ?? null;
             $fileUrl = $result['file_url'] ?? null;
             if (!is_array($rawResults) || !is_string($fileUrl) || !preg_match('~^https://docs\.google\.com/spreadsheets/d/([A-Za-z0-9_-]+)/edit$~', $fileUrl, $fileMatches)) {

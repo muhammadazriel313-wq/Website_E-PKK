@@ -76,7 +76,6 @@ Route::post('/report/laporan-umum', [ReportController::class, 'storeLaporanUmum'
 // POKJA 1
 Route::get('/export/pokja1', [Pokja1ExportApiController::class, 'index']);
 Route::post('/report/kader-pokja1', [ReportController::class, 'insertKaderPokja1']);
-Route::post('/report/gotong-royong', [ReportController::class, 'insertGotongRoyong']);
 Route::post('/report/penghayatan', [ReportController::class, 'insertPenghayatan']);
 
 // POKJA 2

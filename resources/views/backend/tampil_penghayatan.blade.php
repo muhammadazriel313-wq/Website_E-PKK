@@ -90,7 +90,7 @@
       <div class="row">
         <div class="col-md-12 mx-auto mt-2">
           <div class="pagetitle">
-            <h1>Review Laporan Penghayatan Dan Pengamalan Pancasila</h1>
+            <h1>Review Laporan Penghayatan dan Pengamalan Pancasila - Gotong Royong</h1>
           </div><!-- End Page Title -->
           <div class="card">
             <div class="card-body mt-4">
@@ -217,16 +217,6 @@
                     <div class="col-md-3 mb-3">
                       <label class="form-label">Jml Sasaran</label>
                       <input type="text" class="form-control" value="{{ $data->pkbn_sasaran ?? '-' }}" readonly />
-                    </div>
-
-                    <div class="col-12 mt-4 mb-2"><h5>Informasi Tambahan</h5><hr></div>
-                    <div class="col-md-6 mb-3">
-                      <label class="form-label">Sumber Dana</label>
-                      <input type="text" class="form-control" value="{{ $data->sumber_dana ?? '-' }}" readonly />
-                    </div>
-                    <div class="col-md-6 mb-3">
-                      <label class="form-label">Hasil Kegiatan</label>
-                      <textarea class="form-control" rows="3" readonly>{{ $data->hasil_kegiatan ?? '-' }}</textarea>
                     </div>
                   </div>
 

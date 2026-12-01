@@ -84,12 +84,12 @@
 
         <div class="pagetitle">
             <div class="d-flex align-items-center gap-3 mb-3">
-              <a href="{{ route('pokja1.index') }}" onclick="if (window.history.length > 1) { window.history.back(); return false; }"
+              <a href="{{ route('pokja1.index') }}"
                 class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
                 style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
                 <i class="bi bi-arrow-left"></i>
               </a>
-              <h1 class="mb-0">Laporan Penghayatan Dan Pengamalan Pancasila</h1>
+              <h1 class="mb-0">Laporan Penghayatan dan Pengamalan Pancasila - Gotong Royong</h1>
             </div>
           </div><!-- End Page Title -->
 

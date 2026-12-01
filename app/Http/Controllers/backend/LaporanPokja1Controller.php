@@ -128,15 +128,6 @@ class LaporanPokja1Controller extends Controller
         $bulan = $request->bulan;
         $tahun = $request->tahun;
 
-        $gotongroyong = DB::table('laporan_gotong_royong')
-            ->leftJoin('users_mobile', 'laporan_gotong_royong.id_user', '=', 'users_mobile.id')
-            ->leftJoin('subdistrict', 'users_mobile.id_subdistrict', '=', 'subdistrict.id')
-            ->select('laporan_gotong_royong.*', 'subdistrict.name as nama_kec')
-            ->when($bulan, fn($q) => $q->whereMonth('laporan_gotong_royong.created_at', $bulan))
-            ->when($tahun, fn($q) => $q->whereYear('laporan_gotong_royong.created_at', $tahun))
-            ->whereIn('status', ['Disetujui2', 'disetujui2'])
-            ->get();
-
         $penghayatan = DB::table('laporan_penghayatan_n_pengamalan')
             ->leftJoin('users_mobile', 'laporan_penghayatan_n_pengamalan.id_user', '=', 'users_mobile.id')
             ->leftJoin('subdistrict', 'users_mobile.id_subdistrict', '=', 'subdistrict.id')
@@ -157,7 +148,7 @@ class LaporanPokja1Controller extends Controller
 
         $formattedDate = now()->format('d F Y');
 
-        return view('backend.cetak_pokja1', compact('gotongroyong', 'penghayatan', 'laporanpokja1', 'bulan', 'tahun', 'formattedDate'));
+        return view('backend.cetak_pokja1', compact('penghayatan', 'laporanpokja1', 'bulan', 'tahun', 'formattedDate'));
     }
 
     // --- 6. EXPORT KE GOOGLE SHEETS ---
@@ -169,12 +160,7 @@ class LaporanPokja1Controller extends Controller
         $data = [];
 
         try {
-            if ($bidang == 'gotongroyong') {
-                $data = DB::table('laporan_gotong_royong')
-                    ->when($bulan, fn($q) => $q->whereMonth('created_at', $bulan))
-                    ->when($tahun, fn($q) => $q->whereYear('created_at', $tahun))
-                    ->whereIn('status', ['Disetujui2', 'disetujui2'])->get();
-            } elseif ($bidang == 'penghayatan') {
+            if ($bidang == 'penghayatan') {
                 $data = DB::table('laporan_penghayatan_n_pengamalan')
                     ->when($bulan, fn($q) => $q->whereMonth('created_at', $bulan))
                     ->when($tahun, fn($q) => $q->whereYear('created_at', $tahun))

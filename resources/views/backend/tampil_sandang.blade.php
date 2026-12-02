@@ -228,19 +228,6 @@
                   </div>
 
                   <div class="form-outline mb-4 mt-3">
-                    <label for="kader_sandang" class="form-label fw-semibold">
-                      Jumlah Kader Sandang
-                    </label>
-
-                    <input type="text"
-                      name="kader_sandang"
-                      id="kader_sandang"
-                      class="form-control"
-                      readonly
-                      value="{{ $data->kader_sandang ?? 0 }}" />
-                  </div>
-
-                  <div class="form-outline mb-4 mt-3">
                     <label for="industri_pangan" class="form-label fw-semibold">
                       Industri Rumah Tangga: Pangan
                     </label>
@@ -298,10 +285,6 @@
 
                       <option value="Revisi">
                         Revisi
-                      </option>
-
-                      <option value="Ditolak">
-                        Ditolak
                       </option>
 
                       @if(Auth::guard('pengguna')->check())

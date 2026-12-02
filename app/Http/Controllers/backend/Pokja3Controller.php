@@ -57,6 +57,7 @@ class Pokja3Controller extends Controller
                     });
                 })->count();
 
+
             $modelKetiga = DB::table('laporan_perumahan')
                 ->leftJoin('users_mobile', 'laporan_perumahan.id_user', '=', 'users_mobile.id')
                 ->where(function ($query) {
@@ -117,6 +118,7 @@ class Pokja3Controller extends Controller
                     })
                     ->whereIn('laporan_sandang.status', $statusKecamatan)
                     ->count();
+
 
                 $modelKetiga = DB::table('laporan_perumahan')
                     ->leftJoin('users_mobile', 'laporan_perumahan.id_user', '=', 'users_mobile.id')

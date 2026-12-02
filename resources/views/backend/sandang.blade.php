@@ -147,7 +147,6 @@
                   <th class="text-center align-middle" rowspan="2" scope="col">Desa</th>
                 @endif
                 
-                <th scope="col" rowspan="2" class="text-center align-middle header-group-title" style="background-color: #fce7f3;">JML KADER SANDANG</th>
                 <th scope="col" colspan="3" class="text-center header-group-title" style="background-color: #f8fafc;">INDUSTRI RUMAH TANGGA</th>
                 
                 <th scope="col" rowspan="2" class="text-center align-middle">Status</th>
@@ -173,7 +172,6 @@
                   <td class="text-center">{{ $sehat1->nama_desa ?? '-' }}</td>
                 @endif
                 
-                <td class="text-center fw-semibold text-danger">{{ $sehat1->kader_sandang ?? 0 }}</td>
                 <td class="text-center">{{ $sehat1->industri_pangan ?? $sehat1->pangan ?? 0 }}</td>
                 <td class="text-center">{{ $sehat1->industri_sandang ?? $sehat1->sandang ?? 0 }}</td>
                 <td class="text-center">{{ $sehat1->jasa ?? 0 }}</td>
@@ -205,7 +203,7 @@
               </tr>
               @empty
               <tr>
-                <td colspan="10" class="text-center py-5">
+                <td colspan="9" class="text-center py-5">
                   <div class="alert alert-danger mb-0">
                     <i class="bi bi-exclamation-triangle-fill me-2"></i> Tidak ada data laporan program Sandang yang menunggu persetujuan.
                   </div>

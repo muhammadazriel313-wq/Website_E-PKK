@@ -18,7 +18,6 @@ class RiwayatController extends Controller
         1 => [
             'laporan_kader_pokja1',
             'laporan_penghayatan_n_pengamalan',
-            'laporan_gotong_royong',
             'galerys'
         ],
 
@@ -63,7 +62,6 @@ class RiwayatController extends Controller
         1 => [
             'KP1'   => 'laporan_kader_pokja1',
             'KP1B1' => 'laporan_penghayatan_n_pengamalan',
-            'KP1B2' => 'laporan_gotong_royong',
             'GAL'   => 'galerys'
         ],
 
@@ -1204,6 +1202,7 @@ class RiwayatController extends Controller
             'id_user'         => $row->id_user,
             'status'          => $this->mapGaleriStatus($row->status),
             'created_at'      => $row->created_at,
+            'updated_at'      => $row->updated_at,
             'id_role'         => $row->id_role,
             'id_organization' => $row->id_organization,
 

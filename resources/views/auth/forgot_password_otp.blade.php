@@ -306,69 +306,57 @@
     <div class="glass-card">
       <!-- Header Section -->
       <div class="header-section">
-        <h1>Atur Sandi via WhatsApp</h1>
-        <p>Masukkan nomor WhatsApp Anda untuk menerima kode OTP.</p>
+        <h1>Lupa Kata Sandi</h1>
+        <p>Silakan hubungi Admin melalui WhatsApp untuk mendapatkan bantuan pengaturan ulang kata sandi akun Anda.</p>
       </div>
 
-      <!-- Alert Messages -->
-      @if (session('success'))
-      <div class="alert alert-success">{{ session('success') }}</div>
-      @endif
+      @php
+        $waContact = \App\Models\User::getPrimaryAdminContact();
+        $waNumber = $adminWaNumber ?? $waContact['phone_number'];
+        $waDisplay = $adminWaDisplay ?? $waContact['display_number'];
+        $waHref = $adminWaUrl ?? \App\Models\User::getAdminWhatsAppUrl();
+      @endphp
 
-      @if ($errors->any())
-      <div class="alert alert-danger">{{ $errors->first() }}</div>
-      @endif
+      <div class="form-group">
+        <label for="phone_number">Nomor WhatsApp Akun Anda (Opsional) :</label>
+        <input 
+          type="tel" 
+          name="phone_number" 
+          id="phone_number"
+          placeholder="08xxxxxxxxxxx"
+        />
+      </div>
 
-      <!-- Form -->
-      <form action="{{ route('otp.send') }}" method="POST" id="otpForm">
-        @csrf
-        
-        <div class="form-group">
-          <label for="phone_number">Nomor WhatsApp :</label>
-          <input 
-            type="tel" 
-            name="phone_number" 
-            id="phone_number"
-            pattern="08[0-9]{9,12}"
-            title="Masukkan nomor WhatsApp yang valid (contoh: 081234567890)"
-            placeholder="08xxxxxxxxxxx"
-            required
-          />
-        </div>
+      <a href="{{ $waHref }}"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="return openWaOtpAdmin(event)"
+         class="btn-submit"
+         style="display: inline-block; text-align: center; text-decoration: none; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); box-shadow: 0 4px 16px rgba(22, 163, 74, 0.3);">
+        Hubungi Admin via WhatsApp ({{ $waDisplay }})
+      </a>
 
-        <button type="submit" class="btn-submit" id="submitBtn">
-          <span id="submitText">Kirim OTP</span>
-          <span id="spinner" class="spinner d-none"></span>
-        </button>
-
-        <div class="back-link">
-          <a href="{{ route('login') }}">Kembali ke Login</a>
-        </div>
-      </form>
+      <div class="back-link">
+        <a href="{{ route('login') }}">Kembali ke Login</a>
+      </div>
     </div>
   </div>
 
   <script>
-    document.getElementById('otpForm').addEventListener('submit', function() {
-      document.getElementById('submitText').classList.add('d-none');
-      document.getElementById('spinner').classList.remove('d-none');
-      document.getElementById('submitBtn').disabled = true;
-    });
-  </script>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const alerts = document.querySelectorAll('.alert-success, .alert-warning, .alert-info');
-      alerts.forEach(function (alert) {
-        if (!alert.id && !alert.classList.contains('d-none')) {
-          setTimeout(function () {
-            alert.style.transition = 'opacity 0.5s ease';
-            alert.style.opacity = '0';
-            setTimeout(function () { alert.remove(); }, 500);
-          }, 3000);
-        }
-      });
-    });
+    function openWaOtpAdmin(event) {
+      event.preventDefault();
+      const adminWa = @json($waNumber);
+      const phoneInput = document.getElementById('phone_number');
+      const phone = phoneInput ? phoneInput.value.trim() : '';
+      let message = 'Halo Admin E-PKK Kabupaten Nganjuk, saya lupa kata sandi akun saya';
+      if (phone) {
+        message += ' (Nomor WA: ' + phone + ')';
+      }
+      message += '. Mohon bantuan untuk reset kata sandi.';
+      const url = 'https://wa.me/' + adminWa + '?text=' + encodeURIComponent(message);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return false;
+    }
   </script>
 
 </body>

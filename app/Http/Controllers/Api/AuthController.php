@@ -3,13 +3,232 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
+    /**
+     * Ambil kontak WhatsApp Admin utama untuk kebutuhan lupa sandi / bantuan.
+     */
+    public function getAdminContact()
+    {
+        $contact = User::getPrimaryAdminContact();
+
+        return response()->json([
+            'statusCode' => 200,
+            'message' => 'Successfully fetched admin contact!',
+            'data' => $contact,
+            'error' => null,
+        ], 200);
+    }
+
+    /**
+     * Cari subdistrict berdasarkan ID atau nama.
+     */
+    private function resolveSubdistrict($input): ?object
+    {
+        $value = trim((string) $input);
+        if ($value === '') {
+            return null;
+        }
+
+        if (ctype_digit($value)) {
+            $byId = DB::table('subdistrict')->where('id', (int) $value)->first();
+            if ($byId) {
+                return $byId;
+            }
+        }
+
+        return DB::table('subdistrict')
+            ->whereRaw('LOWER(name) = ?', [strtolower($value)])
+            ->first();
+    }
+
+    /**
+     * Cari village di dalam kecamatan tertentu berdasarkan ID atau nama.
+     */
+    private function resolveVillage($input, int $subdistrictId): ?object
+    {
+        $value = trim((string) $input);
+        if ($value === '') {
+            return null;
+        }
+
+        if (ctype_digit($value)) {
+            $byId = DB::table('village')
+                ->where('id_subdistrict', $subdistrictId)
+                ->where('id', (int) $value)
+                ->first();
+            if ($byId) {
+                return $byId;
+            }
+        }
+
+        return DB::table('village')
+            ->where('id_subdistrict', $subdistrictId)
+            ->whereRaw('LOWER(name) = ?', [strtolower($value)])
+            ->first();
+    }
+
+    /**
+     * Format label wilayah desa/kelurahan tanpa duplikasi awalan.
+     */
+    private function formatVillageLabel(string $name): string
+    {
+        $lower = strtolower(trim($name));
+        if (str_starts_with($lower, 'desa ') || str_starts_with($lower, 'kelurahan ')) {
+            return $name;
+        }
+
+        return 'Desa ' . $name;
+    }
+
+    /**
+     * Validasi batasan 1 akun per wilayah (Desa atau Kecamatan).
+     * Mengembalikan pesan error jika wilayah sudah terisi, atau null jika masih tersedia.
+     */
+    private function checkRegionConflictMessage(int $roleId, object $subdistrict, ?object $village, bool $lockForUpdate = false): ?string
+    {
+        if ($roleId === 2) {
+            $query = DB::table('users_mobile')
+                ->where('id_role', 2)
+                ->where('id_subdistrict', $subdistrict->id);
+
+            if ($lockForUpdate) {
+                $query->lockForUpdate();
+            }
+
+            if ($query->exists()) {
+                return "Wilayah Kecamatan {$subdistrict->name} sudah memiliki akun terdaftar. Setiap wilayah hanya diperbolehkan memiliki satu akun.";
+            }
+
+            return null;
+        }
+
+        if ($village) {
+            $query = DB::table('users_mobile')
+                ->where('id_role', 1)
+                ->where('id_village', $village->id);
+
+            if ($lockForUpdate) {
+                $query->lockForUpdate();
+            }
+
+            if ($query->exists()) {
+                $villageLabel = $this->formatVillageLabel($village->name);
+                return "Wilayah {$villageLabel} (Kec. {$subdistrict->name}) sudah memiliki akun terdaftar. Setiap wilayah hanya diperbolehkan memiliki satu akun.";
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Endpoint prapengecekan sebelum kirim OTP / lanjut registrasi di mobile.
+     */
+    public function checkRegion(Request $request)
+    {
+        try {
+            $request->validate([
+                'id_role' => 'required',
+                'id_subdistrict' => 'required',
+            ]);
+
+            $roleId = (int) $request->id_role;
+            $subdistrict = $this->resolveSubdistrict($request->id_subdistrict);
+
+            if (!$subdistrict) {
+                return response()->json([
+                    'statusCode' => 404,
+                    'message' => 'Kecamatan tidak ditemukan.',
+                    'data' => null,
+                    'error' => ['message' => 'Kecamatan tidak ditemukan.'],
+                ], 404);
+            }
+
+            $village = null;
+            if ($roleId === 1) {
+                if (empty($request->id_village)) {
+                    return response()->json([
+                        'statusCode' => 422,
+                        'message' => 'Desa wajib dipilih untuk akun tingkat Desa.',
+                        'data' => null,
+                        'error' => ['message' => 'Desa wajib dipilih untuk akun tingkat Desa.'],
+                    ], 422);
+                }
+
+                $village = $this->resolveVillage($request->id_village, (int) $subdistrict->id);
+                if (!$village) {
+                    return response()->json([
+                        'statusCode' => 404,
+                        'message' => 'Desa tidak ditemukan di kecamatan tersebut.',
+                        'data' => null,
+                        'error' => ['message' => 'Desa tidak ditemukan di kecamatan tersebut.'],
+                    ], 404);
+                }
+            } elseif (!empty($request->id_village)) {
+                $village = $this->resolveVillage($request->id_village, (int) $subdistrict->id);
+            }
+
+            $conflictMessage = $this->checkRegionConflictMessage($roleId, $subdistrict, $village);
+            if ($conflictMessage !== null) {
+                return response()->json([
+                    'statusCode' => 409,
+                    'message' => $conflictMessage,
+                    'data' => null,
+                    'error' => ['message' => $conflictMessage],
+                ], 409);
+            }
+
+            if ($request->filled('phone_number') && $request->filled('id_organization')) {
+                $phoneExists = DB::table('users_mobile')
+                    ->where('phone_number', $request->phone_number)
+                    ->where('id_role', $roleId)
+                    ->where('id_organization', $request->id_organization)
+                    ->exists();
+
+                if ($phoneExists) {
+                    $msg = 'Nomor WhatsApp sudah terdaftar untuk role/bidang ini.';
+                    return response()->json([
+                        'statusCode' => 409,
+                        'message' => $msg,
+                        'data' => null,
+                        'error' => ['message' => $msg],
+                    ], 409);
+                }
+            }
+
+            return response()->json([
+                'statusCode' => 200,
+                'message' => 'Wilayah tersedia untuk pendaftaran.',
+                'data' => [
+                    'available' => true,
+                    'subdistrict_id' => $subdistrict->id,
+                    'village_id' => $village?->id,
+                ],
+                'error' => null,
+            ], 200);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'statusCode' => 422,
+                'message' => 'Data wilayah belum lengkap.',
+                'data' => null,
+                'error' => ['message' => 'Data wilayah belum lengkap.'],
+            ], 422);
+        } catch (\Exception $e) {
+            return response()->json([
+                'statusCode' => 500,
+                'message' => 'Server error: ' . $e->getMessage(),
+                'data' => null,
+                'error' => ['message' => 'Server error: ' . $e->getMessage()],
+            ], 500);
+        }
+    }
     // LOGIN
     public function login(Request $request)
     {
@@ -127,29 +346,13 @@ class AuthController extends Controller
                 'id_village' => 'required',
                 'id_role' => 'required',
                 'id_organization' => 'required',
+                'foto' => 'nullable|file|image|mimes:jpeg,jpg,png,webp|max:2048',
             ]);
 
-            //  cek nomor sudah dipakai
-            $exists = DB::table('users_mobile')
-                ->where('phone_number', $request->phone_number)
-                ->where('id_role', $request->id_role)
-                ->where('id_organization', $request->id_organization)
-                ->exists();
+            $roleId = (int) $request->id_role;
 
-            if ($exists) {
-                return response()->json([
-                    'statusCode' => 409,
-                    'message' => 'Nomor WhatsApp sudah terdaftar untuk role/bidang ini',
-                    'data' => null,
-                    'error' => ['message' => 'Nomor WhatsApp sudah terdaftar untuk role/bidang ini']
-                ], 409);
-            }
-
-            //  ambil subdistrict by name atau id
-            $subdistrict = DB::table('subdistrict')
-                ->where('name', $request->id_subdistrict)
-                ->orWhere('id', $request->id_subdistrict)
-                ->first();
+            // Ambil subdistrict by name atau id
+            $subdistrict = $this->resolveSubdistrict($request->id_subdistrict);
 
             if (!$subdistrict) {
                 return response()->json([
@@ -160,13 +363,8 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            //  ambil village by name atau id
-            $village = DB::table('village')
-                ->where(function ($q) use ($request) {
-                    $q->where('name', $request->id_village)
-                      ->orWhere('id', $request->id_village);
-                })
-                ->first();
+            // Ambil village di dalam kecamatan yang dipilih
+            $village = $this->resolveVillage($request->id_village, (int) $subdistrict->id);
 
             if (!$village) {
                 return response()->json([
@@ -177,15 +375,58 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            //  hash password
+            // Hash password
             $password = bcrypt($request->password);
 
-            //  UUID Laravel
+            // UUID Laravel
             $uuid = Str::uuid();
+
+            //  simpan foto profil yang dikirim saat registrasi
+            $fotoName = null;
+            if ($request->hasFile('foto')) {
+                $destinationPath = public_path('storage/profile');
+                if (!File::exists($destinationPath)) {
+                    File::makeDirectory($destinationPath, 0777, true, true);
+                }
+
+                $file = $request->file('foto');
+                $fotoName = 'profile_' . $uuid . '_' . time() . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+                $file->move($destinationPath, $fotoName);
+            }
 
             DB::beginTransaction();
 
-            //  insert user
+            // Batasan 1 akun per wilayah (dengan lockForUpdate agar aman dari race condition)
+            $regionConflict = $this->checkRegionConflictMessage($roleId, $subdistrict, $village, true);
+            if ($regionConflict !== null) {
+                DB::rollBack();
+                return response()->json([
+                    'statusCode' => 409,
+                    'message' => $regionConflict,
+                    'data' => null,
+                    'error' => ['message' => $regionConflict]
+                ], 409);
+            }
+
+            // Cek nomor sudah dipakai
+            $exists = DB::table('users_mobile')
+                ->where('phone_number', $request->phone_number)
+                ->where('id_role', $roleId)
+                ->where('id_organization', $request->id_organization)
+                ->lockForUpdate()
+                ->exists();
+
+            if ($exists) {
+                DB::rollBack();
+                return response()->json([
+                    'statusCode' => 409,
+                    'message' => 'Nomor WhatsApp sudah terdaftar untuk role/bidang ini',
+                    'data' => null,
+                    'error' => ['message' => 'Nomor WhatsApp sudah terdaftar untuk role/bidang ini']
+                ], 409);
+            }
+
+            // Insert user
             $id = DB::table('users_mobile')->insertGetId([
                 'uuid' => $uuid,
                 'phone_number' => $request->phone_number,
@@ -193,11 +434,12 @@ class AuthController extends Controller
                 'password' => $password,
                 'kode_otp' => $request->kode_otp,
                 'status' => 'Active',
+                'foto' => $fotoName,
                 'created_at' => now(),
                 'updated_at' => now(),
                 'id_subdistrict' => $subdistrict->id,
                 'id_village' => $village->id,
-                'id_role' => $request->id_role,
+                'id_role' => $roleId,
                 'id_organization' => $request->id_organization
             ]);
 

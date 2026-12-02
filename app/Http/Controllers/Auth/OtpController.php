@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use Illuminate\Http\Request;
 use App\Models\Pengguna;
+use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Controllers\Controller;
 use Carbon\Carbon;
@@ -13,7 +14,12 @@ class OtpController extends Controller
 {
     public function showForm()
     {
-        return view('auth.forgot_password_otp');
+        $adminContact = User::getPrimaryAdminContact();
+        $adminWaNumber = $adminContact['phone_number'];
+        $adminWaDisplay = $adminContact['display_number'];
+        $adminWaUrl = User::getAdminWhatsAppUrl();
+
+        return view('auth.forgot_password_otp', compact('adminWaNumber', 'adminWaDisplay', 'adminWaUrl'));
     }
 
     public function sendOtp(Request $request)

@@ -23,7 +23,7 @@ class Pokja1ExportApiController extends Controller
         $validator = Validator::make($request->query(), [
             'tahun' => ['required', 'integer', 'min:2021', 'max:' . (now()->year + 1)],
             'bulan' => ['nullable', 'integer', 'between:1,12'],
-            'bidang' => ['required', 'in:semua,penghayatan,gotongroyong,kader'],
+            'bidang' => ['required', 'in:semua,penghayatan'],
         ]);
 
         if ($validator->fails()) {

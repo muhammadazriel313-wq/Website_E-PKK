@@ -5,7 +5,6 @@ namespace App\Http\Controllers\backend;
 use Illuminate\Http\Request;
 use App\Models\Pengguna;
 use App\Models\BidangUmum;
-use App\Models\GotongRoyong;
 use App\Models\Penghayatan;
 use App\Models\Pendidikan;
 use App\Models\Pengembangan;
@@ -147,12 +146,10 @@ class DashboardController extends Controller
         // POKJA 1
         // =========================================
 
-        $bidang11 = $getFilteredQuery(new GotongRoyong())->count();
         $bidang12 = $getFilteredQuery(new Penghayatan())->count();
         $laporan1 = $getFilteredQuery(new LaporanPokja1())->count();
 
         $totalbidang1 =
-            $bidang11 +
             $bidang12 +
             $laporan1;
 
@@ -219,12 +216,6 @@ class DashboardController extends Controller
                 'program' => 'Laporan Umum',
                 'jumlah' => $bidangumum,
                 'warna' => '#ca8a04'
-            ],
-            [
-                'kategori' => 'Pokja 1',
-                'program' => 'Gotong Royong',
-                'jumlah' => $bidang11,
-                'warna' => '#16a34a'
             ],
             [
                 'kategori' => 'Pokja 1',
@@ -321,7 +312,7 @@ class DashboardController extends Controller
 
         $groups = [
             'umum' => [new BidangUmum()],
-            'pokja1' => [new GotongRoyong(), new Penghayatan(), new LaporanPokja1()],
+            'pokja1' => [new Penghayatan(), new LaporanPokja1()],
             'pokja2' => [new Pendidikan(), new Pengembangan()],
             'pokja3' => [new Pangan(), new Sandang(), new Perumahan(), new LaporanPokja3()],
             'pokja4' => [new Kesehatan(), new KelestarianLingkunganHidup(), new PerencanaanSehat(), new LaporanPokja4(), new Inovasi()],
@@ -368,7 +359,6 @@ class DashboardController extends Controller
                 'chartMonthlyData',
                 'chartPokjaMonthly',
                 'selectedYear',
-                'bidang11',
                 'bidang12',
                 'laporan1',
                 'bidang21',

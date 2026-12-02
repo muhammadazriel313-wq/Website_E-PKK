@@ -18,10 +18,16 @@ use App\Http\Controllers\Api\RiwayatController;
 //  AUTH GROUP
 Route::prefix('auth')->group(function () {
 
-    //  LOGIN
+    // LOGIN
     Route::post('/login', [AuthController::class, 'login']);
 
-    //  REGISTER
+    // KONTAK ADMIN WHATSAPP
+    Route::get('/admin-contact', [AuthController::class, 'getAdminContact']);
+
+    // CEK BATASAN 1 AKUN PER WILAYAH SEBELUM OTP
+    Route::match(['get', 'post'], '/check-region', [AuthController::class, 'checkRegion']);
+
+    // REGISTER
     Route::post('/register', [AuthController::class, 'register']);
 
     //  GET ROLE
@@ -76,7 +82,6 @@ Route::post('/report/laporan-umum', [ReportController::class, 'storeLaporanUmum'
 // POKJA 1
 Route::get('/export/pokja1', [Pokja1ExportApiController::class, 'index']);
 Route::post('/report/kader-pokja1', [ReportController::class, 'insertKaderPokja1']);
-Route::post('/report/gotong-royong', [ReportController::class, 'insertGotongRoyong']);
 Route::post('/report/penghayatan', [ReportController::class, 'insertPenghayatan']);
 
 // POKJA 2

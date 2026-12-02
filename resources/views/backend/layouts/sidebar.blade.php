@@ -47,7 +47,17 @@
       <span>Pengumuman</span>
       </a>
     </li>
-  @endif
+    @endif
+
+    {{-- Pengguna (Kabupaten & Kecamatan) --}}
+    @if ($isAdmin || ($isPengguna && Auth::guard('pengguna')->user()->id_role == 2))
+    <li class="nav-item">
+      <a class="nav-link {{ Request::is('pengguna*') ? '' : 'collapsed' }}" href="{{ route('pengguna.index') }}">
+      <i class="fa-solid fa-users"></i>
+      <span>Pengguna</span>
+      </a>
+    </li>
+    @endif
 
     {{-- Galeri (admin & pengguna) --}}
     @if ($isAdmin || $isPengguna)

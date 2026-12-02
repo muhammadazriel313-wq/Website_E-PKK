@@ -142,7 +142,7 @@
 
     <section class="section">
 
-        <h1 class="page-heading">Kegiatan Penghayatan Dan Pengamalan Pancasila
+        <h1 class="page-heading">Kegiatan Penghayatan dan Pengamalan Pancasila - Gotong Royong
         </h1>
 
         @if ($message = Session::get('success'))

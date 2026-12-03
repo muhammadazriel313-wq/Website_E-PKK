@@ -45,6 +45,7 @@ return [
     'pokja4' => [
         'script_url' => env('SHEETS_POKJA4_SCRIPT_URL'),
         'spreadsheet_url' => env('SHEETS_POKJA4_SPREADSHEET_URL'),
+        'trigger_token' => env('SHEETS_POKJA4_TRIGGER_TOKEN'),
     ],
 
     'bidang_umum' => [

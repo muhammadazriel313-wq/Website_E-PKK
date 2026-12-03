@@ -12,12 +12,16 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Pengguna;
+use App\Models\User;
 
 class AuthenticatedSessionController extends Controller
 {
     public function create(): View
     {
-        return view('auth.login');
+        $adminWaNumber = User::getAdminWhatsAppNumber();
+        $adminWaUrl = User::getAdminWhatsAppUrl();
+
+        return view('auth.login', compact('adminWaNumber', 'adminWaUrl'));
     }
 
     public function store(Request $request): RedirectResponse

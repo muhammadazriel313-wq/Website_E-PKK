@@ -241,7 +241,8 @@
                   <div class="gallery-overlay">
                     <div class="gallery-caption-box">
                       <p class="gallery-title">{{ $tampil->deskripsi }}</p>
-                      <p class="gallery-date">{{ \Carbon\Carbon::parse($tampil->tanggal)->format('Y-m-d') }}</p>
+                      @php $tanggalGaleri = $tampil->tanggal ?? $tampil->created_at; @endphp
+                      <p class="gallery-date">{{ $tanggalGaleri ? \Carbon\Carbon::parse($tanggalGaleri)->format('Y-m-d') : '-' }}</p>
                     </div>
                   </div>
                 </div>

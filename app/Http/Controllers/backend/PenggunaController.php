@@ -298,6 +298,31 @@ class PenggunaController extends Controller
             'password.min'          => 'Password minimal harus 6 karakter.',
         ]);
 
+        // Validasi batasan 1 akun per wilayah
+        if ((int)$pengguna->id_role === 1 && $request->filled('id_village')) {
+            $villageTaken = Pengguna::where('id_role', 1)
+                ->where('id_village', $request->id_village)
+                ->where('id', '!=', $pengguna->id)
+                ->exists();
+
+            if ($villageTaken) {
+                return back()->withErrors([
+                    'id_village' => 'Desa tersebut sudah memiliki akun terdaftar. Setiap wilayah hanya diperbolehkan memiliki satu akun.'
+                ])->withInput();
+            }
+        } elseif ((int)$pengguna->id_role === 2 && $request->filled('id_subdistrict')) {
+            $subdistrictTaken = Pengguna::where('id_role', 2)
+                ->where('id_subdistrict', $request->id_subdistrict)
+                ->where('id', '!=', $pengguna->id)
+                ->exists();
+
+            if ($subdistrictTaken) {
+                return back()->withErrors([
+                    'id_subdistrict' => 'Kecamatan tersebut sudah memiliki akun terdaftar. Setiap wilayah hanya diperbolehkan memiliki satu akun.'
+                ])->withInput();
+            }
+        }
+
         $pengguna->full_name = $request->full_name;
         $pengguna->phone_number = $request->phone_number;
         $pengguna->status = $request->status;

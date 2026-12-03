@@ -10,7 +10,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Laporan Penghayatan dan Pengamalan Pancasila (Riwayat)</title>
+  <title>Laporan Penghayatan dan Pengamalan Pancasila - Gotong Royong (Riwayat)</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
@@ -105,11 +105,11 @@
   
     /* ===== SIDEBAR & NAVBAR FIX ===== */
     body { background: #f6f9ff !important; }
-    .header { background: #fff !important; box-shadow: 0 2px 4px rgba(0,0,0,0.08) !important; height: 70px !important; padding: 0 20px !important; z-index: 998 !important; }
+    .header { background: #0baaff !important; box-shadow: 0 2px 4px rgba(0,0,0,0.08) !important; height: 70px !important; padding: 0 20px !important; z-index: 998 !important; }
     .header .logo { min-width: auto; padding: 0; margin-left: 15px; }
     .header .logo img { max-height: 50px; width: 50px; border-radius: 50%; margin-right: 15px; flex-shrink: 0; }
-    .header .logo span { font-size: 15px; font-weight: 700; line-height: 1.3; color: #1a1a1a; white-space: nowrap; display: inline-block; }
-    .toggle-sidebar-btn { color: #1a1a1a !important; font-size: 24px !important; cursor: pointer !important; padding: 10px 15px !important; }
+    .header .logo span { font-size: 15px; font-weight: 700; line-height: 1.3; color: #ffffff; white-space: nowrap; display: inline-block; }
+    .toggle-sidebar-btn { color: #ffffff !important; font-size: 24px !important; cursor: pointer !important; padding: 10px 15px !important; }
     .sidebar { width: 300px !important; top: 70px !important; background: #fff !important; border-right: 1px solid #e5e7eb !important; z-index: 997 !important; }
     .toggle-sidebar .sidebar { width: 80px !important; }
     .toggle-sidebar .sidebar .nav-link span { display: none !important; }
@@ -146,12 +146,12 @@
   <main id="main" class="main">
     <div class="pagetitle">
       <div class="d-flex align-items-center gap-3 mb-3">
-        <a href="{{ route('accpenghayatan.index') }}" onclick="if (window.history.length > 1) { window.history.back(); return false; }"
+        <a href="{{ route('accpenghayatan.index') }}"
           class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
           style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
           <i class="bi bi-arrow-left"></i>
         </a>
-        <h1 class="mb-0">Daftar Laporan Penghayatan dan Pengamalan Pancasila</h1>
+        <h1 class="mb-0">Daftar Laporan Penghayatan dan Pengamalan Pancasila - Gotong Royong</h1>
       </div>
     </div>@if ($message = Session::get('success'))
     <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -182,10 +182,8 @@
                   <th scope="col" rowspan="3" class="text-center align-middle">Desa</th>
                 @endif
                 
-                <th scope="col" colspan="24" class="text-center header-group-title">PENGHAYATAN DAN PENGAMALAN PANCASILA</th>
+                <th scope="col" colspan="24" class="text-center header-group-title">PENGHAYATAN DAN PENGAMALAN PANCASILA - GOTONG ROYONG</th>
                 
-                <th scope="col" rowspan="3" class="text-center align-middle">Sumber Dana</th>
-                <th scope="col" rowspan="3" class="text-center align-middle">Hasil Kegiatan</th>
                 <th scope="col" rowspan="3" class="text-center align-middle">Status</th>
                 <th scope="col" rowspan="3" class="text-center align-middle">Tanggal</th>
                 <th scope="col" rowspan="3" class="text-center align-middle">Aksi</th>
@@ -268,9 +266,6 @@
                   <td class="text-center">{{ $peng1->pkbn_metode ?? '-' }}</td>
                   <td class="text-center">{{ $peng1->pkbn_sasaran ?? '-' }}</td>
 
-                  <td class="text-center">{{ $peng1->sumber_dana ?? '-' }}</td>
-                  <td class="text-center" style="max-width: 250px; white-space: normal;">{{ $peng1->hasil_kegiatan ?? '-' }}</td>
-
                   <td class="text-center">
                     @if(in_array(strtolower($peng1->status), ['proses', 'revisi']))
                       <span class="badge bg-warning text-dark">{{ $peng1->status }}</span>
@@ -297,7 +292,7 @@
                 </tr>
               @empty
                 <tr>
-                  <td colspan="30" class="text-center py-5">
+                  <td colspan="{{ Auth::guard('web')->check() ? 28 : 27 }}" class="text-center py-5">
                     <div class="alert alert-danger mb-0">
                       <i class="bi bi-exclamation-triangle-fill me-2"></i> 
                       Tidak ada data laporan penghayatan dan pengamalan pancasila

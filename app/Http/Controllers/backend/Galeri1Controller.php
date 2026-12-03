@@ -16,7 +16,6 @@ class Galeri1Controller extends Controller
     public function index()
     {
         $pertama = 0;
-        $kedua = 0;
         $ketiga = 0;
 
         // =====================================
@@ -26,20 +25,6 @@ class Galeri1Controller extends Controller
 
             $pertama = Galeri::leftJoin('users_mobile', 'galerys.id_user', '=', 'users_mobile.id')
                 ->where('galerys.bidang', 'Penghayatan & Pengamalan Pancasila')
-                ->where(function ($query) {
-                    $query->where(function ($q) {
-                        $q->where('users_mobile.id_role', 1)
-                            ->whereIn('galerys.status', ['upload1', 'upload2']);
-                    })
-                        ->orWhere(function ($q) {
-                            $q->where('users_mobile.id_role', 2)
-                                ->whereIn('galerys.status', ['Proses', 'upload2']);
-                        });
-                })
-                ->count();
-
-            $kedua = Galeri::leftJoin('users_mobile', 'galerys.id_user', '=', 'users_mobile.id')
-                ->where('galerys.bidang', 'Gotong Royong')
                 ->where(function ($query) {
                     $query->where(function ($q) {
                         $q->where('users_mobile.id_role', 1)
@@ -82,13 +67,6 @@ class Galeri1Controller extends Controller
                     ->whereIn('galerys.status', ['Proses', 'upload1', 'upload2'])
                     ->count();
 
-                $kedua = Galeri::leftJoin('users_mobile', 'galerys.id_user', '=', 'users_mobile.id')
-                    ->where('galerys.bidang', 'Gotong Royong')
-                    ->where('users_mobile.id_role', 1)
-                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)
-                    ->whereIn('galerys.status', ['Proses', 'upload1', 'upload2'])
-                    ->count();
-
                 $ketiga = Galeri::leftJoin('users_mobile', 'galerys.id_user', '=', 'users_mobile.id')
                     ->where('galerys.bidang', 'Kader Pokja I')
                     ->where('users_mobile.id_role', 1)
@@ -98,7 +76,7 @@ class Galeri1Controller extends Controller
             }
         }
 
-        return view('backend.galeripokja1', compact('pertama', 'kedua', 'ketiga'));
+        return view('backend.galeripokja1', compact('pertama', 'ketiga'));
     }
 
     public function filter(Request $request)
@@ -266,18 +244,12 @@ class Galeri1Controller extends Controller
             'Penghayatan & Pengamalan Pancasila'
         );
 
-        $gotong = $allData->where(
-            'bidang',
-            'Gotong Royong'
-        );
-
         $kader = $allData->where(
             'bidang',
             'Kader Pokja I'
         );
 
         $penghayatan1 = $penghayatan;
-        $gotong1 = $gotong;
         $kader1 = $kader;
 
         $tanggal = $namaBulan[$bulan] ?? 'Bulan Tidak Dikenali';
@@ -286,12 +258,10 @@ class Galeri1Controller extends Controller
             'backend.cetak_galeri_bulan_pokja1',
             compact(
                 'penghayatan',
-                'gotong',
                 'kader',
                 'tanggal',
                 'tanggal2',
                 'penghayatan1',
-                'gotong1',
                 'kader1',
                 'ketua',
                 'wakil'

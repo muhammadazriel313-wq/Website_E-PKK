@@ -19,6 +19,7 @@ class Galeri4Controller extends Controller
         $ketiga = 0;
         $keempat = 0;
         $kelima = 0;
+        $keenam = 0;
 
         // =====================================
         // WEB KABUPATEN
@@ -68,6 +69,15 @@ class Galeri4Controller extends Controller
                         $q->where('users_mobile.id_role', 2)->whereIn('galerys.status', ['Proses', 'upload2']);
                     });
             })->count();
+
+            $keenam = Galeri::leftJoin('users_mobile', 'galerys.id_user', '=', 'users_mobile.id')->where('galerys.bidang', 'Program Unggulan')->where(function ($query) {
+                $query->where(function ($q) {
+                    $q->where('users_mobile.id_role', 1)->whereIn('galerys.status', ['upload1', 'upload2']);
+                })
+                    ->orWhere(function ($q) {
+                        $q->where('users_mobile.id_role', 2)->whereIn('galerys.status', ['Proses', 'upload2']);
+                    });
+            })->count();
         }
         // =====================================
         // WEB KECAMATAN
@@ -80,10 +90,11 @@ class Galeri4Controller extends Controller
                 $ketiga = Galeri::leftJoin('users_mobile', 'galerys.id_user', '=', 'users_mobile.id')->where('galerys.bidang', 'Perencanaan Sehat')->where('users_mobile.id_role', 1)->where('users_mobile.id_subdistrict', $user->id_subdistrict)->whereIn('galerys.status', ['Proses', 'upload1', 'upload2'])->count();
                 $keempat = Galeri::leftJoin('users_mobile', 'galerys.id_user', '=', 'users_mobile.id')->where('galerys.bidang', 'Kader Pokja IV')->where('users_mobile.id_role', 1)->where('users_mobile.id_subdistrict', $user->id_subdistrict)->whereIn('galerys.status', ['Proses', 'upload1', 'upload2'])->count();
                 $kelima = Galeri::leftJoin('users_mobile', 'galerys.id_user', '=', 'users_mobile.id')->whereIn('galerys.bidang', ['Inovasi Prioritas', 'Inovasi Unggulan'])->where('users_mobile.id_role', 1)->where('users_mobile.id_subdistrict', $user->id_subdistrict)->whereIn('galerys.status', ['Proses', 'upload1', 'upload2'])->count();
+                $keenam = Galeri::leftJoin('users_mobile', 'galerys.id_user', '=', 'users_mobile.id')->where('galerys.bidang', 'Program Unggulan')->where('users_mobile.id_role', 1)->where('users_mobile.id_subdistrict', $user->id_subdistrict)->whereIn('galerys.status', ['Proses', 'upload1', 'upload2'])->count();
             }
         }
 
-        return view('backend.galeripokja4', compact('pertama', 'kedua', 'ketiga', 'keempat', 'kelima'));
+        return view('backend.galeripokja4', compact('pertama', 'kedua', 'ketiga', 'keempat', 'kelima', 'keenam'));
     }
 
     public function filter(Request $request)
@@ -284,6 +295,11 @@ class Galeri4Controller extends Controller
                 );
             });
 
+            $programUnggulan = $allData->filter(function ($item) {
+
+                return strtolower(trim($item->bidang)) === 'program unggulan';
+            });
+
             $laporanpokja4 = $allData->filter(function ($item) {
 
                 return in_array(
@@ -333,6 +349,7 @@ class Galeri4Controller extends Controller
                     'kesehatan',
                     'kelestarian',
                     'perencanaan',
+                    'programUnggulan',
                     'laporanpokja4',
                     'inovasi',
 

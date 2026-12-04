@@ -1803,6 +1803,98 @@ class ReportController extends Controller
         }
     }
 
+    // PROGRAM UNGGULAN (POKJA 4 BIDANG 4 - GKSTTB)
+    public function insertProgramUnggulan(Request $request)
+    {
+        try {
+            if ($gagal = $this->validasiData($request, [
+                'id_user' => 'required',
+                'id_role' => 'required',
+                'id_organization' => 'required',
+                'kesehatan' => 'integer|min:0',
+                'kelestarian_lingkungan_hidup' => 'integer|min:0',
+                'perencanaan_sehat' => 'integer|min:0',
+            ])) {
+                return $gagal;
+            }
+
+            $uuid = 'KP4B4-' . strtoupper(Str::random(6));
+
+            DB::table('laporan_program_unggulan')->insert([
+                'uuid' => $uuid,
+                'id_user' => $request->id_user,
+                'kesehatan' => $request->kesehatan ?? 0,
+                'kelestarian_lingkungan_hidup' => $request->kelestarian_lingkungan_hidup ?? 0,
+                'perencanaan_sehat' => $request->perencanaan_sehat ?? 0,
+                'catatan' => $request->catatan ?? '',
+                'status' => 'Proses',
+                'created_at' => now(),
+                'updated_at' => now(),
+                'id_role' => $request->id_role,
+                'id_organization' => $request->id_organization
+            ]);
+
+            $data = DB::table('laporan_program_unggulan')
+                ->leftJoin('role_users_mobile', 'laporan_program_unggulan.id_role', '=', 'role_users_mobile.id')
+                ->leftJoin('role_organization', 'laporan_program_unggulan.id_organization', '=', 'role_organization.id')
+                ->where('laporan_program_unggulan.uuid', $uuid)
+                ->select(
+                    'laporan_program_unggulan.id_pokja4_bidang4',
+                    'laporan_program_unggulan.uuid',
+                    'laporan_program_unggulan.id_user',
+                    'laporan_program_unggulan.kesehatan',
+                    'laporan_program_unggulan.kelestarian_lingkungan_hidup',
+                    'laporan_program_unggulan.perencanaan_sehat',
+                    'laporan_program_unggulan.catatan',
+                    'laporan_program_unggulan.status',
+                    'laporan_program_unggulan.created_at',
+                    'laporan_program_unggulan.updated_at',
+                    'role_users_mobile.id AS role_id',
+                    'role_users_mobile.uuid AS role_uuid',
+                    'role_users_mobile.name AS role_name',
+                    'role_organization.id AS organization_id',
+                    'role_organization.uuid AS organization_uuid',
+                    'role_organization.name AS organization_name'
+                )
+                ->first();
+
+            return response()->json([
+                'statusCode' => 200,
+                'message' => 'Laporan Program Unggulan berhasil disimpan',
+                'data' => [
+                    "id_pokja4_bidang4" => $data->id_pokja4_bidang4,
+                    "uuid" => $data->uuid,
+                    "id_user" => $data->id_user,
+                    "kesehatan" => $data->kesehatan ?? 0,
+                    "kelestarian_lingkungan_hidup" => $data->kelestarian_lingkungan_hidup ?? 0,
+                    "perencanaan_sehat" => $data->perencanaan_sehat ?? 0,
+                    "catatan" => $data->catatan,
+                    "status" => $data->status,
+                    "created_at" => $data->created_at,
+                    "updated_at" => $data->updated_at,
+                    "role" => [
+                        "id" => $data->role_id,
+                        "uuid" => $data->role_uuid,
+                        "name" => $data->role_name
+                    ],
+                    "organization" => [
+                        "id" => $data->organization_id,
+                        "uuid" => $data->organization_uuid,
+                        "name" => $data->organization_name
+                    ]
+                ],
+                'error' => null
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'statusCode' => 500,
+                'message' => 'Terjadi kesalahan saat memproses permintaan',
+                'data' => null,
+                'error' => ['message' => $e->getMessage()]
+            ], 500);
+        }
+    }
+
     // LINGKUNGAN HIDUP (POKJA 4 BIDANG 2)
     public function insertLingkunganHidup(Request $request)
     {

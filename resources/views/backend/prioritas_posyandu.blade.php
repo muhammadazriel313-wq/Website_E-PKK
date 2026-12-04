@@ -257,7 +257,14 @@
     <main id="main" class="main">
 
         <div class="pagetitle">
-            <h1>Rekap Posyandu - Prioritas</h1>
+            <div class="d-flex align-items-center gap-3">
+                <a href="{{ route('prioritas.index') }}"
+                    class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
+                    style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                <h1 class="mb-0">Rekap Posyandu - Prioritas</h1>
+            </div>
         </div>
 
         @if ($message = Session::get('success'))
@@ -340,45 +347,45 @@
                             <tr>
 
                                 <th rowspan="3" class="text-center align-middle">
-                                    NO
+                                    No
                                 </th>
 
                                 @if (Auth::guard('web')->check())
 
                                 <th rowspan="3" class="text-center align-middle">
-                                    KECAMATAN
+                                    Kecamatan
                                 </th>
 
                                 <th rowspan="3" class="text-center align-middle">
-                                    DESA
+                                    Desa
                                 </th>
 
                                 @elseif (Auth::guard('pengguna')->check())
 
                                 <th rowspan="3" class="text-center align-middle">
-                                    DESA
+                                    Desa
                                 </th>
 
                                 @endif
 
                                 <th rowspan="3" class="text-center align-middle rotate-header">
-                                    BULAN
+                                    Bulan
                                 </th>
 
                                 <th rowspan="3" class="text-center align-middle rotate-header">
-                                    JML. IBU HAMIL
+                                    Jml. Ibu Hamil
                                 </th>
 
                                 <th rowspan="3" class="text-center align-middle rotate-header">
-                                    DIPERIKSA
+                                    Diperiksa
                                 </th>
 
                                 <th rowspan="3" class="text-center align-middle rotate-header">
-                                    FE TAB (TABLET DARAH)
+                                    FE Tab (Tablet Darah)
                                 </th>
 
                                 <th rowspan="3" class="text-center align-middle rotate-header">
-                                    JML. IBU MENYUSUI
+                                    Jml. Ibu Menyusui
                                 </th>
 
                                 {{-- ASEPTOR KB --}}
@@ -397,15 +404,15 @@
                                 </th>
 
                                 <th rowspan="3" class="text-center align-middle">
-                                    STATUS
+                                    Status
                                 </th>
 
                                 <th rowspan="3" class="text-center align-middle">
-                                    TANGGAL
+                                    Tanggal
                                 </th>
 
                                 <th rowspan="3" class="text-center align-middle">
-                                    AKSI
+                                    Aksi
                                 </th>
 
                             </tr>
@@ -414,15 +421,15 @@
 
                                 {{-- ASEPTOR KB --}}
                                 <th rowspan="2" class="text-center align-middle rotate-header">
-                                    KONDOM
+                                    Kondom
                                 </th>
 
                                 <th rowspan="2" class="text-center align-middle rotate-header">
-                                    PIL
+                                    Pil
                                 </th>
 
                                 <th rowspan="2" class="text-center align-middle rotate-header">
-                                    IMPLANT
+                                    Implant
                                 </th>
 
                                 <th rowspan="2" class="text-center align-middle rotate-header">
@@ -438,36 +445,36 @@
                                 </th>
 
                                 <th rowspan="2" class="text-center align-middle rotate-header">
-                                    SUNTIKAN
+                                    Suntikan
                                 </th>
 
                                 <th rowspan="2" class="text-center align-middle rotate-header">
-                                    LAIN-LAIN
+                                    Lain-lain
                                 </th>
 
                                 {{-- BALITA --}}
                                 <th colspan="2" class="text-center align-middle">
-                                    JML. BALITA (S)
+                                    Jml. Balita (S)
                                 </th>
 
                                 <th colspan="2" class="text-center align-middle">
-                                    JML. BALITA YANG MEMILIKI BUKU KIA (K)
+                                    Jml. Balita Yang Memiliki Buku KIA (K)
                                 </th>
 
                                 <th colspan="2" class="text-center align-middle">
-                                    JML. YANG DATANG (D)
+                                    Jml. Yang Datang (D)
                                 </th>
 
                                 <th colspan="2" class="text-center align-middle">
-                                    JML. YANG NAIK (N)
+                                    Jml. Yang Naik (N)
                                 </th>
 
                                 <th colspan="2" class="text-center align-middle">
-                                    JML. YANG MENDAPAT VIT A
+                                    Jml. Yang Mendapat Vit A
                                 </th>
 
                                 <th colspan="2" class="text-center align-middle">
-                                    JML. YANG MENDAPAT PMT
+                                    Jml. Yang Mendapat PMT
                                 </th>
 
                                 {{-- IMUNISASI --}}

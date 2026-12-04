@@ -257,7 +257,14 @@
   <main id="main" class="main">
 
     <div class="pagetitle">
-      <h1>Rekap Desa Bulanan - Prioritas</h1>
+      <div class="d-flex align-items-center gap-3">
+        <a href="{{ route('prioritas.index') }}"
+          class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
+          style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <h1 class="mb-0">Rekap Desa Bulanan - Prioritas</h1>
+      </div>
     </div>
 
     @if ($message = Session::get('success'))
@@ -390,16 +397,16 @@
               <tr>
                 <th rowspan="2" class="text-center align-middle">RW</th>
                 <th rowspan="2" class="text-center align-middle">RT</th>
-                <th rowspan="2" class="text-center align-middle">DASA WISMA</th>
+                <th rowspan="2" class="text-center align-middle">Dasa Wisma</th>
 
-                <th rowspan="2" class="text-center align-middle">HAMIL</th>
-                <th rowspan="2" class="text-center align-middle">MELAHIRKAN</th>
-                <th rowspan="2" class="text-center align-middle">NIFAS</th>
-                <th rowspan="2" class="text-center align-middle">MENINGGAL</th>
+                <th rowspan="2" class="text-center align-middle">Hamil</th>
+                <th rowspan="2" class="text-center align-middle">Melahirkan</th>
+                <th rowspan="2" class="text-center align-middle">Nifas</th>
+                <th rowspan="2" class="text-center align-middle">Meninggal</th>
 
-                <th colspan="2" class="text-center align-middle">LAHIR</th>
-                <th colspan="2" class="text-center align-middle">AKTE</th>
-                <th colspan="2" class="text-center align-middle">MENINGGAL</th>
+                <th colspan="2" class="text-center align-middle">Lahir</th>
+                <th colspan="2" class="text-center align-middle">Akte</th>
+                <th colspan="2" class="text-center align-middle">Meninggal</th>
 
                 <th colspan="2"></th>
               </tr>
@@ -408,8 +415,8 @@
                 <th class="text-center align-middle">L</th>
                 <th class="text-center align-middle">P</th>
 
-                <th class="text-center align-middle">ADA</th>
-                <th class="text-center align-middle">TIDAK</th>
+                <th class="text-center align-middle">Ada</th>
+                <th class="text-center align-middle">Tidak</th>
 
                 <th class="text-center align-middle">L</th>
                 <th class="text-center align-middle">P</th>

@@ -199,6 +199,17 @@ class Pokja4Controller extends Controller
                             $q->where('users_mobile.id_role', 2)->whereIn('kegiatan_pokja4.status', $statusInovasiKecamatanKabupaten);
                         });
                 })->count();
+
+            $modelKesembilan = DB::table('laporan_program_unggulan')
+                ->leftJoin('users_mobile', 'laporan_program_unggulan.id_user', '=', 'users_mobile.id')
+                ->where(function ($query) use ($statusDesaKabupaten, $statusKecamatanKabupaten) {
+                    $query->where(function ($q) use ($statusDesaKabupaten) {
+                        $q->where('users_mobile.id_role', 1)->whereIn('laporan_program_unggulan.status', $statusDesaKabupaten);
+                    })
+                        ->orWhere(function ($q) use ($statusKecamatanKabupaten) {
+                            $q->where('users_mobile.id_role', 2)->whereIn('laporan_program_unggulan.status', $statusKecamatanKabupaten);
+                        });
+                })->count();
         }
 
         /*
@@ -243,10 +254,13 @@ class Pokja4Controller extends Controller
                         $query->where('kegiatan_pokja4.kategori', 'unggulan')->orWhere('kegiatan_pokja4.kategori', 'prioritas');
                     })
                     ->where('users_mobile.id_subdistrict', $user->id_subdistrict)->where('users_mobile.id_role', 1)->whereIn('kegiatan_pokja4.status', $statusInovasiKecamatan)->count();
+
+                $modelKesembilan = DB::table('laporan_program_unggulan')->leftJoin('users_mobile', 'laporan_program_unggulan.id_user', '=', 'users_mobile.id')
+                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)->where('users_mobile.id_role', 1)->whereIn('laporan_program_unggulan.status', $statusKecamatan)->count();
             }
         }
 
-        return view('backend.pokja4', compact('modelPertama', 'modelKedua', 'modelKetiga', 'modelKeempat', 'modelKelima', 'modelKeenam', 'modelKetujuh', 'modelKedelapan', 'data'));
+        return view('backend.pokja4', compact('modelPertama', 'modelKedua', 'modelKetiga', 'modelKeempat', 'modelKelima', 'modelKeenam', 'modelKetujuh', 'modelKedelapan', 'modelKesembilan', 'data'));
     }
 
     /*
@@ -262,6 +276,12 @@ class Pokja4Controller extends Controller
 
         $bidang = $request->input('bidang', 'semua');
         $subBidang = $request->input('sub_bidang', 'semua');
+
+        $isRekapBuku = in_array($bidang, ['rekap_buku_bulanan', 'rekap_buku_tahunan']);
+
+        if ($isRekapBuku) {
+            $tipeCetak = ($bidang === 'rekap_buku_bulanan') ? 'perbulan' : 'tahunan';
+        }
 
         $tanggal = ($tipeCetak == 'perbulan' && $bulan)
             ? \Carbon\Carbon::createFromDate($tahun, $bulan)->format('F Y')
@@ -355,6 +375,35 @@ class Pokja4Controller extends Controller
             )
             ->select(
                 'laporan_perencanaan_sehat.*',
+                'subdistrict.name as nama_kec',
+                'village.name as nama_desa'
+            );
+
+        // =====================================================
+        // QUERY PROGRAM UNGGULAN (GKSTTB)
+        // =====================================================
+
+        $queryProgramUnggulan = DB::table('laporan_program_unggulan')
+            ->leftJoin(
+                'users_mobile',
+                'laporan_program_unggulan.id_user',
+                '=',
+                'users_mobile.id'
+            )
+            ->leftJoin(
+                'subdistrict',
+                'users_mobile.id_subdistrict',
+                '=',
+                'subdistrict.id'
+            )
+            ->leftJoin(
+                'village',
+                'users_mobile.id_village',
+                '=',
+                'village.id'
+            )
+            ->select(
+                'laporan_program_unggulan.*',
                 'subdistrict.name as nama_kec',
                 'village.name as nama_desa'
             );
@@ -522,6 +571,11 @@ class Pokja4Controller extends Controller
                 ['Disetujui2', 'disetujui2', 'DISETUJUI2']
             );
 
+            $queryProgramUnggulan->whereIn(
+                'laporan_program_unggulan.status',
+                ['Disetujui2', 'disetujui2', 'DISETUJUI2']
+            );
+
             $queryKader->whereIn(
                 'laporan_kader_pokja4.status',
                 ['Disetujui2', 'disetujui2', 'DISETUJUI2']
@@ -579,6 +633,14 @@ class Pokja4Controller extends Controller
                     ->where('users_mobile.id_role', 1)
                     ->whereIn(
                         'laporan_perencanaan_sehat.status',
+                        ['Disetujui1', 'disetujui1', 'DISETUJUI1']
+                    );
+
+                $queryProgramUnggulan
+                    ->where('users_mobile.id_subdistrict', $user->id_subdistrict)
+                    ->where('users_mobile.id_role', 1)
+                    ->whereIn(
+                        'laporan_program_unggulan.status',
                         ['Disetujui1', 'disetujui1', 'DISETUJUI1']
                     );
 
@@ -690,6 +752,10 @@ class Pokja4Controller extends Controller
                 ->whereMonth('laporan_perencanaan_sehat.created_at', $bulan)
                 ->whereYear('laporan_perencanaan_sehat.created_at', $tahun);
 
+            $queryProgramUnggulan
+                ->whereMonth('laporan_program_unggulan.created_at', $bulan)
+                ->whereYear('laporan_program_unggulan.created_at', $tahun);
+
             $queryKader
                 ->whereMonth('laporan_kader_pokja4.created_at', $bulan)
                 ->whereYear('laporan_kader_pokja4.created_at', $tahun);
@@ -723,6 +789,11 @@ class Pokja4Controller extends Controller
 
             $queryPerencanaan->whereYear(
                 'laporan_perencanaan_sehat.created_at',
+                $tahun
+            );
+
+            $queryProgramUnggulan->whereYear(
+                'laporan_program_unggulan.created_at',
                 $tahun
             );
 
@@ -762,6 +833,8 @@ class Pokja4Controller extends Controller
 
         $perencanaan = $queryPerencanaan->get();
 
+        $programUnggulan = $queryProgramUnggulan->get();
+
         $laporanpokja4 = $queryKader->get();
 
         $inovasiRDB = $queryInovasiRDB->get();
@@ -799,6 +872,65 @@ class Pokja4Controller extends Controller
         }
 
         // =====================================================
+        // REKAP BUKU DATA KEGIATAN PKK POKJA IV
+        // (Kesehatan + Kelestarian + Perencanaan Sehat + Program Unggulan)
+        // =====================================================
+
+        $rekapBuku = collect();
+
+        if ($isRekapBuku) {
+            $rekapBuku = collect($kesehatan)
+                ->concat($kelestarian)
+                ->concat($perencanaan)
+                ->concat($programUnggulan)
+                ->groupBy('id_user')
+                ->map(function ($rows) {
+                    $first = $rows->first();
+                    $sum = fn($column) => $rows->sum(fn($row) => (int) data_get($row, $column, 0));
+
+                    return (object) [
+                        'nama_kec' => data_get($first, 'nama_kec'),
+                        'nama_desa' => data_get($first, 'nama_desa'),
+
+                        // Kesehatan
+                        'kader_kesehatan' => $sum('kader_kesehatan'),
+                        'kader_gizi' => $sum('kader_gizi'),
+                        'kader_kesling' => $sum('kader_kesling'),
+                        'kader_phbs' => $sum('kader_phbs'),
+                        'kader_kb' => $sum('kader_kb'),
+                        'posyandu' => $sum('posyandu'),
+                        'imunisasi_vaksinasi' => $sum('imunisasi_vaksinasi'),
+                        'pkg' => $sum('pkg'),
+                        'tbc' => $sum('tbc'),
+
+                        // Kelestarian Lingkungan Hidup
+                        'jamban' => $sum('jamban'),
+                        'spal' => $sum('spal'),
+                        'tps' => $sum('tps'),
+                        'mck' => $sum('mck'),
+                        'pdam' => $sum('pdam'),
+                        'sumur' => $sum('sumur'),
+                        'dll' => $sum('dll'),
+
+                        // Perencanaan Sehat
+                        'J_Psubur' => $sum('J_Psubur'),
+                        'J_Wsubur' => $sum('J_Wsubur'),
+                        'Kb_p' => $sum('Kb_p'),
+                        'Kb_w' => $sum('Kb_w'),
+                        'Kk_tbg' => $sum('Kk_tbg'),
+                        'Kk_asuransi' => $sum('Kk_asuransi'),
+
+                        // Program Unggulan (GKSTTB)
+                        'kesehatan' => $sum('kesehatan'),
+                        'kelestarian_lingkungan_hidup' => $sum('kelestarian_lingkungan_hidup'),
+                        'perencanaan_sehat' => $sum('perencanaan_sehat'),
+                    ];
+                })
+                ->sortBy(fn($row) => ($row->nama_kec ?? '') . '|' . ($row->nama_desa ?? ''))
+                ->values();
+        }
+
+        // =====================================================
         // TANDA TANGAN
         // =====================================================
 
@@ -818,6 +950,24 @@ class Pokja4Controller extends Controller
         // =====================================================
         // VIEW
         // =====================================================
+
+        if ($isRekapBuku) {
+            return view('backend.cetak_rekap_buku_pokja4', compact(
+                'rekapBuku',
+
+                'wakil',
+                'ketua',
+
+                'tanggal',
+                'formattedDate',
+
+                'bidang',
+                'tipeCetak',
+
+                'tahun',
+                'bulan'
+            ));
+        }
 
         $viewName = ($tipeCetak == 'perbulan')
             ? 'backend.cetak_bulan_pokja4'
@@ -858,6 +1008,10 @@ class Pokja4Controller extends Controller
         $tahun = $request->tahun;
         $bidang = $request->bidang;
         $subBidang = $request->sub_bidang;
+
+        if ($bidang == 'rekap_buku_bulanan' || $bidang == 'rekap_buku_tahunan') {
+            return $this->exportRekapBuku($request);
+        }
 
         $tabel = '';
         $isKategoriInovasi = false;
@@ -975,12 +1129,13 @@ class Pokja4Controller extends Controller
                     $row['Jml KK Asuransi Kesehatan'] = $item->Kk_asuransi ?? 0;
                     $row['Catatan'] = !empty($item->catatan) ? $item->catatan : '-';
                 } elseif ($bidang == 'kader') {
-                    $row['Kader Posyandu'] = $item->posyandu ?? 0;
-                    $row['Kader Gizi'] = $item->gizi ?? 0;
-                    $row['Kader Kesling'] = $item->kesling ?? 0;
-                    $row['Kader Penyuluhan Narkoba'] = $item->penyuluhan_narkoba ?? 0;
-                    $row['Kader PHBS'] = $item->PHBS ?? 0;
-                    $row['Kader KB'] = $item->KB ?? 0;
+                    // Kolom mengikuti form input Kader Pokja IV di aplikasi mobile
+                    $row['Posyandu'] = $item->posyandu ?? 0;
+                    $row['Gizi'] = $item->gizi ?? 0;
+                    $row['Kesling'] = $item->kesling ?? 0;
+                    $row['Penyuluhan Narkoba'] = $item->penyuluhan_narkoba ?? 0;
+                    $row['PHBS'] = $item->PHBS ?? 0;
+                    $row['KB'] = $item->KB ?? 0;
                 } elseif ($bidang == 'inovasi_prioritas' || $bidang == 'inovasi_unggulan') {
                     $row['Kategori'] = !empty($item->kategori) ? ucfirst($item->kategori) : '-';
                     if ($subBidang == 'rekap_bulanan') {
@@ -1006,7 +1161,8 @@ class Pokja4Controller extends Controller
                         $row['PHBS'] = $item->phbs ?? 0;
                         $row['KB'] = $item->kb ?? 0;
                         $row['Posyandu'] = $item->posyandu ?? 0;
-                        $row['Imunisasi Bayi Balita'] = $item->imunisasi_vaksinasi_bayi_balita ?? 0;
+                        // Kolom mengikuti form Rekap Tahunan (Inovasi) di aplikasi mobile
+                        $row['Imunisasi Vaksinasi Bayi Balita'] = $item->imunisasi_vaksinasi_bayi_balita ?? 0;
                         $row['PKG'] = $item->pkg ?? 0;
                         $row['TBC'] = $item->tbc ?? 0;
                         $row['Jamban WC'] = $item->jamban_wc ?? 0;
@@ -1016,12 +1172,12 @@ class Pokja4Controller extends Controller
                         $row['PDAM'] = $item->pdam ?? 0;
                         $row['Sumur'] = $item->sumur ?? 0;
                         $row['Lain-lain'] = $item->lain_lain ?? 0;
-                        $row['Jml PUS'] = $item->jml_pus ?? 0;
-                        $row['Jml WUS'] = $item->jml_wus ?? 0;
+                        $row['Jumlah PUS'] = $item->jml_pus ?? 0;
+                        $row['Jumlah WUS'] = $item->jml_wus ?? 0;
                         $row['Akseptor KB L'] = $item->akseptor_kb_l ?? 0;
                         $row['Akseptor KB P'] = $item->akseptor_kb_p ?? 0;
-                        $row['KK Memiliki Tabungan'] = $item->jml_kk_tabungan ?? 0;
-                        $row['KK Memiliki Asuransi'] = $item->jml_kk_asuransi ?? 0;
+                        $row['Jumlah KK Tabungan'] = $item->jml_kk_tabungan ?? 0;
+                        $row['Jumlah KK Asuransi'] = $item->jml_kk_asuransi ?? 0;
                         $row['Kesehatan Program'] = $item->kesehatan_program ?? 0;
                         $row['Kelestarian Lingkungan Hidup'] = $item->kelestarian_lingkungan_hidup ?? 0;
                         $row['Perencanaan Sehat Program'] = $item->perencanaan_sehat_program ?? 0;
@@ -1097,5 +1253,131 @@ class Pokja4Controller extends Controller
         } catch (\Throwable $e) {
             return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
         }
+    }
+
+    // Rekap Buku mengikuti BUKU 4 Lampiran 4.24: agregat per desa dari 4 bidang
+    // (kesehatan, kelestarian lingkungan hidup, perencanaan sehat, program unggulan).
+    private function exportRekapBuku(Request $request)
+    {
+        $isBulanan = $request->bidang === 'rekap_buku_bulanan';
+        $bulan = (int) $request->bulan;
+        $tahun = (int) $request->tahun;
+
+        $statusValid = ['Proses', 'proses', 'PROSES', 'Menunggu', 'menunggu', 'MENUNGGU', 'Disetujui1', 'disetujui1', 'DISETUJUI1', 'Disetujui2', 'disetujui2', 'DISETUJUI2'];
+
+        $sources = [
+            'laporan_bidang_kesehatan',
+            'laporan_kelestarian_lingkungan_hidup',
+            'laporan_perencanaan_sehat',
+            'laporan_program_unggulan',
+        ];
+
+        $rows = collect();
+
+        foreach ($sources as $tabel) {
+            $query = DB::table($tabel)
+                ->leftJoin('users_mobile', "$tabel.id_user", '=', 'users_mobile.id')
+                ->leftJoin('subdistrict', 'users_mobile.id_subdistrict', '=', 'subdistrict.id')
+                ->leftJoin('village', 'users_mobile.id_village', '=', 'village.id')
+                ->select(
+                    "$tabel.*",
+                    'users_mobile.id_subdistrict',
+                    'subdistrict.name as nama_kecamatan',
+                    'village.name as nama_desa'
+                )
+                ->whereIn("$tabel.status", $statusValid);
+
+            if (Auth::guard('pengguna')->check()) {
+                $user = Auth::guard('pengguna')->user();
+                if ($user->id_role == 2) {
+                    $query->where('users_mobile.id_subdistrict', $user->id_subdistrict);
+                } else {
+                    $query->where("$tabel.id_user", $user->id);
+                }
+            }
+
+            if ($isBulanan) {
+                $query->whereMonth("$tabel.created_at", $bulan);
+            }
+            $query->whereYear("$tabel.created_at", $tahun);
+
+            $rows = $rows->concat($query->get());
+        }
+
+        if ($rows->isEmpty()) {
+            return response()->json(['status' => 'empty', 'message' => 'Tidak ada data laporan yang valid pada periode tersebut.']);
+        }
+
+        $no = 1;
+        $data = $rows
+            ->groupBy('id_user')
+            ->map(function ($group) use (&$no) {
+                $first = $group->first();
+                $sum = fn($column) => (int) $group->sum(fn($row) => (int) ($row->{$column} ?? 0));
+                $kecamatan = $group->pluck('nama_kecamatan')->filter()->first() ?? $first->nama_kecamatan;
+                $desa = $group->pluck('nama_desa')->filter()->first() ?? $first->nama_desa;
+
+                return [
+                    'No' => $no++,
+                    'Nama Wilayah' => $this->formatNamaWilayah($desa, $kecamatan),
+                    'Kader Kesehatan' => $sum('kader_kesehatan'),
+                    'Gizi' => $sum('kader_gizi'),
+                    'Kesling' => $sum('kader_kesling'),
+                    'PHBS' => $sum('kader_phbs'),
+                    'KB' => $sum('kader_kb'),
+                    'Posyandu' => $sum('posyandu'),
+                    'Imunisasi Bayi Balita' => $sum('imunisasi_vaksinasi'),
+                    'PKG' => $sum('pkg'),
+                    'TBC' => $sum('tbc'),
+                    'Jamban WC' => $sum('jamban'),
+                    'SPAL' => $sum('spal'),
+                    'TPS' => $sum('tps'),
+                    'Jumlah MCK' => $sum('mck'),
+                    'PDAM' => $sum('pdam'),
+                    'Sumur' => $sum('sumur'),
+                    'Lain-lain' => $sum('dll'),
+                    'Jml PUS' => $sum('J_Psubur'),
+                    'Jml WUS' => $sum('J_Wsubur'),
+                    'Akseptor KB L' => $sum('Kb_p'),
+                    'Akseptor KB P' => $sum('Kb_w'),
+                    'KK Memiliki Tabungan' => $sum('Kk_tbg'),
+                    'KK Memiliki Asuransi' => $sum('Kk_asuransi'),
+                    'Kesehatan Program' => $sum('kesehatan'),
+                    'Kelestarian Lingkungan Hidup' => $sum('kelestarian_lingkungan_hidup'),
+                    'Perencanaan Sehat Program' => $sum('perencanaan_sehat'),
+                ];
+            })
+            ->sortBy('Nama Wilayah')
+            ->values()
+            ->map(function ($row, $index) {
+                $row['No'] = $index + 1;
+                return $row;
+            });
+
+        return response()->json([
+            'status' => 'success',
+            'bidang' => strtoupper($request->bidang),
+            'data' => $data,
+        ]);
+    }
+
+    // Format kolom "Nama Wilayah" BUKU 4: "Kel. X, Kec. Y" / "Desa X, Kec. Y".
+    private function formatNamaWilayah(?string $desa, ?string $kecamatan): string
+    {
+        $desa = trim(ucwords(strtolower((string) $desa)));
+        $kecamatan = trim((string) $kecamatan);
+
+        $desa = preg_replace('/^Kelurahan /i', 'Kel. ', $desa);
+        if ($desa !== '' && !preg_match('/^(Kel\.|Desa) /i', $desa)) {
+            $desa = 'Desa ' . $desa;
+        }
+
+        if ($kecamatan !== '') {
+            $kecamatan = 'Kec. ' . ucwords(strtolower($kecamatan));
+        }
+
+        $nama = trim($desa . ($kecamatan !== '' ? ', ' . $kecamatan : ''), ', ');
+
+        return $nama !== '' ? $nama : '-';
     }
 }

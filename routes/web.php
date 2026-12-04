@@ -116,6 +116,7 @@ Route::middleware(['auth:web,pengguna', 'prevent-back-history'])->group(function
     // === FITUR DATA & POKJA ===
     Route::resource('kesehatan', App\Http\Controllers\backend\KesehatanController::class);
     Route::get('/kesehatan/filter', [App\Http\Controllers\backend\KesehatanController::class, 'filter'])->name('kesehatan.filter');
+    Route::resource('programunggulan', App\Http\Controllers\backend\ProgramUnggulanController::class);
 
     Route::get('/bidangumum/filter', [App\Http\Controllers\backend\BidangUmumController::class, 'filter'])->name('bidangumum.filter');
     Route::get('/bidangumum/export-json', [App\Http\Controllers\backend\BidangUmumController::class, 'getExportData'])->name('bidangumum.exportJson');
@@ -157,6 +158,7 @@ Route::middleware(['auth:web,pengguna', 'prevent-back-history'])->group(function
     Route::resource('deckesehatan', App\Http\Controllers\backend\DecKesehatanController::class);
     Route::resource('deckelestarian', App\Http\Controllers\backend\DecKelestarianController::class);
     Route::resource('decperencanaan', App\Http\Controllers\backend\DecPerencanaanController::class);
+    Route::resource('decprogramunggulan', App\Http\Controllers\backend\DecProgramUnggulanController::class);
     Route::resource('decpangan', App\Http\Controllers\backend\DecPanganController::class);
     Route::resource('decpendidikan', App\Http\Controllers\backend\DecPendidikanController::class);
     Route::resource('decpengembangan', App\Http\Controllers\backend\DecPengembanganController::class);
@@ -172,6 +174,7 @@ Route::middleware(['auth:web,pengguna', 'prevent-back-history'])->group(function
     Route::resource('acckesehatan', App\Http\Controllers\backend\AccKesehatanController::class);
     Route::resource('acckelestarian', App\Http\Controllers\backend\AccKelestarianController::class);
     Route::resource('accperencanaan', App\Http\Controllers\backend\AccPerencanaanController::class);
+    Route::resource('accprogramunggulan', App\Http\Controllers\backend\AccProgramUnggulanController::class);
     Route::resource('accpangan', App\Http\Controllers\backend\AccPanganController::class);
     Route::resource('accpendidikan', App\Http\Controllers\backend\AccPendidikanController::class);
     Route::resource('accpengembangan', App\Http\Controllers\backend\AccPengembanganController::class);
@@ -207,6 +210,7 @@ Route::middleware(['auth:web,pengguna', 'prevent-back-history'])->group(function
     Route::resource('galeripangan', App\Http\Controllers\backend\GaleriPanganController::class);
     Route::resource('galeriperumahan', App\Http\Controllers\backend\GaleriPerumahanController::class);
     Route::resource('galerikesehatan', App\Http\Controllers\backend\GaleriKesehatanController::class);
+    Route::resource('galeriprogramunggulan', App\Http\Controllers\backend\GaleriProgramUnggulanController::class);
     Route::resource('galerikelestarian', App\Http\Controllers\backend\GaleriKelestarianController::class);
     Route::resource('galeriperencanaan', App\Http\Controllers\backend\GaleriPerencanaanController::class);
     

@@ -16,8 +16,8 @@ class Pokja4SpreadsheetController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'tahun' => ['required', 'integer', 'min:2021', 'max:' . (now()->year + 1)],
-            'bulan' => ['nullable', 'integer', 'between:1,12'],
-            'bidang' => ['required', 'in:kesehatan,kelestarian,perencanaan,kader,inovasi_prioritas,inovasi_unggulan'],
+            'bulan' => ['nullable', 'integer', 'between:1,12', 'required_if:bidang,rekap_buku_bulanan'],
+            'bidang' => ['required', 'in:rekap_buku_bulanan,rekap_buku_tahunan,kader,inovasi_prioritas,inovasi_unggulan'],
             'sub_bidang' => ['nullable', 'in:semua,rekap_bulanan,rekap_tahunan,posyandu,kegiatan_pokja4'],
         ]);
 

@@ -11,16 +11,24 @@ Panduan ini dipakai untuk menghubungkan fitur ekspor laporan Website E-PKK ke Go
 - Untuk Pokja 4, `token` wajib sama dengan `TRIGGER_TOKEN` di `Code.gs`; request tanpa token ditolak.
 - Kode skrip tidak lagi dipanggil langsung dari browser, sehingga URL `/exec` dan token tidak terlihat di halaman web.
 - Skrip membuka spreadsheet sesuai `spreadsheet_id` yang dikirim website (fallback: ID default `1Pkb…`).
-- **Pokja 4** ditulis ke tab template yang sudah ada start baris **6**, dengan periode di sel **A2**:
+- **Pokja 4** ditulis ke tab sesuai pilihan **Bidang** & **Sub Inovasi** di modal Cetak Laporan, dengan periode di sel **A2** dan baris **TOTAL DATA** otomatis di bagian paling bawah:
 
-  | Bidang website | Tab tujuan |
-  | --- | --- |
-  | kesehatan | Kesehatan |
-  | kelestarian | Kelestarian Lingkungan Hidup |
-  | perencanaan | Perencanaan Sehat |
-  | kader | Kader Pokja 4 |
-  | inovasi_prioritas + rekap_tahunan | Inovasi Prioritas |
-  | inovasi_unggulan + rekap_tahunan | Inovasi Unggulan |
+  | Bidang website | Sub Inovasi | Tab tujuan | Baris data mulai |
+  | --- | --- | --- | --- |
+  | rekap_buku_bulanan | - | Rekap Buku Data Kegiatan PKK Pokja 4 Bulanan | Baris 8 |
+  | rekap_buku_tahunan | - | Rekap Buku Data Kegiatan PKK Pokja 4 Tahunan | Baris 8 |
+  | kader | - | Kader Pokja 4 | Baris 6 |
+  | inovasi_prioritas | rekap_bulanan | Inovasi Prioritas - Rekap Desa Bulanan | Baris 7 |
+  | inovasi_prioritas | rekap_tahunan | Inovasi Prioritas - Rekap Desa Tahunan | Baris 7 |
+  | inovasi_prioritas | posyandu | Inovasi Prioritas - Posyandu | Baris 7 |
+  | inovasi_prioritas | kegiatan_pokja4 | Inovasi Prioritas - Kegiatan Pokja 4 | Baris 7 |
+  | inovasi_unggulan | rekap_bulanan | Inovasi Unggulan - Rekap Desa Bulanan | Baris 7 |
+  | inovasi_unggulan | rekap_tahunan | Inovasi Unggulan - Rekap Desa Tahunan | Baris 7 |
+  | inovasi_unggulan | posyandu | Inovasi Unggulan - Posyandu | Baris 7 |
+  | inovasi_unggulan | kegiatan_pokja4 | Inovasi Unggulan - Kegiatan Pokja 4 | Baris 7 |
+
+- Jika tab tujuan belum ada, skrip membuatnya otomatis (header di baris 1, data mulai baris 6).
+  Tab yang sudah dihias (warna/format) tidak diubah: skrip hanya menulis nilai periode dan data.
 
 - Pokja lain / kombinasi yang tidak punya tab template akan ditulis ke tab dinamis `POKJA X - BIDANG`
   dengan header di baris 1.
@@ -96,9 +104,9 @@ php artisan config:clear
 ## Langkah 6: Uji Ekspor
 
 1. Login admin, buka menu Pokja 4.
-2. Klik **Cetak Laporan**, pilih bulan/tahun, satu bidang (mis. Kesehatan), format **📊 Google Sheets (Online)**.
+2. Klik **Cetak Laporan**, pilih bulan/tahun, satu bidang (mis. Rekap Buku Data Kegiatan PKK Pokja 4 (Bulan)), format **📊 Google Sheets (Online)**.
 3. Setelah dialog sukses, klik **Buka Langsung Tab Laporan**.
-4. Data harus muncul mulai baris 6 tab **Kesehatan**, dan baris 2 menampilkan periode.
+4. Data harus muncul mulai baris 6 tab tujuan, dan baris 2 menampilkan periode.
 
 ---
 

@@ -109,44 +109,57 @@
                   </div>
 
                   <div class="form-outline mb-4 mt-3">
-                    <label for="jumlah_posyandu" class="form-label">Jumlah Posyandu</label>
-                    <input type="text" name="jumlah_posyandu" id="jumlah_posyandu" class="form-control" required
-                      readonly oninvalid="this.setCustomValidity('Harap lengkapi jumlah posyandu')"
-                      oninput="this.setCustomValidity('')" placeholder="Masukkan Judul"
-                      value="{{ $data->jumlah_posyandu }}" />
+                    <label for="kader_kesehatan" class="form-label">Kader Kesehatan</label>
+                    <input type="text" name="kader_kesehatan" id="kader_kesehatan" class="form-control" required
+                      readonly value="{{ $data->kader_kesehatan }}" />
                   </div>
 
                   <div class="form-outline mb-4 mt-3">
-                    <label for="jumlah_posyandu_iterasi" class="form-label">Jumlah Posyandu Terintegrasi</label>
-                    <input type="text" name="jumlah_posyandu_iterasi" id="jumlah_posyandu_iterasi" class="form-control"
-                      required readonly
-                      oninvalid="this.setCustomValidity('Harap lengkapi jumlah posyandu terintegrasi')"
-                      oninput="this.setCustomValidity('')" placeholder="Masukkan Judul"
-                      value="{{ $data->jumlah_posyandu_iterasi }}" />
+                    <label for="kader_gizi" class="form-label">Gizi</label>
+                    <input type="text" name="kader_gizi" id="kader_gizi" class="form-control" required
+                      readonly value="{{ $data->kader_gizi }}" />
                   </div>
 
                   <div class="form-outline mb-4 mt-3">
-                    <label for="jumlah_klp" class="form-label">Jumlah Klp</label>
-                    <input type="text" name="jumlah_klp" id="jumlah_klp" class="form-control" required readonly
-                      oninvalid="this.setCustomValidity('Harap lengkapi jumlah klp')"
-                      oninput="this.setCustomValidity('')" placeholder="Masukkan Judul"
-                      value="{{ $data->jumlah_klp }}" />
+                    <label for="kader_kesling" class="form-label">Kesling</label>
+                    <input type="text" name="kader_kesling" id="kader_kesling" class="form-control" required
+                      readonly value="{{ $data->kader_kesling }}" />
                   </div>
 
                   <div class="form-outline mb-4 mt-3">
-                    <label for="jumlah_anggota" class="form-label">Jumlah Anggota</label>
-                    <input type="text" name="jumlah_anggota" id="jumlah_anggota" class="form-control" required readonly
-                      oninvalid="this.setCustomValidity('Harap lengkapi jumlah anggota')"
-                      oninput="this.setCustomValidity('')" placeholder="Masukkan Judul"
-                      value="{{ $data->jumlah_anggota }}" />
+                    <label for="kader_phbs" class="form-label">PHBS</label>
+                    <input type="text" name="kader_phbs" id="kader_phbs" class="form-control" required
+                      readonly value="{{ $data->kader_phbs }}" />
                   </div>
 
                   <div class="form-outline mb-4 mt-3">
-                    <label for="jumlah_kartu_gratis" class="form-label">Jumlah Kartu Gratis</label>
-                    <input type="text" name="jumlah_kartu_gratis" id="jumlah_kartu_gratis" class="form-control" required
-                      readonly oninvalid="this.setCustomValidity('Harap lengkapi jumlah kartu gratis')"
-                      oninput="this.setCustomValidity('')" placeholder="Masukkan Judul"
-                      value="{{ $data->jumlah_kartu_gratis }}" />
+                    <label for="kader_kb" class="form-label">KB</label>
+                    <input type="text" name="kader_kb" id="kader_kb" class="form-control" required
+                      readonly value="{{ $data->kader_kb }}" />
+                  </div>
+
+                  <div class="form-outline mb-4 mt-3">
+                    <label for="posyandu" class="form-label">Posyandu</label>
+                    <input type="text" name="posyandu" id="posyandu" class="form-control" required
+                      readonly value="{{ $data->posyandu }}" />
+                  </div>
+
+                  <div class="form-outline mb-4 mt-3">
+                    <label for="imunisasi_vaksinasi" class="form-label">Imunisasi / Vaksinasi Bayi / Balita</label>
+                    <input type="text" name="imunisasi_vaksinasi" id="imunisasi_vaksinasi" class="form-control" required
+                      readonly value="{{ $data->imunisasi_vaksinasi }}" />
+                  </div>
+
+                  <div class="form-outline mb-4 mt-3">
+                    <label for="pkg" class="form-label">PKG</label>
+                    <input type="text" name="pkg" id="pkg" class="form-control" required
+                      readonly value="{{ $data->pkg }}" />
+                  </div>
+
+                  <div class="form-outline mb-4 mt-3">
+                    <label for="tbc" class="form-label">TBC</label>
+                    <input type="text" name="tbc" id="tbc" class="form-control" required
+                      readonly value="{{ $data->tbc }}" />
                   </div>
 
                   <div class="form-outline mb-4 mt-3">
@@ -190,7 +203,7 @@
                   </div>
 
                   <div class="text-end pt-1 pb-1 mt-4">
-                    <button class="btn btn-success ps-xxl-5 pe-xxl-5 mr-auto background-blue-1 mb-2 fw-semibold fs-5"
+                    <button class="btn btn-success ps-xxl-5 pe-xxl-5 mr-auto mb-2 fw-semibold fs-5"
                       type="submit">Upload</button>
                   </div>
 

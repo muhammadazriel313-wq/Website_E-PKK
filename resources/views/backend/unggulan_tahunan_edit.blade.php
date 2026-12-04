@@ -539,7 +539,7 @@
                             <div class="text-end pt-1 pb-1 mt-4">
 
                                 <button
-                                    class="btn btn-success ps-xxl-5 pe-xxl-5 mr-auto background-blue-1 mb-2 fw-semibold fs-5"
+                                    class="btn btn-success ps-xxl-5 pe-xxl-5 mr-auto mb-2 fw-semibold fs-5"
                                     type="submit">
                                     Upload
                                 </button>

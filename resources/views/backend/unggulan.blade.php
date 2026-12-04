@@ -261,9 +261,14 @@
 
         <!-- PAGE TITLE -->
         <div class="pagetitle mb-4">
-
-            <h1>Inovasi Unggulan</h1>
-
+            <div class="d-flex align-items-center gap-3">
+                <a href="{{ route('inovasi.index') }}"
+                    class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
+                    style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                <h1 class="mb-0">Inovasi Unggulan</h1>
+            </div>
         </div>
 
         <!-- SECTION -->

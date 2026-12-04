@@ -16,10 +16,6 @@ class Pokja1ReportDeletion
             'table' => 'laporan_penghayatan_n_pengamalan',
             'primary_key' => 'id_pokja1_bidang1',
         ],
-        'gotong_royong' => [
-            'table' => 'laporan_gotong_royong',
-            'primary_key' => 'id_pokja1_bidang2',
-        ],
         'kader' => [
             'table' => 'laporan_kader_pokja1',
             'primary_key' => 'id_kader_pokja1',

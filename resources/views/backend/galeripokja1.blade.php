@@ -45,11 +45,30 @@
         </div>
 
 
-        {{-- Gallery Cards (Sama seperti punya komandan) --}}
+        {{-- Gallery Cards (Sama seperti Pokja 2) --}}
         <div class="row" style="margin-bottom: 30px;">
-            <div class="col-md-4 mb-3"><a href="{{ route('galeripenghayatan.index') }}" style="text-decoration: none;"><div class="form-card gallery-card" style="padding: 16px; min-height: 140px; display: flex; flex-direction: column;"><div style="background-color: #e0f2fe; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;"><i class="bi bi-shield-fill-check" style="font-size: 22px; color: #0284c7;"></i></div><h5 style="font-weight: 600; font-size: 13px; color: #2d3748; margin-bottom: 6px;">Penghayatan Dan Pengamalan Pancasila</h5><p style="font-size: 11px; color: #6b7280; margin: 0;">{{ $pertama }} Data Galeri</p></div></a></div>
-            <div class="col-md-4 mb-3"><a href="{{ route('galerigotongroyong.index') }}" style="text-decoration: none;"><div class="form-card gallery-card" style="padding: 16px; min-height: 140px; display: flex; flex-direction: column;"><div style="background-color: #dcfce7; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;"><i class="bi bi-people-fill" style="font-size: 22px; color: #16a34a;"></i></div><h5 style="font-weight: 600; font-size: 13px; color: #2d3748; margin-bottom: 6px;">Gotong Royong</h5><p style="font-size: 11px; color: #6b7280; margin: 0;">{{ $kedua }} Data Galeri</p></div></a></div>
-            <div class="col-md-4 mb-3"><a href="{{ route('galerilaporanpokja1.index') }}" style="text-decoration: none;"><div class="form-card gallery-card" style="padding: 16px; min-height: 140px; display: flex; flex-direction: column;"><div style="background-color: #ede9fe; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;"><i class="bi bi-person-badge-fill" style="font-size: 22px; color: #7c3aed;"></i></div><h5 style="font-weight: 600; font-size: 13px; color: #2d3748; margin-bottom: 6px;">Kader Pokja 1</h5><p style="font-size: 11px; color: #6b7280; margin: 0;">{{ $ketiga }} Data Galeri</p></div></a></div>
+            <div class="col-md-6 mb-3">
+                <a href="{{ route('galeripenghayatan.index') }}" style="text-decoration: none;">
+                    <div class="form-card gallery-card" style="padding: 16px; transition: all 0.3s; cursor: pointer; min-height: 140px; display: flex; flex-direction: column;">
+                        <div style="background-color: #e0f2fe; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; flex-shrink: 0;">
+                            <i class="bi bi-shield-fill-check" style="font-size: 22px; color: #0284c7;"></i>
+                        </div>
+                        <h5 style="font-weight: 600; font-size: 13px; color: #2d3748; margin-bottom: 6px; line-height: 1.3; flex-grow: 1;">Penghayatan dan Pengamalan Pancasila - Gotong Royong</h5>
+                        <p style="font-size: 11px; color: #6b7280; margin: 0;">{{ $pertama }} Data Galeri</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="{{ route('galerilaporanpokja1.index') }}" style="text-decoration: none;">
+                    <div class="form-card gallery-card" style="padding: 16px; transition: all 0.3s; cursor: pointer; min-height: 140px; display: flex; flex-direction: column;">
+                        <div style="background-color: #ede9fe; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; flex-shrink: 0;">
+                            <i class="bi bi-person-badge-fill" style="font-size: 22px; color: #7c3aed;"></i>
+                        </div>
+                        <h5 style="font-weight: 600; font-size: 13px; color: #2d3748; margin-bottom: 6px; line-height: 1.3; flex-grow: 1;">Kader Pokja 1</h5>
+                        <p style="font-size: 11px; color: #6b7280; margin: 0;">{{ $ketiga }} Data Galeri</p>
+                    </div>
+                </a>
+            </div>
         </div>
 
         <div class="table-card">
@@ -108,6 +127,17 @@
         </div>
     </div>
 </div>
+
+<style>
+    .gallery-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.15) !important;
+    }
+
+    .gallery-card {
+        height: 100%;
+    }
+</style>
 
 <script>
     document.getElementById('tipeCetak').addEventListener('change', function() {

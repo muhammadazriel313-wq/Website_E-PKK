@@ -2,18 +2,6 @@
 
 return [
 
-    /*
-    |--------------------------------------------------------------------------
-    | Third Party Services
-    |--------------------------------------------------------------------------
-    |
-    | This file is for storing the credentials for third party services such
-    | as Mailgun, Postmark, AWS and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
-    |
-    */
-
     'mailgun' => [
         'domain' => env('MAILGUN_DOMAIN'),
         'secret' => env('MAILGUN_SECRET'),
@@ -46,6 +34,7 @@ return [
     'pokja2' => [
         'script_url' => env('SHEETS_POKJA2_SCRIPT_URL'),
         'spreadsheet_url' => env('SHEETS_POKJA2_SPREADSHEET_URL'),
+        'trigger_token' => env('SHEETS_POKJA2_TRIGGER_TOKEN'),
     ],
 
     'pokja3' => [
@@ -61,6 +50,7 @@ return [
     'bidang_umum' => [
         'script_url' => env('SHEETS_BIDANG_UMUM_SCRIPT_URL'),
         'spreadsheet_url' => env('SHEETS_BIDANG_UMUM_SPREADSHEET_URL'),
+        'trigger_token' => env('SHEETS_BIDANG_UMUM_TRIGGER_TOKEN'),
     ],
 
     'export_api' => [

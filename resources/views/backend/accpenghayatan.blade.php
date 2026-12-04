@@ -39,11 +39,11 @@
 
   <style>
     body { background: #f6f9ff !important; }
-    .header { background: #fff !important; box-shadow: 0 2px 4px rgba(0,0,0,0.08) !important; height: 70px !important; padding: 0 20px !important; z-index: 998 !important; }
+    .header { background: #0baaff !important; box-shadow: 0 2px 4px rgba(0,0,0,0.08) !important; height: 70px !important; padding: 0 20px !important; z-index: 998 !important; }
     .header .logo { min-width: auto; padding: 0; margin-left: 15px; }
     .header .logo img { max-height: 50px; width: 50px; border-radius: 50%; margin-right: 15px; flex-shrink: 0; }
-    .header .logo span { font-size: 15px; font-weight: 700; line-height: 1.3; color: #1a1a1a; white-space: nowrap; display: inline-block; }
-    .toggle-sidebar-btn { color: #1a1a1a !important; font-size: 24px !important; cursor: pointer !important; padding: 10px 15px !important; }
+    .header .logo span { font-size: 15px; font-weight: 700; line-height: 1.3; color: #ffffff; white-space: nowrap; display: inline-block; }
+    .toggle-sidebar-btn { color: #ffffff !important; font-size: 24px !important; cursor: pointer !important; padding: 10px 15px !important; }
     .sidebar { width: 300px !important; top: 70px !important; background: #fff !important; border-right: 1px solid #e5e7eb !important; z-index: 997 !important; }
     .toggle-sidebar .sidebar { width: 80px !important; }
     .toggle-sidebar .sidebar .nav-link span { display: none !important; }
@@ -89,7 +89,7 @@
                 style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
                 <i class="bi bi-arrow-left"></i>
               </a>
-              <h1 class="mb-0">Laporan Penghayatan Dan Pengamalan Pancasila</h1>
+              <h1 class="mb-0">Laporan Penghayatan dan Pengamalan Pancasila - Gotong Royong</h1>
             </div>
           </div><!-- End Page Title -->
 

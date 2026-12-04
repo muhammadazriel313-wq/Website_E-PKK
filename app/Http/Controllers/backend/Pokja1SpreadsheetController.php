@@ -25,7 +25,7 @@ class Pokja1SpreadsheetController extends Controller
         $validator = Validator::make($request->all(), [
             'tahun' => ['required', 'integer', 'min:2021', 'max:' . (now()->year + 1)],
             'bulan' => ['nullable', 'integer', 'between:1,12'],
-            'bidang' => ['required', 'in:semua,penghayatan,gotongroyong,kader'],
+            'bidang' => ['required', 'in:semua,penghayatan'],
         ]);
 
         if ($validator->fails()) {
@@ -96,8 +96,6 @@ class Pokja1SpreadsheetController extends Controller
 
             $allowedTabs = [
                 'penghayatan dan pengamalan pancasila',
-                'gotong royong',
-                'KADER POKJA 1',
             ];
             $spreadsheetUrl = (string) config('services.sheets.spreadsheet_url', '');
             $baseUrl = preg_replace('~/edit(?:[?#].*)?$~', '/edit', $spreadsheetUrl);

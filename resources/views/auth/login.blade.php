@@ -408,8 +408,17 @@
 
         <button type="submit" class="btn-login">Masuk</button>
 
+        @php
+          $waNumber = $adminWaNumber ?? \App\Models\User::getAdminWhatsAppNumber();
+          $waBaseMessage = 'Halo Admin E-PKK Kabupaten Nganjuk, saya lupa kata sandi akun saya dan membutuhkan bantuan untuk reset kata sandi.';
+        @endphp
         <div class="forgot-password">
-          <a href="{{ route('password.request') }}">Lupa kata sandi?</a>
+          <a href="{{ 'https://wa.me/' . $waNumber . '?text=' . rawurlencode($waBaseMessage) }}"
+             target="_blank"
+             rel="noopener noreferrer"
+             onclick="return openForgotPasswordWa(event)">
+            Lupa kata sandi? Hubungi Admin via WhatsApp
+          </a>
         </div>
       </form>
     </div>
@@ -430,6 +439,21 @@
         eyeOpen.style.display = 'block';
         eyeClosed.style.display = 'none';
       }
+    }
+
+    function openForgotPasswordWa(event) {
+      event.preventDefault();
+      const adminWa = @json($waNumber);
+      const loginInput = document.getElementById('email');
+      const akun = loginInput ? loginInput.value.trim() : '';
+      let message = 'Halo Admin E-PKK Kabupaten Nganjuk, saya lupa kata sandi akun saya';
+      if (akun) {
+        message += ' (Akun: ' + akun + ')';
+      }
+      message += '. Mohon bantuan untuk reset kata sandi.';
+      const waUrl = 'https://wa.me/' + adminWa + '?text=' + encodeURIComponent(message);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      return false;
     }
   </script>
 

@@ -18,7 +18,6 @@ class RiwayatController extends Controller
         1 => [
             'laporan_kader_pokja1',
             'laporan_penghayatan_n_pengamalan',
-            'laporan_gotong_royong',
             'galerys'
         ],
 
@@ -64,7 +63,6 @@ class RiwayatController extends Controller
         1 => [
             'KP1'   => 'laporan_kader_pokja1',
             'KP1B1' => 'laporan_penghayatan_n_pengamalan',
-            'KP1B2' => 'laporan_gotong_royong',
             'GAL'   => 'galerys'
         ],
 

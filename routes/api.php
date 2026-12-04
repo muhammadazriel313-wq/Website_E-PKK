@@ -93,6 +93,10 @@ Route::post('/report/kader-pokja3', [ReportController::class, 'insertKaderPokja3
 Route::post('/report/pangan', [ReportController::class, 'insertPangan']);
 Route::post('/report/sandang', [ReportController::class, 'insertSandang']);
 Route::post('/report/perumahan', [ReportController::class, 'insertPerumahan']);
+Route::post('/report/industri-rt', [ReportController::class, 'insertIndustriRt']);
+Route::get('/report/industri-rt/riwayat', [ReportController::class, 'getRiwayatIndustriRt']);
+Route::post('/report/tanah-pekarangan', [ReportController::class, 'insertTanahPekarangan']);
+Route::get('/report/tanah-pekarangan/riwayat', [ReportController::class, 'getRiwayatTanahPekarangan']);
 
 // POKJA 4
 Route::post('/report/kader-pokja4', [ReportController::class, 'insertKaderPokja4']);

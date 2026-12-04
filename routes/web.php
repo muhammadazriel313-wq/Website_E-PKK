@@ -193,6 +193,13 @@ Route::middleware(['auth:web,pengguna', 'prevent-back-history'])->group(function
     Route::resource('pangansandang', App\Http\Controllers\backend\PanganSandangController::class);
     Route::resource('decpangansandang', App\Http\Controllers\backend\DecPanganSandangController::class);
     Route::resource('perumahan', App\Http\Controllers\backend\PerumahanController::class);
+    Route::get('accindustri-rt', [App\Http\Controllers\backend\IndustriRtController::class, 'hub'])->name('accindustri-rt.index');
+    Route::get('industri-rt-disetujui', [App\Http\Controllers\backend\IndustriRtController::class, 'approved'])->name('industri-rt.approved');
+    Route::resource('industri-rt', App\Http\Controllers\backend\IndustriRtController::class);
+
+    Route::get('acctanah-pekarangan', [App\Http\Controllers\backend\TanahPekaranganController::class, 'hub'])->name('acctanah-pekarangan.index');
+    Route::get('tanah-pekarangan-disetujui', [App\Http\Controllers\backend\TanahPekaranganController::class, 'approved'])->name('tanah-pekarangan.approved');
+    Route::resource('tanah-pekarangan', App\Http\Controllers\backend\TanahPekaranganController::class);
 
     Route::resource('galeripenghayatan', App\Http\Controllers\backend\GaleriPenghayatanController::class);
     Route::resource('galeripendidikan', App\Http\Controllers\backend\GaleriPendidikanController::class);

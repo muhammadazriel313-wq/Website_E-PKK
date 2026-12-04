@@ -45,27 +45,37 @@
         </div>
 
 
-        {{-- Gallery Cards (Sama seperti Pokja 2) --}}
+        {{-- Gallery Cards (Disamakan dengan Laporan Pokja 1) --}}
         <div class="row" style="margin-bottom: 30px;">
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6 mb-4">
                 <a href="{{ route('galeripenghayatan.index') }}" style="text-decoration: none;">
-                    <div class="form-card gallery-card" style="padding: 16px; transition: all 0.3s; cursor: pointer; min-height: 140px; display: flex; flex-direction: column;">
-                        <div style="background-color: #e0f2fe; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; flex-shrink: 0;">
-                            <i class="bi bi-shield-fill-check" style="font-size: 22px; color: #0284c7;"></i>
+                    <div class="form-card gallery-card" style="background:white; border-radius:16px; padding:24px; box-shadow:0 1px 4px rgba(0,0,0,0.08); transition:all 0.3s; cursor:pointer;">
+                        <div class="d-flex align-items-center mb-3">
+                            <div style="background:#e0f2fe; width:56px; height:56px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-right:16px; flex-shrink:0;">
+                                <i class="bi bi-shield-fill-check" style="font-size:26px; color:#0284c7;"></i>
+                            </div>
+                            <h5 style="font-weight:600; font-size:14px; color:#1e293b; margin:0; line-height:1.4;">Penghayatan dan Pengamalan Pancasila - Gotong Royong</h5>
                         </div>
-                        <h5 style="font-weight: 600; font-size: 13px; color: #2d3748; margin-bottom: 6px; line-height: 1.3; flex-grow: 1;">Penghayatan dan Pengamalan Pancasila - Gotong Royong</h5>
-                        <p style="font-size: 11px; color: #6b7280; margin: 0;">{{ $pertama }} Data Galeri</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <span style="font-size:28px; font-weight:600; color:#0284c7;">{{ $pertama ?? 0 }}</span>
+                            <span style="font-size:13px; color:#94a3b8;">Data Galeri</span>
+                        </div>
                     </div>
                 </a>
             </div>
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6 mb-4">
                 <a href="{{ route('galerilaporanpokja1.index') }}" style="text-decoration: none;">
-                    <div class="form-card gallery-card" style="padding: 16px; transition: all 0.3s; cursor: pointer; min-height: 140px; display: flex; flex-direction: column;">
-                        <div style="background-color: #ede9fe; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; flex-shrink: 0;">
-                            <i class="bi bi-person-badge-fill" style="font-size: 22px; color: #7c3aed;"></i>
+                    <div class="form-card gallery-card" style="background:white; border-radius:16px; padding:24px; box-shadow:0 1px 4px rgba(0,0,0,0.08); transition:all 0.3s; cursor:pointer;">
+                        <div class="d-flex align-items-center mb-3">
+                            <div style="background:#ede9fe; width:56px; height:56px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-right:16px; flex-shrink:0;">
+                                <i class="bi bi-person-badge-fill" style="font-size:26px; color:#7c3aed;"></i>
+                            </div>
+                            <h5 style="font-weight:600; font-size:14px; color:#1e293b; margin:0; line-height:1.4;">Kader Pokja 1</h5>
                         </div>
-                        <h5 style="font-weight: 600; font-size: 13px; color: #2d3748; margin-bottom: 6px; line-height: 1.3; flex-grow: 1;">Kader Pokja 1</h5>
-                        <p style="font-size: 11px; color: #6b7280; margin: 0;">{{ $ketiga }} Data Galeri</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <span style="font-size:28px; font-weight:600; color:#7c3aed;">{{ $ketiga ?? 0 }}</span>
+                            <span style="font-size:13px; color:#94a3b8;">Data Galeri</span>
+                        </div>
                     </div>
                 </a>
             </div>

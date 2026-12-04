@@ -5,17 +5,24 @@
     <title>Cetak Kegiatan Tahunan Pokja I</title>
 
     <style>
+        @page {
+            size: A4 landscape;
+            margin: 12mm;
+        }
+
         body {
             font-family: Arial, sans-serif;
             color: #000;
             margin: 0;
             padding: 0;
+            font-size: 11px;
         }
 
         .container {
-            width: 1000px;
-            margin: auto;
-            padding: 20px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         /* =========================
@@ -54,25 +61,25 @@
 
         .judul {
             text-align: center;
-            margin-top: 40px;
-            margin-bottom: 25px;
+            margin-top: 10px;
+            margin-bottom: 12px;
         }
 
         .judul h1 {
             margin: 0;
-            font-size: 42px;
+            font-size: 20px;
             font-weight: bold;
         }
 
         .judul h2 {
-            margin: 0;
-            font-size: 28px;
+            margin: 2px 0 0;
+            font-size: 16px;
             font-weight: bold;
         }
 
         .judul h3 {
-            margin: 0;
-            font-size: 24px;
+            margin: 2px 0 0;
+            font-size: 14px;
             font-weight: bold;
         }
 
@@ -104,12 +111,13 @@
             width: 100%;
             background: #b5b5b5;
             text-align: center;
-            padding: 12px;
-            font-size: 28px;
+            padding: 7px;
+            font-size: 13px;
             font-weight: bold;
-            margin-top: 30px;
-            margin-bottom: 15px;
+            margin-top: 14px;
+            margin-bottom: 6px;
             box-sizing: border-box;
+            page-break-after: avoid;
         }
 
         /* =========================
@@ -119,22 +127,36 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 25px;
+            table-layout: fixed;
+            margin-bottom: 18px;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
         }
 
         table th {
             background: #d9d9d9;
             border: 1px solid #000;
-            padding: 12px;
-            font-size: 16px;
+            padding: 6px;
+            font-size: 11px;
             text-align: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         table td {
             border: 1px solid #000;
-            padding: 12px;
-            font-size: 15px;
+            padding: 6px;
+            font-size: 11px;
             vertical-align: top;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .center {
@@ -147,19 +169,21 @@
 
         .ttd-wrapper {
             width: 100%;
-            margin-top: 70px;
+            margin-top: 28px;
+            page-break-inside: avoid;
+            break-inside: avoid;
         }
 
         .ttd {
             width: 320px;
             margin-left: auto;
             text-align: center;
-            line-height: 1.8;
-            font-size: 18px;
+            line-height: 1.6;
+            font-size: 12px;
         }
 
         .nama-ttd {
-            margin-top: 80px;
+            margin-top: 55px;
             font-weight: bold;
             text-decoration: underline;
         }
@@ -271,7 +295,10 @@
          LOOP BULAN
     ========================== --}}
 
+        @php $adaDataTahunan = false; @endphp
         @foreach($bulanData as $namaBulan => $dataBulan)
+        @if($dataBulan->isNotEmpty())
+        @php $adaDataTahunan = true; @endphp
 
         <div class="judul-bulan">
 
@@ -289,20 +316,24 @@
                         No
                     </th>
 
-                    <th width="18%">
+                    <th width="14%">
                         Tanggal
                     </th>
 
-                    <th width="27%">
+                    <th width="15%">
                         Bidang
                     </th>
 
-                    <th width="20%">
-                        Lokasi Kegiatan
+                    <th width="18%">
+                        Lokasi
                     </th>
 
-                    <th width="30%">
-                        Nama Kegiatan
+                    <th width="26%">
+                        Deskripsi
+                    </th>
+
+                    <th width="22%">
+                        Nama Peserta
                     </th>
 
                 </tr>
@@ -327,7 +358,7 @@
 
                     <td class="center">
 
-                        {{ \Carbon\Carbon::parse($item->tanggal ?? $item->created_at)->locale('id')->translatedFormat('d F Y') }}
+                        {{ \Carbon\Carbon::parse($item->created_at)->locale('id')->translatedFormat('d F Y') }}
 
                     </td>
 
@@ -370,7 +401,7 @@
 
                 <tr>
 
-                    <td colspan="5" class="center">
+                    <td colspan="6" class="center">
 
                         <i>
                             Tidak ada data pada bulan ini.
@@ -386,7 +417,12 @@
 
         </table>
 
+        @endif
         @endforeach
+
+        @if(!$adaDataTahunan)
+        <p class="center" style="margin: 24px 0; font-style: italic;">Tidak ada data kegiatan pada tahun ini.</p>
+        @endif
 
         {{-- =========================
          TANDA TANGAN

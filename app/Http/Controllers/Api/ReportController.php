@@ -467,13 +467,14 @@ class ReportController extends Controller
     public function insertKaderPokja1(Request $request)
     {
         try {
-            //  validasi (mendukung format baru website dan format lama mobile)
+            //  validasi (mendukung jumlah_kader baru dan fallback format lama)
             if ($gagal = $this->validasiData($request, [
-                'PKBN' => 'required_without:kader_umum|integer|min:0',
-                'PKDRT' => 'required_without:kader_khusus|integer|min:0',
+                'jumlah_kader' => 'required_without_all:kader_umum,kader_khusus|integer|min:0',
+                'PKBN' => 'nullable|integer|min:0',
+                'PKDRT' => 'nullable|integer|min:0',
                 'pola_asuh' => 'nullable|integer|min:0',
-                'kader_umum' => 'required_without:PKBN|integer|min:0',
-                'kader_khusus' => 'required_without:PKDRT|integer|min:0',
+                'kader_umum' => 'nullable|integer|min:0',
+                'kader_khusus' => 'nullable|integer|min:0',
                 'id_user' => 'required',
                 'id_role' => 'required',
                 'id_organization' => 'required'
@@ -481,8 +482,12 @@ class ReportController extends Controller
                 return $gagal;
             }
 
-            $pkbn = $request->input('PKBN', $request->input('kader_umum'));
-            $pkdrt = $request->input('PKDRT', $request->input('kader_khusus'));
+            $jumlahKader = $request->input('jumlah_kader');
+            if ($jumlahKader === null && ($request->filled('kader_umum') || $request->filled('kader_khusus'))) {
+                $jumlahKader = (int) $request->input('kader_umum', 0) + (int) $request->input('kader_khusus', 0);
+            }
+            $pkbn = $request->input('PKBN', $request->input('kader_umum', 0));
+            $pkdrt = $request->input('PKDRT', $request->input('kader_khusus', 0));
             $polaAsuh = $request->input('pola_asuh', 0);
 
             //  UUID custom
@@ -492,11 +497,12 @@ class ReportController extends Controller
             DB::table('laporan_kader_pokja1')->insert([
                 'uuid' => $uuid,
                 'id_user' => $request->id_user,
+                'jumlah_kader' => $jumlahKader,
                 'PKBN' => $pkbn,
                 'PKDRT' => $pkdrt,
                 'pola_asuh' => $polaAsuh,
-                'kader_umum' => $request->input('kader_umum', $pkbn),
-                'kader_khusus' => $request->input('kader_khusus', $pkdrt),
+                'kader_umum' => $request->input('kader_umum'),
+                'kader_khusus' => $request->input('kader_khusus'),
                 'status' => 'Proses',
                 'created_at' => now(),
                 'updated_at' => now(),

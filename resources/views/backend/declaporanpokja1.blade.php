@@ -166,20 +166,16 @@
                 <th scope="col" rowspan="2" class="text-center align-middle">No</th>
                 
                 @if (Auth::guard('web')->check())
-                  <th scope="col" rowspan="2" class="text-center align-middle">Kecamatan</th>
-                  <th scope="col" rowspan="2" class="text-center align-middle">Desa</th>
+                  <th scope="col" class="text-center align-middle">Kecamatan</th>
+                  <th scope="col" class="text-center align-middle">Desa</th>
                 @elseif (Auth::guard('pengguna')->check())
-                  <th scope="col" rowspan="2" class="text-center align-middle">Desa</th>
+                  <th scope="col" class="text-center align-middle">Desa</th>
                 @endif
                 
-                <th scope="col" colspan="2" class="text-center align-middle">JML KADER</th>
-                <th scope="col" rowspan="2" class="text-center align-middle">Status</th>
-                <th scope="col" rowspan="2" class="text-center align-middle">Tanggal</th>
-                <th scope="col" rowspan="2" class="text-center align-middle">Aksi</th>
-              </tr>
-              <tr>
-                <th scope="col" class="text-center align-middle">Umum</th>
-                <th scope="col" class="text-center align-middle">Khusus</th>
+                <th scope="col" class="text-center align-middle">Jumlah Kader</th>
+                <th scope="col" class="text-center align-middle">Status</th>
+                <th scope="col" class="text-center align-middle">Tanggal</th>
+                <th scope="col" class="text-center align-middle">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -195,8 +191,7 @@
                     <td class="text-center">{{ $got1->nama_desa }}</td>
                   @endif
                   
-                  <td class="text-center">{{ $got1->kader_umum ?? '0' }}</td>
-                  <td class="text-center">{{ $got1->kader_khusus ?? '0' }}</td>
+                  <td class="text-center">{{ $got1->jumlah_kader ?? ((($got1->kader_umum ?? null) !== null || ($got1->kader_khusus ?? null) !== null) ? ((int)($got1->kader_umum ?? 0) + (int)($got1->kader_khusus ?? 0)) : '0') }}</td>
                   
                   <td class="text-center">
                     @if(in_array(strtolower($got1->status), ['proses', 'revisi']))

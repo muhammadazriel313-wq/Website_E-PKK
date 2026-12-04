@@ -85,21 +85,20 @@ class Pokja1SpreadsheetExportData
         $kaderRows = $this->kader($tahun, $bulan, $district);
         $kaderPerDesa = [];
         foreach ($kaderRows as $kader) {
-            $kaderPerDesa[$this->desaKey($kader['kecamatan'], $kader['desa'])] = $kader;
+            $kaderPerDesa[$this->desaKey($kader['kecamatan'], $kader['desa'])][] = $kader;
         }
 
         $desaSudahTampil = [];
         $result = $rows->map(function ($item) use (&$desaSudahTampil, $kaderPerDesa) {
             $key = $this->desaKey($item->nama_kecamatan, $item->nama_desa);
             $desaSudahTampil[$key] = true;
-            $kader = $kaderPerDesa[$key] ?? null;
+            $kader = $this->closestKader($kaderPerDesa[$key] ?? [], $item->created_at);
 
             $row = [
                 'id' => 'penghayatan:' . $item->id_pokja1_bidang1,
                 'kecamatan' => $item->nama_kecamatan,
                 'desa' => $item->nama_desa,
-                'kader_umum' => $kader['kader_umum'] ?? '-',
-                'kader_khusus' => $kader['kader_khusus'] ?? '-',
+                'jumlah_kader' => $kader['jumlah_kader'] ?? '-',
             ];
             foreach (self::PENGHAYATAN_FIELDS as $field) {
                 $row[$field] = $item->{$field};
@@ -121,8 +120,7 @@ class Pokja1SpreadsheetExportData
                 'id' => $kader['id'],
                 'kecamatan' => $kader['kecamatan'],
                 'desa' => $kader['desa'],
-                'kader_umum' => $kader['kader_umum'] ?? '-',
-                'kader_khusus' => $kader['kader_khusus'] ?? '-',
+                'jumlah_kader' => $kader['jumlah_kader'] ?? '-',
             ];
             foreach (self::PENGHAYATAN_FIELDS as $field) {
                 $row[$field] = '-';
@@ -136,6 +134,31 @@ class Pokja1SpreadsheetExportData
         return $result;
     }
 
+    private function closestKader(array $kaders, $targetTanggal): ?array
+    {
+        if (empty($kaders)) {
+            return null;
+        }
+
+        $targetTs = $targetTanggal ? strtotime((string) $targetTanggal) : false;
+        if ($targetTs === false) {
+            return end($kaders) ?: null;
+        }
+
+        $best = null;
+        $bestDiff = PHP_INT_MAX;
+        foreach ($kaders as $kader) {
+            $kaderTs = !empty($kader['tanggal']) ? strtotime((string) $kader['tanggal']) : false;
+            $diff = $kaderTs !== false ? abs($kaderTs - $targetTs) : PHP_INT_MAX;
+            if ($best === null || $diff <= $bestDiff) {
+                $best = $kader;
+                $bestDiff = $diff;
+            }
+        }
+
+        return $best;
+    }
+
     private function desaKey(?string $kecamatan, ?string $desa): string
     {
         return strtolower(trim(($kecamatan ?? '') . '|' . ($desa ?? '')));
@@ -143,12 +166,13 @@ class Pokja1SpreadsheetExportData
 
     private function kader(int $tahun, ?int $bulan, ?array $district = null): array
     {
+        $hasJumlahKader = Schema::hasColumn('laporan_kader_pokja1', 'jumlah_kader');
         $hasKaderUmum = Schema::hasColumn('laporan_kader_pokja1', 'kader_umum');
         $hasKaderKhusus = Schema::hasColumn('laporan_kader_pokja1', 'kader_khusus');
 
         $query = $this->orderQuery($this->baseQuery('laporan_kader_pokja1', $tahun, $bulan, $district), $district, 'id_kader_pokja1');
 
-        if (!$hasKaderUmum || !$hasKaderKhusus) {
+        if (!$hasJumlahKader || !$hasKaderUmum || !$hasKaderKhusus) {
             $columns = [
                 'laporan.id_kader_pokja1',
                 'laporan.created_at',
@@ -156,19 +180,26 @@ class Pokja1SpreadsheetExportData
                 'kecamatan.name as nama_kecamatan',
                 'desa.name as nama_desa',
             ];
+            if ($hasJumlahKader) $columns[] = 'laporan.jumlah_kader';
             if ($hasKaderUmum) $columns[] = 'laporan.kader_umum';
             if ($hasKaderKhusus) $columns[] = 'laporan.kader_khusus';
             $query->select($columns);
         }
 
-        return $query->get()->map(fn ($item) => [
-            'id' => 'kader:' . $item->id_kader_pokja1,
-            'kecamatan' => $item->nama_kecamatan,
-            'desa' => $item->nama_desa,
-            'kader_umum' => $hasKaderUmum ? ($item->kader_umum ?? null) : null,
-            'kader_khusus' => $hasKaderKhusus ? ($item->kader_khusus ?? null) : null,
-            'status' => $item->status,
-            'tanggal' => $item->created_at,
-        ])->all();
+        return $query->get()->map(function ($item) use ($hasJumlahKader, $hasKaderUmum, $hasKaderKhusus) {
+            $jumlahKader = $hasJumlahKader ? ($item->jumlah_kader ?? null) : null;
+            if ($jumlahKader === null && (($hasKaderUmum && $item->kader_umum !== null) || ($hasKaderKhusus && $item->kader_khusus !== null))) {
+                $jumlahKader = (int) ($item->kader_umum ?? 0) + (int) ($item->kader_khusus ?? 0);
+            }
+
+            return [
+                'id' => 'kader:' . $item->id_kader_pokja1,
+                'kecamatan' => $item->nama_kecamatan,
+                'desa' => $item->nama_desa,
+                'jumlah_kader' => $jumlahKader,
+                'status' => $item->status,
+                'tanggal' => $item->created_at,
+            ];
+        })->all();
     }
 }

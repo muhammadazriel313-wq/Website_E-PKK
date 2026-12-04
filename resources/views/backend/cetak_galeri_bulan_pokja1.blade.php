@@ -5,14 +5,23 @@
     <title>Cetak Kegiatan Bulanan Pokja I</title>
 
     <style>
+        @page {
+            size: A4 landscape;
+            margin: 12mm;
+        }
+
         body {
             font-family: Arial, sans-serif;
             color: #000;
+            margin: 0;
+            padding: 0;
+            font-size: 11px;
         }
 
         .container {
-            width: 1000px;
-            margin: auto;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
         }
 
         /* =========================
@@ -51,25 +60,25 @@
 
         .judul {
             text-align: center;
-            margin-top: 20px;
-            margin-bottom: 20px;
+            margin-top: 10px;
+            margin-bottom: 12px;
         }
 
         .judul h1 {
             margin: 0;
-            font-size: 42px;
+            font-size: 20px;
             font-weight: bold;
         }
 
         .judul h2 {
-            margin: 0;
-            font-size: 30px;
+            margin: 2px 0 0;
+            font-size: 16px;
             font-weight: bold;
         }
 
         .judul h3 {
-            margin: 0;
-            font-size: 24px;
+            margin: 2px 0 0;
+            font-size: 14px;
             font-weight: bold;
         }
 
@@ -99,11 +108,12 @@
         .judul-bidang {
             background: #b5b5b5;
             text-align: center;
-            font-size: 24px;
+            font-size: 13px;
             font-weight: bold;
-            padding: 12px;
-            margin-top: 25px;
-            margin-bottom: 10px;
+            padding: 7px;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            page-break-after: avoid;
         }
 
         /* =========================
@@ -113,22 +123,36 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 25px;
+            table-layout: fixed;
+            margin-bottom: 18px;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
         }
 
         table th {
             background: #d9d9d9;
             border: 1px solid #000;
-            padding: 10px;
-            font-size: 16px;
+            padding: 6px;
+            font-size: 11px;
             text-align: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         table td {
             border: 1px solid #000;
-            padding: 10px;
-            font-size: 15px;
+            padding: 6px;
+            font-size: 11px;
             vertical-align: top;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .center {
@@ -141,19 +165,21 @@
 
         .container-grid {
             width: 100%;
-            margin-top: 70px;
+            margin-top: 28px;
             display: grid;
             grid-template-columns: 50% 50%;
+            page-break-inside: avoid;
+            break-inside: avoid;
         }
 
         .ttd {
             text-align: center;
-            font-size: 18px;
-            line-height: 1.8;
+            font-size: 12px;
+            line-height: 1.6;
         }
 
         .nama-ttd {
-            margin-top: 80px;
+            margin-top: 55px;
             font-weight: bold;
             text-decoration: underline;
         }
@@ -240,7 +266,7 @@
     ========================== --}}
 
         <div class="judul-bidang">
-            Bidang : Penghayatan & Pengamalan Pancasila
+            Bidang : Penghayatan & Pengamalan Pancasila - Gotong Royong
         </div>
 
         <table>
@@ -250,10 +276,11 @@
                 <tr>
 
                     <th width="5%">No</th>
-                    <th width="20%">Tanggal</th>
-                    <th width="30%">Lokasi Kegiatan</th>
-                    <th width="30%">Nama Kegiatan</th>
-                    <th width="25%">Nama Peserta</th>
+                    <th width="13%">Gambar</th>
+                    <th width="28%">Nama Kegiatan</th>
+                    <th width="20%">Nama Peserta</th>
+                    <th width="20%">Lokasi Kegiatan</th>
+                    <th width="14%">Tanggal</th>
 
                 </tr>
 
@@ -272,15 +299,38 @@
                     </td>
 
                     <td class="center">
-                        {{ \Carbon\Carbon::parse($tampil->created_at)->isoFormat('D MMMM Y') }}
+                        @if(!empty($tampil->gambar) && file_exists(public_path('storage/gallery/' . $tampil->gambar)))
+                            <img src="{{ asset('storage/gallery/' . $tampil->gambar) }}" alt="{{ $tampil->deskripsi }}" style="width: 70px; height: 70px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc; display: block; margin: auto;">
+                        @else
+                            -
+                        @endif
+                    </td>
+
+                    <td>
+                        {{ $tampil->deskripsi }}
+                    </td>
+
+                    <td>
+                        @php
+                            $peserta = json_decode($tampil->nama_peserta, true);
+                        @endphp
+                        @if(!empty($peserta) && is_array($peserta))
+                            <ol style="margin: 0; padding-left: 15px;">
+                                @foreach($peserta as $p)
+                                    <li>{{ $p }}</li>
+                                @endforeach
+                            </ol>
+                        @else
+                            -
+                        @endif
                     </td>
 
                     <td>
                         {{ $tampil->lokasi ?? '-' }}
                     </td>
 
-                    <td>
-                        {{ $tampil->deskripsi }}
+                    <td class="center">
+                        {{ \Carbon\Carbon::parse($tampil->created_at)->isoFormat('D MMMM Y') }}
                     </td>
 
                 </tr>
@@ -289,7 +339,7 @@
 
                 <tr>
 
-                    <td colspan="4" class="center">
+                    <td colspan="6" class="center">
                         Tidak ada data pada bidang ini.
                     </td>
 
@@ -316,10 +366,11 @@
                 <tr>
 
                     <th width="5%">No</th>
-                    <th width="20%">Tanggal</th>
-                    <th width="30%">Lokasi Kegiatan</th>
-                    <th width="30%">Nama Kegiatan</th>
-                    <th width="25%">Nama Peserta</th>
+                    <th width="13%">Gambar</th>
+                    <th width="28%">Nama Kegiatan</th>
+                    <th width="20%">Nama Peserta</th>
+                    <th width="20%">Lokasi Kegiatan</th>
+                    <th width="14%">Tanggal</th>
 
                 </tr>
 
@@ -338,15 +389,38 @@
                     </td>
 
                     <td class="center">
-                        {{ \Carbon\Carbon::parse($tampil1->created_at)->isoFormat('D MMMM Y') }}
+                        @if(!empty($tampil1->gambar) && file_exists(public_path('storage/gallery/' . $tampil1->gambar)))
+                            <img src="{{ asset('storage/gallery/' . $tampil1->gambar) }}" alt="{{ $tampil1->deskripsi }}" style="width: 70px; height: 70px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc; display: block; margin: auto;">
+                        @else
+                            -
+                        @endif
+                    </td>
+
+                    <td>
+                        {{ $tampil1->deskripsi }}
+                    </td>
+
+                    <td>
+                        @php
+                            $peserta = json_decode($tampil1->nama_peserta, true);
+                        @endphp
+                        @if(!empty($peserta) && is_array($peserta))
+                            <ol style="margin: 0; padding-left: 15px;">
+                                @foreach($peserta as $p)
+                                    <li>{{ $p }}</li>
+                                @endforeach
+                            </ol>
+                        @else
+                            -
+                        @endif
                     </td>
 
                     <td>
                         {{ $tampil1->lokasi ?? '-' }}
                     </td>
 
-                    <td>
-                        {{ $tampil1->deskripsi }}
+                    <td class="center">
+                        {{ \Carbon\Carbon::parse($tampil1->created_at)->isoFormat('D MMMM Y') }}
                     </td>
 
                 </tr>
@@ -355,7 +429,7 @@
 
                 <tr>
 
-                    <td colspan="4" class="center">
+                    <td colspan="6" class="center">
                         Tidak ada data pada bidang ini.
                     </td>
 

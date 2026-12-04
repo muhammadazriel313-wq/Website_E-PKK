@@ -167,11 +167,10 @@
                 $kaderTanpaPenghayatan[] = $kader;
             }
         }
-        $totalKaderUmum = 0;
-        $totalKaderKhusus = 0;
+        $totalJumlahKader = 0;
         foreach ($kaderPerDesa as $kader) {
-            $totalKaderUmum += (int) ($kader->kader_umum ?? 0);
-            $totalKaderKhusus += (int) ($kader->kader_khusus ?? 0);
+            $jml = $kader->jumlah_kader ?? ((($kader->kader_umum ?? null) !== null || ($kader->kader_khusus ?? null) !== null) ? ((int) ($kader->kader_umum ?? 0) + (int) ($kader->kader_khusus ?? 0)) : 0);
+            $totalJumlahKader += (int) $jml;
         }
         @endphp
         <h3>Laporan Penghayatan dan Pengamalan Pancasila - Gotong Royong</h3>
@@ -186,12 +185,10 @@
                     @elseif (Auth::guard('pengguna')->check())
                     <th scope="col" rowspan="3" align="center" style="vertical-align: middle;">Desa</th>
                     @endif
-                    <th scope="col" colspan="2" align="center" style="vertical-align: middle;">JML KADER</th>
+                    <th scope="col" rowspan="3" align="center" style="vertical-align: middle;">Jumlah Kader</th>
                     <th scope="col" colspan="24" align="center">PENGHAYATAN DAN PENGAMALAN PANCASILA - GOTONG ROYONG</th>
                 </tr>
                 <tr style="background: #e0f2fe;">
-                    <th scope="col" rowspan="2" align="center" style="vertical-align: middle;">Umum</th>
-                    <th scope="col" rowspan="2" align="center" style="vertical-align: middle;">Khusus</th>
                     <th scope="col" colspan="4" align="center">KISAH</th>
                     <th scope="col" colspan="4" align="center">KRISAN</th>
                     <th scope="col" colspan="4" align="center">KILAS</th>
@@ -241,8 +238,7 @@
                     @elseif (Auth::guard('pengguna')->check())
                     <td align="center">{{ $item->nama_desa ?? '-' }}</td>
                     @endif
-                    <td align="center">{{ $kaderBaris->kader_umum ?? '-' }}</td>
-                    <td align="center">{{ $kaderBaris->kader_khusus ?? '-' }}</td>
+                    <td align="center">{{ $kaderBaris ? ($kaderBaris->jumlah_kader ?? ((($kaderBaris->kader_umum ?? null) !== null || ($kaderBaris->kader_khusus ?? null) !== null) ? ((int)($kaderBaris->kader_umum ?? 0) + (int)($kaderBaris->kader_khusus ?? 0)) : '-')) : '-' }}</td>
                     <td align="center">{{ $item->kisah_kegiatan ?? '-' }}</td>
                     <td align="center">{{ $item->kisah_vol ?? '-' }}</td>
                     <td align="center">{{ $item->kisah_metode ?? '-' }}</td>
@@ -283,8 +279,7 @@
                     @elseif (Auth::guard('pengguna')->check())
                     <td align="center">{{ $item->nama_desa ?? '-' }}</td>
                     @endif
-                    <td align="center">{{ $item->kader_umum ?? '-' }}</td>
-                    <td align="center">{{ $item->kader_khusus ?? '-' }}</td>
+                    <td align="center">{{ $item->jumlah_kader ?? ((($item->kader_umum ?? null) !== null || ($item->kader_khusus ?? null) !== null) ? ((int)($item->kader_umum ?? 0) + (int)($item->kader_khusus ?? 0)) : '-') }}</td>
                     <td align="center" colspan="24">-</td>
                 </tr>
                 @endforeach
@@ -297,8 +292,7 @@
             <tfoot>
                 <tr style="background-color: #f2f2f2; font-weight: bold;">
                     <td colspan="{{ Auth::guard('web')->check() ? 3 : 2 }}" align="center">TOTAL KADER</td>
-                    <td align="center">{{ $totalKaderUmum }}</td>
-                    <td align="center">{{ $totalKaderKhusus }}</td>
+                    <td align="center">{{ $totalJumlahKader }}</td>
                     <td colspan="24"></td>
                 </tr>
             </tfoot>

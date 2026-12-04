@@ -89,7 +89,14 @@
       <div class="row">
         <div class="col-md-12 mx-auto mt-2">
           <div class="pagetitle">
-            <h1>Review Laporan Kelestarian Lingkungan Hidup</h1>
+            <div class="d-flex align-items-center gap-3 mb-2">
+          <a href="{{ route('kelestarian_lingkungan_hidup.index') }}"
+             class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
+             style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
+            <i class="bi bi-arrow-left"></i>
+          </a>
+          <h1>Review Laporan Kelestarian Lingkungan Hidup</h1>
+        </div>
           </div><!-- End Page Title -->
           <div class="card">
             <div class="card-body mt-4">

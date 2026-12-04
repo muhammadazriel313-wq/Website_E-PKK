@@ -89,7 +89,14 @@
       <div class="row">
         <div class="col-md-12 mx-auto mt-2">
           <div class="pagetitle">
-            <h1>Review Laporan Kader Pokja 1</h1>
+            <div class="d-flex align-items-center gap-3 mb-2">
+          <a href="{{ route('laporanpokja1.index') }}"
+             class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
+             style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
+            <i class="bi bi-arrow-left"></i>
+          </a>
+          <h1>Review Laporan Kader Pokja 1</h1>
+        </div>
           </div><!-- End Page Title -->
           <div class="card">
             <div class="card-body mt-4">
@@ -109,17 +116,10 @@
                   </div>
 
                   <div class="form-outline mb-4 mt-3">
-                    <label for="kader_umum" class="form-label">Kader Umum</label>
-                    <input type="text" name="kader_umum" id="kader_umum" class="form-control" required readonly
-                      oninvalid="this.setCustomValidity('Harap lengkapi kader umum')"
-                      oninput="this.setCustomValidity('')" placeholder="Kader Umum" value="{{ $data->kader_umum }}" />
-                  </div>
-
-                  <div class="form-outline mb-4 mt-3">
-                    <label for="kader_khusus" class="form-label">Kader Khusus</label>
-                    <input type="text" name="kader_khusus" id="kader_khusus" class="form-control" required readonly
-                      oninvalid="this.setCustomValidity('Harap lengkapi kader khusus')"
-                      oninput="this.setCustomValidity('')" placeholder="Kader Khusus" value="{{ $data->kader_khusus }}" />
+                    <label for="jumlah_kader" class="form-label">Jumlah Kader</label>
+                    <input type="text" name="jumlah_kader" id="jumlah_kader" class="form-control" required readonly
+                      oninvalid="this.setCustomValidity('Harap lengkapi jumlah kader')"
+                      oninput="this.setCustomValidity('')" placeholder="Jumlah Kader" value="{{ $data->jumlah_kader ?? ((($data->kader_umum ?? null) !== null || ($data->kader_khusus ?? null) !== null) ? ((int)($data->kader_umum ?? 0) + (int)($data->kader_khusus ?? 0)) : 0) }}" />
                   </div>
 
                   <div class="form-outline mb-4 mt-3">

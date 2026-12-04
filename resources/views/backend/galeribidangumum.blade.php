@@ -2,21 +2,72 @@
 
 @section('content1')
 
+@php
+    // Jabatan tampil Romawi (nilai di database tetap angka)
+    $jabatanRomawi = function ($j) {
+        $map = [1 => 'I', 2 => 'II', 3 => 'III', 4 => 'IV'];
+        return preg_replace_callback('/\b(\d+)\b/', function ($m) use ($map) {
+            return $map[(int) $m[1]] ?? $m[0];
+        }, (string) $j);
+    };
+@endphp
+
 <style>
+    /* Pembungkus scroll horizontal sendiri */
+    .table-card {
+        overflow: visible !important;
+    }
+
+    .table-scroll {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 10px;
+    }
+
+    .table-scroll::-webkit-scrollbar {
+        height: 12px;
+    }
+
+    .table-scroll::-webkit-scrollbar-track {
+        background: #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .table-scroll::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 8px;
+    }
+
+    /* PERBAIKAN: lebar total 1370px (kolom Tanda Tangan dihapus) */
+    .table-ttd {
+        table-layout: fixed !important;
+        width: 1370px !important;
+        min-width: 1370px !important;
+    }
+
     .table-ttd td,
     .table-ttd th {
         vertical-align: middle !important;
     }
 
     .table-ttd td {
-        padding: 18px 14px;
+        padding: 20px 16px !important;
+        line-height: 1.6 !important;
+        font-size: 14px;
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
     }
 
-    /* Header bertingkat seperti buku kegiatan:
-       NO | NAMA | JABATAN | KEGIATAN (TANGGAL, TEMPAT, URAIAN) | TANDA TANGAN */
+    /* Header bertingkat seperti Buku Kegiatan:
+       NO | NAMA | JABATAN | KEGIATAN (TANGGAL, TEMPAT, URAIAN) | FOTO KEGIATAN */
     .table-ttd thead th {
         text-align: center !important;
         border: 1px solid #e2e8f0 !important;
+        padding: 14px 10px !important;
     }
 
     .table-ttd thead tr:first-child {
@@ -24,8 +75,8 @@
     }
 
     .gallery-image-table {
-        width: 110px;
-        height: 110px;
+        width: 120px;
+        height: 120px;
         object-fit: cover;
         border-radius: 10px;
         border: 1px solid #e2e8f0;
@@ -34,18 +85,11 @@
     }
 
     .table-desc {
-        max-width: 220px;
-        word-break: break-word;
         font-weight: 500;
-        line-height: 1.5;
     }
 
     .table-lokasi {
-        min-width: 240px;
-        max-width: 320px;
-        word-break: break-word;
         color: #475569;
-        line-height: 1.5;
     }
 
     .table-status {
@@ -130,43 +174,23 @@
 
     <section class="section">
 
-        <h1 class="page-heading">Kegiatan Bidang Umum
-        </h1>
+        <h1 class="page-heading">Kegiatan Bidang Umum</h1>
 
         @if ($message = Session::get('success'))
-
         <div class="alert alert-success alert-dismissible fade show" role="alert">
-
             {{ $message }}
-
-            <button type="button"
-                class="btn-close"
-                data-bs-dismiss="alert"
-                aria-label="Close">
-            </button>
-
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
-
         @endif
 
         @if ($message = Session::get('error'))
-
         <div class="alert alert-danger alert-dismissible fade show" role="alert">
-
             {{ $message }}
-
-            <button type="button"
-                class="btn-close"
-                data-bs-dismiss="alert"
-                aria-label="Close">
-            </button>
-
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
-
         @endif
 
-        {{-- CETAK --}}
-   {{-- TOMBOL CETAK MODAL --}}
+        {{-- TOMBOL CETAK MODAL --}}
         <div class="form-card" style="padding: 24px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
@@ -187,7 +211,7 @@
                         <h5 class="modal-title" style="font-family: 'Poppins', sans-serif; font-weight: 600; color: #0f172a; font-size: 16px;">Cetak Laporan Bidang Umum</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    
+
                     <form action="{{ route('galeribidangumum.cetak') }}" method="GET" target="_blank">
                         <div class="modal-body" style="padding: 24px;">
                             <div class="mb-3">
@@ -227,50 +251,42 @@
             </div>
         </div>
 
-        <script>
-            document.getElementById('tipeCetak').addEventListener('change', function() {
-                const wrapBulan = document.getElementById('wrapBulan');
-                const bulanSelect = document.getElementById('bulanSelect');
-                if(this.value === 'perbulan') {
-                    wrapBulan.style.display = 'block';
-                    bulanSelect.setAttribute('required', 'required');
-                } else {
-                    wrapBulan.style.display = 'none';
-                    bulanSelect.removeAttribute('required');
-                    bulanSelect.value = '';
-                }
-            });
-        </script>
-
-        </div>
-
+        {{-- TABEL KEGIATAN (mengikuti format Buku Kegiatan) --}}
         <div class="table-card">
+
+            {{-- Pembungkus yang bisa digeser ke samping --}}
+            <div class="table-scroll">
 
             <table class="table-ttd">
 
+                {{-- PERBAIKAN: kolom Tanda Tangan dihapus (total 1370px) --}}
+                <colgroup>
+                    <col style="width: 60px;">   {{-- NO --}}
+                    <col style="width: 200px;">  {{-- NAMA --}}
+                    <col style="width: 150px;">  {{-- JABATAN --}}
+                    <col style="width: 130px;">  {{-- TANGGAL --}}
+                    <col style="width: 220px;">  {{-- TEMPAT --}}
+                    <col style="width: 280px;">  {{-- URAIAN --}}
+                    <col style="width: 160px;">  {{-- FOTO KEGIATAN --}}
+                    <col style="width: 170px;">  {{-- AKSI --}}
+                </colgroup>
+
                 <thead>
 
+                    {{-- KEGIATAN membawahi 3 kolom (TANGGAL, TEMPAT, URAIAN) --}}
                     <tr>
-
-                        <th rowspan="2" style="width: 60px;">NO</th>
+                        <th rowspan="2">NO</th>
                         <th rowspan="2">NAMA</th>
                         <th rowspan="2">JABATAN</th>
                         <th colspan="3">KEGIATAN</th>
-                        <th rowspan="2" style="width: 200px;">TANDA TANGAN</th>
-
+                        <th rowspan="2">FOTO KEGIATAN</th>
+                        <th rowspan="2">AKSI</th>
                     </tr>
 
-                        <th>
-                            Deskripsi
-                        </th>
-                        <th>
-                            Nama Peserta
-                        </th>
-
-                        <th style="width: 180px;">TANGGAL</th>
+                    <tr>
+                        <th>TANGGAL</th>
                         <th>TEMPAT</th>
-                        <th>NAMA KEGIATAN</th>
-
+                        <th>URAIAN</th>
                     </tr>
 
                 </thead>
@@ -283,18 +299,19 @@
 
                     @forelse ($data as $tampil)
 
+                    @php
+                        $peserta = json_decode($tampil->nama_peserta, true);
+                    @endphp
+
                     <tr>
 
-                        <td>
-                            {{ $no++ }}
-                        </td>
+                        {{-- NO --}}
+                        <td>{{ $no++ }}</td>
 
+                        {{-- NAMA --}}
                         <td>
-                            @php
-                                $peserta = json_decode($tampil->nama_peserta, true);
-                            @endphp
                             @if(!empty($peserta) && is_array($peserta))
-                                <ol class="mb-0 ps-3" style="font-size: 13px;">
+                                <ol class="mb-0 ps-3">
                                     @foreach($peserta as $p)
                                         <li>{{ $p }}</li>
                                     @endforeach
@@ -304,134 +321,81 @@
                             @endif
                         </td>
 
-                        <td>{{ $tampil->jabatan }}</td>
+                        {{-- JABATAN (Romawi) --}}
+                        <td>{{ $tampil->jabatan ? $jabatanRomawi($tampil->jabatan) : '-' }}</td>
 
+                        {{-- KEGIATAN: TANGGAL --}}
                         <td>
-
-                            {{ \Carbon\Carbon::parse($tampil->created_at)->format('d-m-Y H:i') }}
-
+                            {{ \Carbon\Carbon::parse($tampil->tanggal ?: $tampil->created_at)->format('d-m-Y') }}
                         </td>
 
+                        {{-- KEGIATAN: TEMPAT --}}
+                        <td class="table-lokasi">{{ $tampil->lokasi ?? '-' }}</td>
+
+                        {{-- KEGIATAN: URAIAN --}}
+                        <td class="table-desc">{{ $tampil->deskripsi }}</td>
+
+                        {{-- FOTO KEGIATAN --}}
                         <td>
-                            @php
-                                $peserta = json_decode($tampil->nama_peserta, true);
-                            @endphp
-                            @if(!empty($peserta) && is_array($peserta))
-                                <ol class="mb-0 ps-3" style="font-size: 13px;">
-                                    @foreach($peserta as $p)
-                                        <li>{{ $p }}</li>
-                                    @endforeach
-                                </ol>
+                            @if($tampil->gambar)
+                                <a href="{{ asset('storage/gallery/' . $tampil->gambar) }}" target="_blank">
+                                    <img
+                                        src="{{ asset('storage/gallery/' . $tampil->gambar) }}"
+                                        alt="{{ $tampil->deskripsi }}"
+                                        class="gallery-image-table">
+                                </a>
                             @else
                                 <span class="text-muted">-</span>
                             @endif
                         </td>
 
-                        <td class="table-lokasi">
-
-                            {{ $tampil->lokasi ?? '-' }}
-
-                        </td>
-
-                        <td class="table-desc">
-
-                            {{ $tampil->deskripsi }}
-
-                        </td>
-
+                        {{-- AKSI: status + tombol (tidak ikut tercetak) --}}
                         <td>
 
-                            <img
-                                src="{{ asset('storage/gallery/' . $tampil->gambar) }}"
-                                alt="{{ $tampil->deskripsi }}"
-                                class="gallery-image-table">
-
-                            {{-- Status & Aksi (dipindah dari kolom sendiri) --}}
-
-                            <div class="table-status mt-2">
-
-                            @if(strtolower($tampil->status) == 'upload1')
-
-                            <span class="status-upload">
-                                Upload1
-                            </span>
-
-                            @elseif(strtolower($tampil->status) == 'upload2')
-
-                            <span class="status-upload2">
-                                Upload2
-                            </span>
-
-                            @else
-
-                            <span class="status-proses">
-                                Proses
-                            </span>
-
-                            @endif
-
-                        
-
+                            <div class="table-status">
+                                @if(strtolower($tampil->status) == 'upload1')
+                                    <span class="status-upload">Upload1</span>
+                                @elseif(strtolower($tampil->status) == 'upload2')
+                                    <span class="status-upload2">Upload2</span>
+                                @else
+                                    <span class="status-proses">Proses</span>
+                                @endif
                             </div>
 
                             <div class="table-aksi mt-2">
+                                <div class="table-aksi-wrapper">
 
-                            <div class="table-aksi-wrapper">
+                                    @if(auth()->guard('pengguna')->check())
+                                        @if(strtolower($tampil->status) == 'proses')
+                                            <a href="{{ route('galeribidangumum.edit', $tampil->id) }}"
+                                                class="btn btn-sm btn-review-custom d-flex align-items-center gap-1 px-3 py-2 border-0 rounded">
+                                                <i class="bi bi-search"></i>
+                                            </a>
+                                        @endif
+                                    @endif
 
-                                @if(auth()->guard('pengguna')->check())
+                                    @if(auth()->guard('web')->check())
+                                        @if(strtolower($tampil->status) == 'upload1' || strtolower($tampil->status) == 'proses')
+                                            <a href="{{ route('galeribidangumum.edit', $tampil->id) }}"
+                                                class="btn btn-sm btn-review-custom d-flex align-items-center gap-1 px-3 py-2 border-0 rounded">
+                                                <i class="bi bi-search"></i>
+                                            </a>
+                                        @endif
+                                    @endif
 
-                                @if(strtolower($tampil->status) == 'proses')
+                                    <form action="{{ route('galeribidangumum.destroy', $tampil->id) }}"
+                                        method="POST"
+                                        class="d-inline delete-form">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="button"
+                                            class="btn btn-sm btn-delete-custom d-flex align-items-center justify-content-center px-3 py-2 border-0 rounded"
+                                            onclick="confirmDelete(this)">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
 
-                                <a href="{{ route('galeribidangumum.edit', $tampil->id) }}"
-                                    class="btn btn-sm btn-review-custom d-flex align-items-center gap-1 px-3 py-2 border-0 rounded">
-
-                                    <i class="bi bi-search"></i>
-
-                                </a>
-
-                                @endif
-
-                                @endif
-
-                                @if(auth()->guard('web')->check())
-
-                                @if(
-                                strtolower($tampil->status) == 'upload1' ||
-                                strtolower($tampil->status) == 'proses'
-                                )
-
-                                <a href="{{ route('galeribidangumum.edit', $tampil->id) }}"
-                                    class="btn btn-sm btn-review-custom d-flex align-items-center gap-1 px-3 py-2 border-0 rounded">
-
-                                    <i class="bi bi-search"></i>
-
-                                </a>
-
-                                @endif
-
-                                @endif
-
-                                <form action="{{ route('galeribidangumum.destroy', $tampil->id)}}"
-                                    method="POST"
-                                    class="d-inline delete-form">
-
-                                    @csrf
-                                    @method('DELETE')
-
-                                    <button type="button"
-                                        class="btn btn-sm btn-delete-custom d-flex align-items-center justify-content-center px-3 py-2 border-0 rounded"
-                                        onclick="confirmDelete(this)">
-
-                                        <i class="bi bi-trash"></i>
-
-                                    </button>
-
-                                </form>
-
-                            </div>
-
-                        
-
+                                </div>
                             </div>
 
                         </td>
@@ -441,18 +405,11 @@
                     @empty
 
                     <tr>
-
-                        <td colspan="7"
-                            style="text-align:center; padding:40px; color:#9ca3af;">
-
-                            <i class="bi bi-inbox"
-                                style="font-size:48px; display:block; margin-bottom:10px;">
-                            </i>
-
+                        {{-- PERBAIKAN: colspan 8 (sebelumnya 9) --}}
+                        <td colspan="8" style="text-align:center; padding:40px; color:#9ca3af;">
+                            <i class="bi bi-inbox" style="font-size:48px; display:block; margin-bottom:10px;"></i>
                             Tidak ada data galeri
-
                         </td>
-
                     </tr>
 
                     @endforelse
@@ -461,86 +418,33 @@
 
             </table>
 
+            </div>{{-- /table-scroll --}}
+
         </div>
 
     </section>
 
 </main>
 
-{{-- MODAL CETAK GALERI BIDANG UMUM --}}
-<div class="modal fade" id="modalCetak" tabindex="-1">
-  <div class="modal-dialog">
-    <div class="modal-content" style="border-radius: 12px;">
-      <div class="modal-header">
-        <h5 class="modal-title" style="font-family: 'Poppins', sans-serif; font-weight: 600;">Cetak Laporan Galeri</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      {{-- Form ini akan menembak rute cetak yang ada di Controller (Fungsi 'cetak' yang cerdas tadi) --}}
-      <form action="{{ route('galeribidangumum.cetak') }}" method="GET" target="_blank">
-        <div class="modal-body">
-          <div class="mb-3">
-            <label style="font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500;">Tipe Cetak <span class="text-danger">*</span></label>
-            <select name="tipe_cetak" id="tipeCetak" class="form-select" required>
-              <option value="tahunan">Tahunan</option>
-              <option value="perbulan">Per Bulan</option>
-            </select>
-          </div>
-          
-          {{-- Pilihan Bulan (Hanya muncul jika "Per Bulan" dipilih) --}}
-          <div class="mb-3" id="wrapBulan" style="display: none;">
-            <label style="font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500;">Bulan <span class="text-danger">*</span></label>
-            <select name="bulan" id="bulanSelect" class="form-select">
-              <option value="">-- Pilih Bulan --</option>
-              <option value="1">Januari</option><option value="2">Februari</option>
-              <option value="3">Maret</option><option value="4">April</option>
-              <option value="5">Mei</option><option value="6">Juni</option>
-              <option value="7">Juli</option><option value="8">Agustus</option>
-              <option value="9">September</option><option value="10">Oktober</option>
-              <option value="11">November</option><option value="12">Desember</option>
-            </select>
-          </div>
-
-          <div class="mb-3">
-            <label style="font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500;">Tahun <span class="text-danger">*</span></label>
-            <select name="tahun" class="form-select" required>
-              <option value="">-- Pilih Tahun --</option>
-              @for ($year = now()->year; $year >= 2021; $year--)
-                <option value="{{ $year }}">{{ $year }}</option>
-              @endfor
-            </select>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-success" onclick="bootstrap.Modal.getInstance(document.getElementById('modalCetak')).hide()">
-            <i class="bi bi-printer"></i> Cetak PDF
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-    // Logic untuk toggle pilihan bulan
-    document.getElementById('tipeCetak').addEventListener('change', function() {
+    // Tampilkan pilihan bulan hanya jika tipe cetak "Per Bulan"
+    document.getElementById('tipeCetak').addEventListener('change', function () {
         const wrapBulan = document.getElementById('wrapBulan');
-        const inputBulan = document.getElementById('bulanSelect');
-        
-        if(this.value === 'perbulan'){
+        const bulanSelect = document.getElementById('bulanSelect');
+
+        if (this.value === 'perbulan') {
             wrapBulan.style.display = 'block';
-            inputBulan.setAttribute('required', 'required');
+            bulanSelect.setAttribute('required', 'required');
         } else {
             wrapBulan.style.display = 'none';
-            inputBulan.removeAttribute('required');
-            inputBulan.value = '';
+            bulanSelect.removeAttribute('required');
+            bulanSelect.value = '';
         }
     });
 
     function confirmDelete(button) {
-
         Swal.fire({
             title: 'Yakin hapus data?',
             text: "Data yang dihapus tidak bisa dikembalikan.",
@@ -551,13 +455,10 @@
             confirmButtonText: 'Ya, Hapus!',
             cancelButtonText: 'Batal'
         }).then((result) => {
-
             if (result.isConfirmed) {
                 button.closest('form').submit();
             }
-
         });
-
     }
 </script>
 

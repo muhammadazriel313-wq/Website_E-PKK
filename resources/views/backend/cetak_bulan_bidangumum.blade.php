@@ -2,7 +2,8 @@
 <html>
 
 <head>
-    <title>Cetak Laporan Perbulan - Bidang Umum</title>
+    {{-- PERBAIKAN CETAK: judul tab/nama file PDF --}}
+    <title>Laporan Bidang Umum</title>
     <style>
         table {
             width: 100%;
@@ -86,10 +87,21 @@
             font-size: 14px;
         }
 
-        /* Set landscape mode for printing */
+        /* PERBAIKAN CETAK: margin 0 supaya browser tidak mencetak
+           tanggal, judul halaman, dan alamat URL (header/footer bawaan).
+           Mode landscape tetap dipakai. */
         @page {
             size: landscape;
-            margin: 10mm;
+            margin: 0;
+        }
+
+        /* PERBAIKAN CETAK: jarak tepi kertas diganti padding */
+        @media print {
+            body {
+                margin: 0;
+                padding: 10mm;
+                box-sizing: border-box;
+            }
         }
     </style>
 </head>

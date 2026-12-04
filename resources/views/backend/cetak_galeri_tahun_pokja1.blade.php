@@ -312,29 +312,13 @@
 
                 <tr>
 
-                    <th width="5%">
-                        No
-                    </th>
-
-                    <th width="14%">
-                        Tanggal
-                    </th>
-
-                    <th width="15%">
-                        Bidang
-                    </th>
-
-                    <th width="18%">
-                        Lokasi
-                    </th>
-
-                    <th width="26%">
-                        Deskripsi
-                    </th>
-
-                    <th width="22%">
-                        Nama Peserta
-                    </th>
+                    <th width="5%">No</th>
+                    <th width="13%">Gambar</th>
+                    <th width="25%">Nama Kegiatan</th>
+                    <th width="18%">Nama Peserta</th>
+                    <th width="17%">Lokasi Kegiatan</th>
+                    <th width="10%">Bidang</th>
+                    <th width="12%">Tanggal</th>
 
                 </tr>
 
@@ -351,33 +335,19 @@
                 <tr>
 
                     <td class="center">
-
                         {{ $no++ }}
-
                     </td>
 
                     <td class="center">
-
-                        {{ \Carbon\Carbon::parse($item->created_at)->locale('id')->translatedFormat('d F Y') }}
-
-                    </td>
-
-                    <td class="center">
-
-                        {{ $item->bidang ?? '-' }}
-
+                        @if(!empty($item->gambar) && file_exists(public_path('storage/gallery/' . $item->gambar)))
+                            <img src="{{ asset('storage/gallery/' . $item->gambar) }}" alt="{{ $item->deskripsi }}" style="width: 70px; height: 70px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc; display: block; margin: auto;">
+                        @else
+                            -
+                        @endif
                     </td>
 
                     <td>
-
-                        {{ $item->lokasi ?? '-' }}
-
-                    </td>
-
-                    <td>
-
                         {{ $item->deskripsi }}
-
                     </td>
 
                     <td>
@@ -395,13 +365,25 @@
                         @endif
                     </td>
 
+                    <td>
+                        {{ $item->lokasi ?? '-' }}
+                    </td>
+
+                    <td class="center">
+                        {{ $item->bidang ?? '-' }}
+                    </td>
+
+                    <td class="center">
+                        {{ \Carbon\Carbon::parse($item->created_at)->locale('id')->translatedFormat('d F Y') }}
+                    </td>
+
                 </tr>
 
                 @empty
 
                 <tr>
 
-                    <td colspan="6" class="center">
+                    <td colspan="7" class="center">
 
                         <i>
                             Tidak ada data pada bulan ini.

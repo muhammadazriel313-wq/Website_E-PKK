@@ -241,6 +241,15 @@
       alertBox.classList.add('d-none');
 
       if (status === "Revisi") {
+        var catatanInput = document.querySelector('input[name="catatan"], textarea[name="catatan"]');
+        var catatanVal = catatanInput ? catatanInput.value.trim() : '';
+        if (!catatanVal) {
+          alertBox.classList.remove('d-none');
+          alertBox.innerText = 'Catatan wajib diisi jika status laporan adalah Revisi.';
+          if (catatanInput) catatanInput.focus();
+          return;
+        }
+        alertBox.classList.add('d-none');
         Swal.fire({
           title: 'Konfirmasi Revisi',
           text: 'Apakah Anda yakin ingin mengubah status menjadi Revisi? Catatan perlu diisi.',

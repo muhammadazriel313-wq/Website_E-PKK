@@ -219,7 +219,7 @@ class Pokja1Controller extends Controller
                     ->where('users_mobile.id_role', 1)
                     ->whereIn(
                         'laporan_penghayatan_n_pengamalan.status',
-                        ['Disetujui1', 'disetujui1', 'DISETUJUI1']
+                        ['Disetujui1', 'disetujui1', 'DISETUJUI1', 'Disetujui2', 'disetujui2', 'DISETUJUI2']
                     );
 
                 $queryKaderPokja
@@ -227,7 +227,7 @@ class Pokja1Controller extends Controller
                     ->where('users_mobile.id_role', 1)
                     ->whereIn(
                         'laporan_kader_pokja1.status',
-                        ['Disetujui1', 'disetujui1', 'DISETUJUI1']
+                        ['Disetujui1', 'disetujui1', 'DISETUJUI1', 'Disetujui2', 'disetujui2', 'DISETUJUI2']
                     );
             }
         }

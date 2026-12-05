@@ -154,12 +154,36 @@
         {{-- [PERUBAHAN 2026-10-09] Header, kolom desa, catatan, dan total diselaraskan persis dengan web acuan (deckesehatan, deckelestarian, decperencanaan, declaporanpokja4) --}}
         {{-- TABEL KESEHATAN (Buku 4 Pokja IV) --}}
         @if($bidang == 'semua' || $bidang == 'kesehatan')
-        @include('backend.includes.kesehatan_table_css')
         <h3>Laporan Kesehatan</h3>
         @php $dataKes = collect($kesehatan); @endphp
-        <div class="tbl-kes-wrap">
-        <table class="tbl-kes">
-            @include('backend.includes.kesehatan_table_head', ['extra' => ['Keterangan']])
+        <table>
+            <thead>
+                <tr style="background:#e0f2fe;">
+                    <th rowspan="3">No</th>
+                    @if (Auth::guard('web')->check())
+                        <th rowspan="3">Kecamatan</th>
+                        <th rowspan="3">Desa</th>
+                    @elseif (Auth::guard('pengguna')->check())
+                        <th rowspan="3">Desa</th>
+                    @endif
+                    <th colspan="9">Kesehatan</th>
+                    <th rowspan="3">Keterangan</th>
+                </tr>
+                <tr style="background:#e0f2fe;">
+                    <th colspan="5">Jumlah Kader</th>
+                    <th rowspan="2">Posyandu</th>
+                    <th rowspan="2">Imunisasi / Vaksinasi<br>Bayi / Balita</th>
+                    <th rowspan="2">PKG</th>
+                    <th rowspan="2">TBC</th>
+                </tr>
+                <tr style="background:#e0f2fe;">
+                    <th>Kader<br>Kesehatan</th>
+                    <th>Gizi</th>
+                    <th>Kesling</th>
+                    <th>PHBS</th>
+                    <th>KB</th>
+                </tr>
+            </thead>
             <tbody>
                 @php $no = 1; @endphp
                 @forelse($dataKes as $item)
@@ -171,8 +195,16 @@
                     @elseif (Auth::guard('pengguna')->check())
                         <td>{{ $item->nama_desa ?? '-' }}</td>
                     @endif
-                    @include('backend.includes.kesehatan_table_cells', ['item' => $item])
-                    <td class="k-teks">{{ $item->catatan ?: '-' }}</td>
+                    <td>{{ $item->kader_kesehatan ?? 0 }}</td>
+                    <td>{{ $item->kader_gizi ?? 0 }}</td>
+                    <td>{{ $item->kader_kesling ?? 0 }}</td>
+                    <td>{{ $item->kader_phbs ?? 0 }}</td>
+                    <td>{{ $item->kader_kb ?? 0 }}</td>
+                    <td>{{ $item->posyandu ?? 0 }}</td>
+                    <td>{{ $item->imunisasi_vaksinasi ?? 0 }}</td>
+                    <td>{{ $item->pkg ?? 0 }}</td>
+                    <td>{{ $item->tbc ?? 0 }}</td>
+                    <td>{{ $item->catatan ?: '-' }}</td>
                 </tr>
                 @empty
                 <tr>
@@ -181,7 +213,7 @@
                 @endforelse
             </tbody>
             <tfoot>
-                <tr>
+                <tr style="background:#f2f2f2; font-weight:bold;">
                     <td colspan="{{ Auth::guard('web')->check() ? 3 : 2 }}">Total</td>
                     <td>{{ $dataKes->sum('kader_kesehatan') }}</td>
                     <td>{{ $dataKes->sum('kader_gizi') }}</td>
@@ -196,17 +228,39 @@
                 </tr>
             </tfoot>
         </table>
-        </div>
         @endif
 
         {{-- TABEL KELESTARIAN LINGKUNGAN HIDUP (Buku 4 Pokja IV, kolom 12-18) --}}
         @if($bidang == 'semua' || $bidang == 'kelestarian')
-        @include('backend.includes.kesehatan_table_css')
         <h3>Laporan Kelestarian Lingkungan Hidup</h3>
         @php $dataLest = collect($kelestarian); @endphp
-        <div class="tbl-kes-wrap">
-        <table class="tbl-kes">
-            @include('backend.includes.kelestarian_table_head', ['extra' => ['Catatan']])
+        <table>
+            <thead>
+                <tr style="background:#e0f2fe;">
+                    <th rowspan="3">No</th>
+                    @if (Auth::guard('web')->check())
+                        <th rowspan="3">Kecamatan</th>
+                        <th rowspan="3">Desa</th>
+                    @elseif (Auth::guard('pengguna')->check())
+                        <th rowspan="3">Desa</th>
+                    @endif
+                    <th colspan="7">Kelestarian Lingkungan Hidup</th>
+                    <th rowspan="3">Catatan</th>
+                </tr>
+                <tr style="background:#e0f2fe;">
+                    <th colspan="3">Jumlah Rumah yang Memiliki</th>
+                    <th rowspan="2">Jumlah MCK</th>
+                    <th colspan="3">Jumlah KRT yang Menggunakan Air</th>
+                </tr>
+                <tr style="background:#e0f2fe;">
+                    <th>Jamban (WC)</th>
+                    <th>SPAL</th>
+                    <th>TPS</th>
+                    <th>PDAM</th>
+                    <th>Sumur</th>
+                    <th>Lain-lain</th>
+                </tr>
+            </thead>
             <tbody>
                 @php $no = 1; @endphp
                 @forelse($dataLest as $item)
@@ -218,8 +272,14 @@
                     @elseif (Auth::guard('pengguna')->check())
                         <td>{{ $item->nama_desa ?? '-' }}</td>
                     @endif
-                    @include('backend.includes.kelestarian_table_cells', ['item' => $item])
-                    <td class="k-teks">{{ $item->catatan ?: '-' }}</td>
+                    <td>{{ $item->jamban ?? 0 }}</td>
+                    <td>{{ $item->spal ?? 0 }}</td>
+                    <td>{{ $item->tps ?? 0 }}</td>
+                    <td>{{ $item->mck ?? 0 }}</td>
+                    <td>{{ $item->pdam ?? 0 }}</td>
+                    <td>{{ $item->sumur ?? 0 }}</td>
+                    <td>{{ $item->dll ?? 0 }}</td>
+                    <td>{{ $item->catatan ?: '-' }}</td>
                 </tr>
                 @empty
                 <tr>
@@ -228,7 +288,7 @@
                 @endforelse
             </tbody>
             <tfoot>
-                <tr>
+                <tr style="background:#f2f2f2; font-weight:bold;">
                     <td colspan="{{ Auth::guard('web')->check() ? 3 : 2 }}">Total</td>
                     <td>{{ $dataLest->sum('jamban') }}</td>
                     <td>{{ $dataLest->sum('spal') }}</td>
@@ -241,17 +301,37 @@
                 </tr>
             </tfoot>
         </table>
-        </div>
         @endif
 
         {{-- TABEL PERENCANAAN SEHAT (Buku 4 Pokja IV, kolom 19-24) --}}
         @if($bidang == 'semua' || $bidang == 'perencanaan')
-        @include('backend.includes.kesehatan_table_css')
         <h3>Laporan Perencanaan Sehat</h3>
         @php $dataPer = collect($perencanaan); @endphp
-        <div class="tbl-kes-wrap">
-        <table class="tbl-kes">
-            @include('backend.includes.perencanaan_table_head', ['extra' => ['Catatan']])
+        <table>
+            <thead>
+                <tr style="background:#e0f2fe;">
+                    <th rowspan="3">No</th>
+                    @if (Auth::guard('web')->check())
+                        <th rowspan="3">Kecamatan</th>
+                        <th rowspan="3">Desa</th>
+                    @elseif (Auth::guard('pengguna')->check())
+                        <th rowspan="3">Desa</th>
+                    @endif
+                    <th colspan="6">Perencanaan Sehat</th>
+                    <th rowspan="3">Catatan</th>
+                </tr>
+                <tr style="background:#e0f2fe;">
+                    <th rowspan="2">Jml PUS</th>
+                    <th rowspan="2">Jml WUS</th>
+                    <th colspan="2">Jml Akseptor KB</th>
+                    <th rowspan="2">Jml KK yang Memiliki<br>Tabungan Keluarga</th>
+                    <th rowspan="2">Jml KK yang Memiliki<br>Asuransi Kesehatan</th>
+                </tr>
+                <tr style="background:#e0f2fe;">
+                    <th>L</th>
+                    <th>P</th>
+                </tr>
+            </thead>
             <tbody>
                 @php $no = 1; @endphp
                 @forelse($dataPer as $item)
@@ -263,8 +343,13 @@
                     @elseif (Auth::guard('pengguna')->check())
                         <td>{{ $item->nama_desa ?? '-' }}</td>
                     @endif
-                    @include('backend.includes.perencanaan_table_cells', ['item' => $item])
-                    <td class="k-teks">{{ $item->catatan ?: '-' }}</td>
+                    <td>{{ $item->J_Psubur ?? 0 }}</td>
+                    <td>{{ $item->J_Wsubur ?? 0 }}</td>
+                    <td>{{ $item->Kb_p ?? 0 }}</td>
+                    <td>{{ $item->Kb_w ?? 0 }}</td>
+                    <td>{{ $item->Kk_tbg ?? 0 }}</td>
+                    <td>{{ $item->Kk_asuransi ?? 0 }}</td>
+                    <td>{{ $item->catatan ?: '-' }}</td>
                 </tr>
                 @empty
                 <tr>
@@ -273,7 +358,7 @@
                 @endforelse
             </tbody>
             <tfoot>
-                <tr>
+                <tr style="background:#f2f2f2; font-weight:bold;">
                     <td colspan="{{ Auth::guard('web')->check() ? 3 : 2 }}">Total</td>
                     <td>{{ $dataPer->sum('J_Psubur') }}</td>
                     <td>{{ $dataPer->sum('J_Wsubur') }}</td>
@@ -285,7 +370,6 @@
                 </tr>
             </tfoot>
         </table>
-        </div>
         @endif
 
         {{-- TABEL KADER --}}

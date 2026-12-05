@@ -483,6 +483,7 @@ class ProfileController extends Controller
                     'laporan_pengembangan_kehidupan',
                     'laporan_penghayatan_n_pengamalan',
                     'laporan_perencanaan_sehat',
+                    'laporan_program_unggulan',
                     'laporan_perumahan',
                     'laporan_sandang',
                     'laporan_umum',

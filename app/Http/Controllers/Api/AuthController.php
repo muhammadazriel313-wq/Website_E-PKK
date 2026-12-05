@@ -381,7 +381,7 @@ class AuthController extends Controller
             // UUID Laravel
             $uuid = Str::uuid();
 
-            //  simpan foto profil yang dikirim saat registrasi
+            // Simpan foto profil yang dikirim saat registrasi
             $fotoName = null;
             if ($request->hasFile('foto')) {
                 $destinationPath = public_path('storage/profile');
@@ -390,7 +390,8 @@ class AuthController extends Controller
                 }
 
                 $file = $request->file('foto');
-                $fotoName = 'profile_' . $uuid . '_' . time() . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
+                $extension = $file->getClientOriginalExtension() ?: 'jpg';
+                $fotoName = 'profile_' . $uuid . '_' . time() . '_' . Str::random(6) . '.' . $extension;
                 $file->move($destinationPath, $fotoName);
             }
 
@@ -477,6 +478,7 @@ class AuthController extends Controller
                     'uuid' => $data->uuid,
                     'phoneNumber' => $data->phone_number,
                     'fullName' => $data->full_name,
+                    'foto' => !empty($data->foto) ? ($request->root() . '/api/profile/photo/' . $data->foto) : null,
                     'status' => $data->status,
                     'createdAt' => $data->created_at,
                     'updatedAt' => $data->updated_at,

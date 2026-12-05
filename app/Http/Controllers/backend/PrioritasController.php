@@ -30,12 +30,12 @@ class PrioritasController extends Controller
 
             'Menunggu',
             'menunggu',
-            'MENUNGGU',
-
-            'Disetujui1',
-            'disetujui1',
-            'DISETUJUI1'
+            'MENUNGGU'
         ];
+
+        $idSubdistrict = Auth::guard('pengguna')->check()
+            ? Auth::guard('pengguna')->user()->id_subdistrict
+            : null;
 
         $bulanan = DB::table('rekap_desa_bulanan')
 
@@ -47,6 +47,10 @@ class PrioritasController extends Controller
             )
 
             ->where('rekap_desa_bulanan.kategori', 'Prioritas')
+
+            ->when($idSubdistrict, function ($query) use ($idSubdistrict) {
+                $query->where('users_mobile.id_subdistrict', $idSubdistrict);
+            })
 
             ->where('users_mobile.id_role', 1)
 
@@ -68,6 +72,10 @@ class PrioritasController extends Controller
 
             ->where('rekap_desa_tahunan.kategori', 'Prioritas')
 
+            ->when($idSubdistrict, function ($query) use ($idSubdistrict) {
+                $query->where('users_mobile.id_subdistrict', $idSubdistrict);
+            })
+
             ->where('users_mobile.id_role', 1)
 
             ->whereIn(
@@ -88,6 +96,10 @@ class PrioritasController extends Controller
 
             ->where('posyandu.kategori', 'Prioritas')
 
+            ->when($idSubdistrict, function ($query) use ($idSubdistrict) {
+                $query->where('users_mobile.id_subdistrict', $idSubdistrict);
+            })
+
             ->where('users_mobile.id_role', 1)
 
             ->whereIn(
@@ -107,6 +119,10 @@ class PrioritasController extends Controller
             )
 
             ->where('kegiatan_pokja4.kategori', 'Prioritas')
+
+            ->when($idSubdistrict, function ($query) use ($idSubdistrict) {
+                $query->where('users_mobile.id_subdistrict', $idSubdistrict);
+            })
 
             ->where('users_mobile.id_role', 1)
 
@@ -160,10 +176,6 @@ class PrioritasController extends Controller
                                 'Disetujui1',
                                 'disetujui1',
                                 'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
                             ]
                         );
                 })
@@ -183,10 +195,6 @@ class PrioritasController extends Controller
                                     'Menunggu',
                                     'menunggu',
                                     'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
                                 ]
                             );
                     });
@@ -217,10 +225,6 @@ class PrioritasController extends Controller
                                 'Disetujui1',
                                 'disetujui1',
                                 'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
                             ]
                         );
                 })
@@ -239,10 +243,6 @@ class PrioritasController extends Controller
                                     'Menunggu',
                                     'menunggu',
                                     'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
                                 ]
                             );
                     });
@@ -273,10 +273,6 @@ class PrioritasController extends Controller
                                 'Disetujui1',
                                 'disetujui1',
                                 'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
                             ]
                         );
                 })
@@ -295,10 +291,6 @@ class PrioritasController extends Controller
                                     'Menunggu',
                                     'menunggu',
                                     'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
                                 ]
                             );
                     });
@@ -329,10 +321,6 @@ class PrioritasController extends Controller
                                 'Disetujui1',
                                 'disetujui1',
                                 'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
                             ]
                         );
                 })
@@ -351,10 +339,6 @@ class PrioritasController extends Controller
                                     'Menunggu',
                                     'menunggu',
                                     'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
                                 ]
                             );
                     });

@@ -24,11 +24,7 @@ class InovasiController extends Controller
 
             'Menunggu',
             'menunggu',
-            'MENUNGGU',
-
-            'Disetujui1',
-            'disetujui1',
-            'DISETUJUI1'
+            'MENUNGGU'
         ];
 
         /*
@@ -340,11 +336,7 @@ class InovasiController extends Controller
                             [
                                 'Disetujui1',
                                 'disetujui1',
-                                'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
+                                'DISETUJUI1'
                             ]
                         );
                 })
@@ -363,11 +355,7 @@ class InovasiController extends Controller
 
                                     'Menunggu',
                                     'menunggu',
-                                    'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
+                                    'MENUNGGU'
                                 ]
                             );
                     });
@@ -398,11 +386,7 @@ class InovasiController extends Controller
                             [
                                 'Disetujui1',
                                 'disetujui1',
-                                'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
+                                'DISETUJUI1'
                             ]
                         );
                 })
@@ -421,11 +405,7 @@ class InovasiController extends Controller
 
                                     'Menunggu',
                                     'menunggu',
-                                    'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
+                                    'MENUNGGU'
                                 ]
                             );
                     });
@@ -456,11 +436,7 @@ class InovasiController extends Controller
                             [
                                 'Disetujui1',
                                 'disetujui1',
-                                'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
+                                'DISETUJUI1'
                             ]
                         );
                 })
@@ -479,11 +455,7 @@ class InovasiController extends Controller
 
                                     'Menunggu',
                                     'menunggu',
-                                    'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
+                                    'MENUNGGU'
                                 ]
                             );
                     });
@@ -514,11 +486,7 @@ class InovasiController extends Controller
                             [
                                 'Disetujui1',
                                 'disetujui1',
-                                'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
+                                'DISETUJUI1'
                             ]
                         );
                 })
@@ -537,11 +505,7 @@ class InovasiController extends Controller
 
                                     'Menunggu',
                                     'menunggu',
-                                    'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
+                                    'MENUNGGU'
                                 ]
                             );
                     });
@@ -584,11 +548,7 @@ class InovasiController extends Controller
                             [
                                 'Disetujui1',
                                 'disetujui1',
-                                'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
+                                'DISETUJUI1'
                             ]
                         );
                 })
@@ -607,11 +567,7 @@ class InovasiController extends Controller
 
                                     'Menunggu',
                                     'menunggu',
-                                    'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
+                                    'MENUNGGU'
                                 ]
                             );
                     });
@@ -642,11 +598,7 @@ class InovasiController extends Controller
                             [
                                 'Disetujui1',
                                 'disetujui1',
-                                'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
+                                'DISETUJUI1'
                             ]
                         );
                 })
@@ -665,11 +617,7 @@ class InovasiController extends Controller
 
                                     'Menunggu',
                                     'menunggu',
-                                    'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
+                                    'MENUNGGU'
                                 ]
                             );
                     });
@@ -700,11 +648,7 @@ class InovasiController extends Controller
                             [
                                 'Disetujui1',
                                 'disetujui1',
-                                'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
+                                'DISETUJUI1'
                             ]
                         );
                 })
@@ -723,11 +667,7 @@ class InovasiController extends Controller
 
                                     'Menunggu',
                                     'menunggu',
-                                    'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
+                                    'MENUNGGU'
                                 ]
                             );
                     });
@@ -758,11 +698,7 @@ class InovasiController extends Controller
                             [
                                 'Disetujui1',
                                 'disetujui1',
-                                'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
+                                'DISETUJUI1'
                             ]
                         );
                 })
@@ -781,11 +717,7 @@ class InovasiController extends Controller
 
                                     'Menunggu',
                                     'menunggu',
-                                    'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
+                                    'MENUNGGU'
                                 ]
                             );
                     });

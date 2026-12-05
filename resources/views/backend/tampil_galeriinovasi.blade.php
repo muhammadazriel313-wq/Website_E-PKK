@@ -79,19 +79,14 @@
 
                  <div class="form-group">
 
-                    <label for="deskripsi" class="form-label">
+                    <label for="kategori" class="form-label">
                         Kategori :
                     </label>
 
                     <input type="text"
-                        name="deskripsi"
                         id="kategori"
                         class="form-control"
-                        required
                         readonly
-                        oninvalid="this.setCustomValidity('Harap lengkapi Kategori')"
-                        oninput="this.setCustomValidity('')"
-                        placeholder="Masukkan Kategori"
                         value="{{ $data->bidang }}" />
 
                 </div>

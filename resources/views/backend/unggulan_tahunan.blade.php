@@ -223,6 +223,7 @@
       background: #94a3b8;
     }
   </style>
+  @include('backend.includes.pokja4_pastel_table_css')
 </head>
 
 <body>
@@ -256,7 +257,14 @@
   <main id="main" class="main">
 
     <div class="pagetitle">
-      <h1>Rekap Desa Tahunan - Unggulan</h1>
+      <div class="d-flex align-items-center gap-3">
+        <a href="{{ route('unggulan.index') }}"
+          class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
+          style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <h1 class="mb-0">Rekap Desa Tahunan - Unggulan</h1>
+      </div>
     </div>
 
     @if ($message = Session::get('success'))
@@ -342,15 +350,15 @@
               <tr>
 
                 <th rowspan="4" class="text-center align-middle">
-                  NO
+                  No
                 </th>
 
                 <th rowspan="4"
                   class="text-center align-middle"
                   style="min-width:260px;">
 
-                  NAMA WILAYAH <br>
-                  (DUSUN/DES/KEL/KEC/KAB/KOTA/PROV)
+                  Nama Wilayah <br>
+                  (Dusun/Des/Kel/Kec/Kab/Kota/Prov)
 
                 </th>
 
@@ -380,15 +388,15 @@
                 </th>
 
                 <th rowspan="4" class="text-center align-middle">
-                  STATUS
+                  Status
                 </th>
 
                 <th rowspan="4" class="text-center align-middle">
-                  TANGGAL
+                  Tanggal
                 </th>
 
                 <th rowspan="4" class="text-center align-middle">
-                  AKSI
+                  Aksi
                 </th>
 
               </tr>
@@ -400,20 +408,20 @@
 
                 <!-- KESEHATAN -->
                 <th colspan="5" class="text-center align-middle">
-                  JUMLAH KADER
+                  Jumlah Kader
                 </th>
 
                 <th rowspan="3"
                   class="text-center align-middle rotate-text">
 
-                  POSYANDU
+                  Posyandu
 
                 </th>
 
                 <th rowspan="3"
                   class="text-center align-middle rotate-text">
 
-                  IMUNISASI/VAKSINASI BAYI/BALITA
+                  Imunisasi / Vaksinasi Bayi / Balita
 
                 </th>
 
@@ -434,23 +442,23 @@
                 <!-- KELESTARIAN -->
                 <th colspan="3" class="text-center align-middle">
 
-                  JUMLAH RUMAH <br>
-                  YANG MEMILIKI
+                  Jumlah Rumah <br>
+                  Yang Memiliki
 
                 </th>
 
                 <th rowspan="3"
                   class="text-center align-middle">
 
-                  JUMLAH MCK
+                  Jumlah MCK
 
                 </th>
 
                 <th colspan="3"
                   class="text-center align-middle">
 
-                  JUMLAH KRT <br>
-                  YANG MENGGUNAKAN AIR
+                  Jumlah KRT <br>
+                  Yang Menggunakan Air
 
                 </th>
 
@@ -458,39 +466,39 @@
                 <th rowspan="3"
                   class="text-center align-middle">
 
-                  JML PUS
+                  Jml PUS
 
                 </th>
 
                 <th rowspan="3"
                   class="text-center align-middle">
 
-                  JML WUS
+                  Jml WUS
 
                 </th>
 
                 <th colspan="2"
                   class="text-center align-middle">
 
-                  JML AKSEPTOR KB
+                  Jml Akseptor KB
 
                 </th>
 
                 <th rowspan="3"
                   class="text-center align-middle">
 
-                  JML. KK YANG <br>
-                  MEMILIKI TABUNGAN <br>
-                  KELUARGA
+                  Jml. KK Yang <br>
+                  Memiliki Tabungan <br>
+                  Keluarga
 
                 </th>
 
                 <th rowspan="3"
                   class="text-center align-middle">
 
-                  JML. KK YANG <br>
-                  MEMILIKI ASURANSI <br>
-                  KESEHATAN
+                  Jml. KK Yang <br>
+                  Memiliki Asuransi <br>
+                  Kesehatan
 
                 </th>
 
@@ -498,23 +506,23 @@
                 <th rowspan="3"
                   class="text-center align-middle program-vertical">
 
-                  KESEHATAN
+                  Kesehatan
 
                 </th>
 
                 <th rowspan="3"
                   class="text-center align-middle program-vertical">
 
-                  KELESTARIAN <br>
-                  LINGKUNGAN HIDUP
+                  Kelestarian <br>
+                  Lingkungan Hidup
 
                 </th>
 
                 <th rowspan="3"
                   class="text-center align-middle program-vertical">
 
-                  PERENCANAAN <br>
-                  SEHAT
+                  Perencanaan <br>
+                  Sehat
 
                 </th>
 
@@ -529,21 +537,21 @@
                 <th rowspan="2"
                   class="text-center align-middle rotate-text">
 
-                  KADER KESEHATAN
+                  Kader Kesehatan
 
                 </th>
 
                 <th rowspan="2"
                   class="text-center align-middle rotate-text">
 
-                  GIZI
+                  Gizi
 
                 </th>
 
                 <th rowspan="2"
                   class="text-center align-middle rotate-text">
 
-                  KESLING
+                  Kesling
 
                 </th>
 
@@ -565,7 +573,7 @@
                 <th rowspan="2"
                   class="text-center align-middle rotate-text">
 
-                  JAMBAN (WC)
+                  Jamban (WC)
 
                 </th>
 
@@ -601,7 +609,7 @@
                 <th rowspan="2"
                   class="text-center align-middle rotate-text">
 
-                  LAIN-LAIN
+                  Lain-lain
 
                 </th>
 

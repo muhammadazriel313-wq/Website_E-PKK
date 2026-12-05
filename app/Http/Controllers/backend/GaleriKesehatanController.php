@@ -24,7 +24,7 @@ class GaleriKesehatanController extends Controller
             )
                 ->where(
                     'galerys.bidang',
-                    'Kader Pokja IV'
+                    'Kesehatan'
                 )
                 // =====================================
                 // FILTER ROLE + STATUS

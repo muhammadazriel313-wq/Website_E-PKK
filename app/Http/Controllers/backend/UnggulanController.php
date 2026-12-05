@@ -22,7 +22,7 @@ class UnggulanController extends Controller
         |--------------------------------------------------------------------------
         | HANYA MENAMPILKAN:
         | - DATA DESA (id_role = 1)
-        | - STATUS PROSES & DISETUJUI1
+        | - STATUS PROSES & MENUNGGU
         |--------------------------------------------------------------------------
         */
 
@@ -32,11 +32,12 @@ class UnggulanController extends Controller
             'PROSES',
             'Menunggu',
             'menunggu',
-            'MENUNGGU',
-            'Disetujui1',
-            'disetujui1',
-            'DISETUJUI1'
+            'MENUNGGU'
         ];
+
+        $idSubdistrict = Auth::guard('pengguna')->check()
+            ? Auth::guard('pengguna')->user()->id_subdistrict
+            : null;
 
         $bulanan = DB::table('rekap_desa_bulanan')
             ->leftJoin(
@@ -46,6 +47,11 @@ class UnggulanController extends Controller
                 'users_mobile.id'
             )
             ->where('rekap_desa_bulanan.kategori', 'Unggulan')
+
+            ->when($idSubdistrict, function ($query) use ($idSubdistrict) {
+                $query->where('users_mobile.id_subdistrict', $idSubdistrict);
+            })
+
             ->where('users_mobile.id_role', 1)
             ->whereIn('rekap_desa_bulanan.status', $statusKec)
             ->count();
@@ -58,6 +64,11 @@ class UnggulanController extends Controller
                 'users_mobile.id'
             )
             ->where('rekap_desa_tahunan.kategori', 'Unggulan')
+
+            ->when($idSubdistrict, function ($query) use ($idSubdistrict) {
+                $query->where('users_mobile.id_subdistrict', $idSubdistrict);
+            })
+
             ->where('users_mobile.id_role', 1)
             ->whereIn('rekap_desa_tahunan.status', $statusKec)
             ->count();
@@ -70,6 +81,11 @@ class UnggulanController extends Controller
                 'users_mobile.id'
             )
             ->where('posyandu.kategori', 'Unggulan')
+
+            ->when($idSubdistrict, function ($query) use ($idSubdistrict) {
+                $query->where('users_mobile.id_subdistrict', $idSubdistrict);
+            })
+
             ->where('users_mobile.id_role', 1)
             ->whereIn('posyandu.status', $statusKec)
             ->count();
@@ -82,6 +98,11 @@ class UnggulanController extends Controller
                 'users_mobile.id'
             )
             ->where('kegiatan_pokja4.kategori', 'Unggulan')
+
+            ->when($idSubdistrict, function ($query) use ($idSubdistrict) {
+                $query->where('users_mobile.id_subdistrict', $idSubdistrict);
+            })
+
             ->where('users_mobile.id_role', 1)
             ->whereIn('kegiatan_pokja4.status', $statusKec)
             ->count();
@@ -128,10 +149,6 @@ class UnggulanController extends Controller
                                 'Disetujui1',
                                 'disetujui1',
                                 'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
                             ]
                         );
                 })
@@ -151,10 +168,6 @@ class UnggulanController extends Controller
                                     'Menunggu',
                                     'menunggu',
                                     'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
                                 ]
                             );
                     });
@@ -186,10 +199,6 @@ class UnggulanController extends Controller
                                 'Disetujui1',
                                 'disetujui1',
                                 'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
                             ]
                         );
                 })
@@ -209,10 +218,6 @@ class UnggulanController extends Controller
                                     'Menunggu',
                                     'menunggu',
                                     'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
                                 ]
                             );
                     });
@@ -244,10 +249,6 @@ class UnggulanController extends Controller
                                 'Disetujui1',
                                 'disetujui1',
                                 'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
                             ]
                         );
                 })
@@ -267,10 +268,6 @@ class UnggulanController extends Controller
                                     'Menunggu',
                                     'menunggu',
                                     'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
                                 ]
                             );
                     });
@@ -302,10 +299,6 @@ class UnggulanController extends Controller
                                 'Disetujui1',
                                 'disetujui1',
                                 'DISETUJUI1',
-
-                                'Disetujui2',
-                                'disetujui2',
-                                'DISETUJUI2'
                             ]
                         );
                 })
@@ -325,10 +318,6 @@ class UnggulanController extends Controller
                                     'Menunggu',
                                     'menunggu',
                                     'MENUNGGU',
-
-                                    'Disetujui2',
-                                    'disetujui2',
-                                    'DISETUJUI2'
                                 ]
                             );
                     });

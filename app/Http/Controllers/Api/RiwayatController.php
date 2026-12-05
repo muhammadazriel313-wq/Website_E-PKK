@@ -40,6 +40,7 @@ class RiwayatController extends Controller
             'laporan_bidang_kesehatan',
             'laporan_kelestarian_lingkungan_hidup',
             'laporan_perencanaan_sehat',
+            'laporan_program_unggulan',
             'rekap_desa_bulanan',
             'rekap_desa_tahunan',
             'posyandu',
@@ -84,6 +85,7 @@ class RiwayatController extends Controller
             'KP4B1'     => 'laporan_bidang_kesehatan',
             'KP4B2'     => 'laporan_kelestarian_lingkungan_hidup',
             'KP4B3'     => 'laporan_perencanaan_sehat',
+            'KP4B4'     => 'laporan_program_unggulan',
             'PRIORITAS' => ['rekap_desa_bulanan', 'rekap_desa_tahunan','posyandu', 'kegiatan_pokja4'],
             'UNGGULAN'  => ['rekap_desa_bulanan', 'rekap_desa_tahunan','posyandu', 'kegiatan_pokja4'],
             'GAL'       => 'galerys'

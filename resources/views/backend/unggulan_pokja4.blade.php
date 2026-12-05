@@ -369,6 +369,7 @@
             }
         }
     </style>
+  @include('backend.includes.pokja4_pastel_table_css')
 </head>
 
 <body>
@@ -402,7 +403,14 @@
     <main id="main" class="main">
 
         <div class="pagetitle">
-            <h1>Laporan Kegiatan Pokja 4 - Unggulan</h1>
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <a href="{{ route('unggulan.index') }}"
+                    class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
+                    style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
+                    <i class="bi bi-arrow-left"></i>
+                </a>
+                <h1 class="mb-0">Laporan Kegiatan Pokja 4 - Unggulan</h1>
+            </div>
         </div>
 
         @if ($message = Session::get('success'))
@@ -484,26 +492,26 @@
 
                             <tr>
 
-                                <th rowspan="4">NO</th>
+                                <th rowspan="4">No</th>
 
                                 @if (Auth::guard('web')->check())
 
                                 <th rowspan="4" class="wilayah-col">
-                                    NAMA
+                                    Nama
                                     <br>
-                                    WILAYAH
+                                    Wilayah
                                     <br>
-                                    (DESA/KELURAHAN/KECAMATAN)
+                                    (Desa/Kelurahan/Kecamatan)
                                 </th>
 
                                 @else
 
                                 <th rowspan="4" class="wilayah-col">
-                                    NAMA
+                                    Nama
                                     <br>
-                                    WILAYAH
+                                    Wilayah
                                     <br>
-                                    (DESA/KELURAHAN)
+                                    (Desa/Kelurahan)
                                 </th>
 
                                 @endif
@@ -536,9 +544,9 @@
                                     (GKSTTB)
                                 </th>
 
-                                <th rowspan="4">STATUS</th>
-                                <th rowspan="4">TANGGAL</th>
-                                <th rowspan="4">AKSI</th>
+                                <th rowspan="4">Status</th>
+                                <th rowspan="4">Tanggal</th>
+                                <th rowspan="4">Aksi</th>
 
                             </tr>
 
@@ -546,15 +554,15 @@
 
                                 {{-- JUMLAH KADER --}}
                                 <th colspan="5">
-                                    JUMLAH KADER
+                                    Jumlah Kader
                                 </th>
 
                                 <th rowspan="3" class="vertical-text">
-                                    POSYANDU
+                                    Posyandu
                                 </th>
 
                                 <th rowspan="3" class="vertical-text">
-                                    IMUNISASI / VAKSINASI BAYI / BALITA
+                                    Imunisasi / Vaksinasi Bayi / Balita
                                 </th>
 
                                 <th rowspan="3" class="vertical-text">
@@ -567,86 +575,86 @@
 
                                 {{-- RUMAH --}}
                                 <th colspan="3">
-                                    JUMLAH RUMAH
+                                    Jumlah Rumah
                                     <br>
-                                    YANG MEMILIKI
+                                    Yang Memiliki
                                 </th>
 
                                 <th rowspan="3">
-                                    JUMLAH
+                                    Jumlah
                                     <br>
                                     MCK
                                 </th>
 
                                 {{-- AIR --}}
                                 <th colspan="3">
-                                    JUMLAH KRT
+                                    Jumlah KRT
                                     <br>
-                                    YANG
+                                    Yang
                                     <br>
-                                    MENGGUNAKAN AIR
+                                    Menggunakan Air
                                 </th>
 
                                 {{-- PERENCANAAN --}}
                                 <th rowspan="3">
-                                    JML
+                                    Jml
                                     <br>
                                     PUS
                                 </th>
 
                                 <th rowspan="3">
-                                    JML
+                                    Jml
                                     <br>
                                     WUS
                                 </th>
 
                                 <th colspan="2">
-                                    JML
+                                    Jml
                                     <br>
                                     AKSEPTOR KB
                                 </th>
 
                                 <th rowspan="3">
-                                    JML. KK
+                                    Jml. KK
                                     <br>
-                                    YANG
+                                    Yang
                                     <br>
-                                    MEMILIKI
+                                    Memiliki
                                     <br>
-                                    TABUNGAN
+                                    Tabungan
                                     <br>
-                                    KELUARGA
+                                    Keluarga
                                 </th>
 
                                 <th rowspan="3">
-                                    JML. KK
+                                    Jml. KK
                                     <br>
-                                    YANG
+                                    Yang
                                     <br>
-                                    MEMILIKI
+                                    Memiliki
                                     <br>
-                                    ASURANSI
+                                    Asuransi
                                     <br>
-                                    KESEHATAN
+                                    Kesehatan
                                 </th>
 
                                 {{-- GKSTTB --}}
                                 <th rowspan="3">
-                                    KESEHATAN
+                                    Kesehatan
                                 </th>
 
                                 <th rowspan="3">
-                                    KELESTARIAN
+                                    Kelestarian
                                     <br>
-                                    LINGKUNGAN
+                                    Lingkungan
                                     <br>
                                     HIDUP
                                 </th>
 
                                 <th rowspan="3">
-                                    PERENCANAAN
+                                    Perencanaan
                                     <br>
-                                    SEHAT
+                                    Sehat
                                 </th>
 
                             </tr>
@@ -655,15 +663,15 @@
 
                                 {{-- KADER --}}
                                 <th rowspan="2" class="vertical-text">
-                                    KADER KESEHATAN
+                                    Kader Kesehatan
                                 </th>
 
                                 <th rowspan="2" class="vertical-text">
-                                    GIZI
+                                    Gizi
                                 </th>
 
                                 <th rowspan="2" class="vertical-text">
-                                    KESLING
+                                    Kesling
                                 </th>
 
                                 <th rowspan="2" class="vertical-text">
@@ -676,7 +684,7 @@
 
                                 {{-- RUMAH --}}
                                 <th rowspan="2" class="vertical-text">
-                                    JAMBAN (WC)
+                                    Jamban (WC)
                                 </th>
 
                                 <th rowspan="2" class="vertical-text">
@@ -697,7 +705,7 @@
                                 </th>
 
                                 <th rowspan="2" class="vertical-text">
-                                    LAIN-LAIN
+                                    Lain-lain
                                 </th>
 
                                 {{-- KB --}}

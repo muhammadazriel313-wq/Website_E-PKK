@@ -434,6 +434,76 @@
         </table>
 
         {{-- =========================
+             PROGRAM UNGGULAN
+        ========================== --}}
+
+        <div class="judul-bidang">
+            Bidang : Program Unggulan
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th width="5%">No</th>
+                    <th width="20%">Tanggal</th>
+                    <th width="30%">Lokasi Kegiatan</th>
+                    <th width="30%">Nama Kegiatan</th>
+                    <th width="25%">Nama Peserta</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @php $no = 1; @endphp
+
+                @forelse($programUnggulan as $tampilPU)
+
+                <tr>
+
+                    <td class="center">
+                        {{ $no++ }}
+                    </td>
+
+                    <td class="center">
+                        {{ \Carbon\Carbon::parse($tampilPU->tanggal ?? $tampilPU->created_at)->translatedFormat('d F Y') }}
+                    </td>
+
+                    <td>
+                        {{ $tampilPU->lokasi ?? '-' }}
+                    </td>
+
+                    <td>
+                        {{ $tampilPU->deskripsi }}
+                    </td>
+
+                    <td>
+                        {{ $tampilPU->nama_peserta ?? '-' }}
+                    </td>
+
+                </tr>
+
+                @empty
+
+                <tr>
+
+                    <td colspan="5" class="center">
+                        Tidak ada data pada bidang ini.
+                    </td>
+
+                </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+        {{-- =========================
              KADER POKJA IV
         ========================== --}}
 

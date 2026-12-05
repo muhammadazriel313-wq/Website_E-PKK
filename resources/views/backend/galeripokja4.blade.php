@@ -64,6 +64,18 @@
             </div>
 
             <div class="col-md-6 mb-3">
+                <a href="{{ route('galeriprogramunggulan.index') }}" style="text-decoration: none;">
+                    <div class="form-card gallery-card" style="padding: 16px; transition: all 0.3s; cursor: pointer; min-height: 140px; display: flex; flex-direction: column;">
+                        <div style="background-color: #fef9c3; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; flex-shrink: 0;">
+                            <i class="bi bi-star-fill" style="font-size: 22px; color: #ca8a04;"></i>
+                        </div>
+                        <h5 style="font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; color: #2d3748; margin-bottom: 6px; flex-grow: 1;">Program Unggulan</h5>
+                        <p style="font-family: 'Poppins', sans-serif; font-size: 11px; color: #6b7280; margin: 0;">{{ $keenam }} Data Galeri</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-6 mb-3">
                 <a href="{{ route('galerilaporanpokja4.index') }}" style="text-decoration: none;">
                     <div class="form-card gallery-card" style="padding: 16px; transition: all 0.3s; cursor: pointer; min-height: 140px; display: flex; flex-direction: column;">
                         <div style="background-color: #ede9fe; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; flex-shrink: 0;">

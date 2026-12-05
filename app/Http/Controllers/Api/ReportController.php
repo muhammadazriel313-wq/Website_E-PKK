@@ -3083,4 +3083,250 @@ class ReportController extends Controller
             ], 500);
         }
     }
+
+    // =========================================================================
+    // POKJA 3 BARU: KATEGORI INDUSTRI RUMAH TANGGA
+    // =========================================================================
+    public function insertIndustriRt(Request $request)
+    {
+        if ($gagal = $this->validasiData($request, [
+            'id_user' => 'required|integer',
+            'kecamatan_id' => 'nullable|integer',
+            'desa_id' => 'nullable|integer',
+            'catatan' => 'nullable|string',
+            'items' => 'required|array|min:1',
+            'items.*.kategori' => 'required|string|max:100',
+            'items.*.komoditi' => 'required|string|max:255',
+            'items.*.volume' => 'required|string|max:100',
+        ])) {
+            return $gagal;
+        }
+
+        try {
+            $user = DB::table('users_mobile')->where('id', $request->id_user)->first();
+            $kecamatanId = $request->kecamatan_id ?: ($user->id_subdistrict ?? null);
+            $desaId = $request->has('desa_id')
+                ? ($request->desa_id ?: null)
+                : ($user->id_village ?: null);
+
+            DB::beginTransaction();
+
+            $laporanId = DB::table('laporan_industri_rt')->insertGetId([
+                'id_user' => (int) $request->id_user,
+                'kecamatan_id' => $kecamatanId ? (int) $kecamatanId : null,
+                'desa_id' => $desaId ? (int) $desaId : null,
+                'catatan' => $request->catatan,
+                'status' => 'Menunggu',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            foreach ($request->items as $item) {
+                DB::table('detail_industri_rt')->insert([
+                    'laporan_id' => $laporanId,
+                    'kategori' => trim((string) $item['kategori']),
+                    'komoditi' => trim((string) $item['komoditi']),
+                    'volume' => trim((string) $item['volume']),
+                ]);
+            }
+
+            DB::commit();
+
+            $header = DB::table('laporan_industri_rt')->where('id', $laporanId)->first();
+            $details = DB::table('detail_industri_rt')->where('laporan_id', $laporanId)->get();
+
+            return response()->json([
+                'statusCode' => 200,
+                'message' => 'Laporan Kategori Industri Rumah Tangga berhasil dikirim',
+                'data' => [
+                    'id' => $header->id,
+                    'id_user' => $header->id_user,
+                    'kecamatan_id' => $header->kecamatan_id,
+                    'desa_id' => $header->desa_id,
+                    'catatan' => $header->catatan,
+                    'status' => $header->status,
+                    'created_at' => $header->created_at,
+                    'updated_at' => $header->updated_at,
+                    'items' => $details,
+                ],
+                'error' => null,
+            ], 200);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'statusCode' => 500,
+                'message' => 'Gagal menyimpan laporan Kategori Industri Rumah Tangga',
+                'data' => null,
+                'error' => ['message' => $e->getMessage()],
+            ], 500);
+        }
+    }
+
+    public function getRiwayatIndustriRt(Request $request)
+    {
+        if ($gagal = $this->validasiData($request, [
+            'id_user' => 'required|integer',
+        ])) {
+            return $gagal;
+        }
+
+        try {
+            $headers = DB::table('laporan_industri_rt')
+                ->where('id_user', (int) $request->id_user)
+                ->orderByDesc('created_at')
+                ->orderByDesc('id')
+                ->get();
+
+            $ids = $headers->pluck('id')->all();
+            $detailsByLaporan = empty($ids)
+                ? collect()
+                : DB::table('detail_industri_rt')
+                    ->whereIn('laporan_id', $ids)
+                    ->get()
+                    ->groupBy('laporan_id');
+
+            $data = $headers->map(function ($row) use ($detailsByLaporan) {
+                $row->items = ($detailsByLaporan->get($row->id) ?? collect())->values();
+                return $row;
+            });
+
+            return response()->json([
+                'statusCode' => 200,
+                'message' => 'Berhasil mengambil riwayat Kategori Industri Rumah Tangga',
+                'data' => $data,
+                'error' => null,
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'statusCode' => 500,
+                'message' => 'Gagal mengambil riwayat Kategori Industri Rumah Tangga',
+                'data' => [],
+                'error' => ['message' => $e->getMessage()],
+            ], 500);
+        }
+    }
+
+    // =========================================================================
+    // POKJA 3 BARU: PEMANFAATAN TANAH PEKARANGAN / AKU HATINYA PKK
+    // =========================================================================
+    public function insertTanahPekarangan(Request $request)
+    {
+        if ($gagal = $this->validasiData($request, [
+            'id_user' => 'required|integer',
+            'kecamatan_id' => 'nullable|integer',
+            'desa_id' => 'nullable|integer',
+            'catatan' => 'nullable|string',
+            'items' => 'required|array|min:1',
+            'items.*.kategori' => 'required|string|max:100',
+            'items.*.komoditi' => 'required|string|max:255',
+            'items.*.jumlah' => 'required|integer|min:0',
+        ])) {
+            return $gagal;
+        }
+
+        try {
+            $user = DB::table('users_mobile')->where('id', $request->id_user)->first();
+            $kecamatanId = $request->kecamatan_id ?: ($user->id_subdistrict ?? null);
+            $desaId = $request->has('desa_id')
+                ? ($request->desa_id ?: null)
+                : ($user->id_village ?: null);
+
+            DB::beginTransaction();
+
+            $laporanId = DB::table('laporan_tanah_pekarangan')->insertGetId([
+                'id_user' => (int) $request->id_user,
+                'kecamatan_id' => $kecamatanId ? (int) $kecamatanId : null,
+                'desa_id' => $desaId ? (int) $desaId : null,
+                'catatan' => $request->catatan,
+                'status' => 'Menunggu',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            foreach ($request->items as $item) {
+                DB::table('detail_tanah_pekarangan')->insert([
+                    'laporan_id' => $laporanId,
+                    'kategori' => trim((string) $item['kategori']),
+                    'komoditi' => trim((string) $item['komoditi']),
+                    'jumlah' => (int) $item['jumlah'],
+                ]);
+            }
+
+            DB::commit();
+
+            $header = DB::table('laporan_tanah_pekarangan')->where('id', $laporanId)->first();
+            $details = DB::table('detail_tanah_pekarangan')->where('laporan_id', $laporanId)->get();
+
+            return response()->json([
+                'statusCode' => 200,
+                'message' => 'Laporan Pemanfaatan Tanah Pekarangan berhasil dikirim',
+                'data' => [
+                    'id' => $header->id,
+                    'id_user' => $header->id_user,
+                    'kecamatan_id' => $header->kecamatan_id,
+                    'desa_id' => $header->desa_id,
+                    'catatan' => $header->catatan,
+                    'status' => $header->status,
+                    'created_at' => $header->created_at,
+                    'updated_at' => $header->updated_at,
+                    'items' => $details,
+                ],
+                'error' => null,
+            ], 200);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'statusCode' => 500,
+                'message' => 'Gagal menyimpan laporan Pemanfaatan Tanah Pekarangan',
+                'data' => null,
+                'error' => ['message' => $e->getMessage()],
+            ], 500);
+        }
+    }
+
+    public function getRiwayatTanahPekarangan(Request $request)
+    {
+        if ($gagal = $this->validasiData($request, [
+            'id_user' => 'required|integer',
+        ])) {
+            return $gagal;
+        }
+
+        try {
+            $headers = DB::table('laporan_tanah_pekarangan')
+                ->where('id_user', (int) $request->id_user)
+                ->orderByDesc('created_at')
+                ->orderByDesc('id')
+                ->get();
+
+            $ids = $headers->pluck('id')->all();
+            $detailsByLaporan = empty($ids)
+                ? collect()
+                : DB::table('detail_tanah_pekarangan')
+                    ->whereIn('laporan_id', $ids)
+                    ->get()
+                    ->groupBy('laporan_id');
+
+            $data = $headers->map(function ($row) use ($detailsByLaporan) {
+                $row->items = ($detailsByLaporan->get($row->id) ?? collect())->values();
+                return $row;
+            });
+
+            return response()->json([
+                'statusCode' => 200,
+                'message' => 'Berhasil mengambil riwayat Pemanfaatan Tanah Pekarangan',
+                'data' => $data,
+                'error' => null,
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'statusCode' => 500,
+                'message' => 'Gagal mengambil riwayat Pemanfaatan Tanah Pekarangan',
+                'data' => [],
+                'error' => ['message' => $e->getMessage()],
+            ], 500);
+        }
+    }
 }

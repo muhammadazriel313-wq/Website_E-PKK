@@ -1,0 +1,2272 @@
+[
+  {
+    "file": "resources/views/backend/galeribidangumum.blade.php",
+    "line": 253,
+    "menu": "Bidang Umum",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galeribidangumum.blade.php",
+    "line": 297,
+    "menu": "Bidang Umum",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galeribidangumum.blade.php",
+    "line": 304,
+    "menu": "Bidang Umum",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galerigotongroyong.blade.php",
+    "line": 25,
+    "menu": "Pokja 1 - Gotong Royong",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galerigotongroyong.blade.php",
+    "line": 179,
+    "menu": "Pokja 1 - Gotong Royong",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galerigotongroyong.blade.php",
+    "line": 223,
+    "menu": "Pokja 1 - Gotong Royong",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galerigotongroyong.blade.php",
+    "line": 230,
+    "menu": "Pokja 1 - Gotong Royong",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galeriinovasi.blade.php",
+    "line": 25,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galeriinovasi.blade.php",
+    "line": 179,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galeriinovasi.blade.php",
+    "line": 227,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galeriinovasi.blade.php",
+    "line": 234,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galerikelestarian.blade.php",
+    "line": 25,
+    "menu": "Pokja 4 - Kelestarian Lingkungan Hidup",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galerikelestarian.blade.php",
+    "line": 179,
+    "menu": "Pokja 4 - Kelestarian Lingkungan Hidup",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galerikelestarian.blade.php",
+    "line": 223,
+    "menu": "Pokja 4 - Kelestarian Lingkungan Hidup",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galerikelestarian.blade.php",
+    "line": 230,
+    "menu": "Pokja 4 - Kelestarian Lingkungan Hidup",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galerikesehatan.blade.php",
+    "line": 25,
+    "menu": "Pokja 4 - Kesehatan",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galerikesehatan.blade.php",
+    "line": 179,
+    "menu": "Pokja 4 - Kesehatan",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galerikesehatan.blade.php",
+    "line": 223,
+    "menu": "Pokja 4 - Kesehatan",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galerikesehatan.blade.php",
+    "line": 230,
+    "menu": "Pokja 4 - Kesehatan",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja1.blade.php",
+    "line": 25,
+    "menu": "Pokja 1 - Kader Pokja 1",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja1.blade.php",
+    "line": 179,
+    "menu": "Pokja 1 - Kader Pokja 1",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja1.blade.php",
+    "line": 223,
+    "menu": "Pokja 1 - Kader Pokja 1",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja1.blade.php",
+    "line": 230,
+    "menu": "Pokja 1 - Kader Pokja 1",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja3.blade.php",
+    "line": 25,
+    "menu": "Pokja 3 - Kader Pokja 3",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja3.blade.php",
+    "line": 179,
+    "menu": "Pokja 3 - Kader Pokja 3",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja3.blade.php",
+    "line": 223,
+    "menu": "Pokja 3 - Kader Pokja 3",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja3.blade.php",
+    "line": 230,
+    "menu": "Pokja 3 - Kader Pokja 3",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja4.blade.php",
+    "line": 25,
+    "menu": "Pokja 4 - Kader Pokja 4",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja4.blade.php",
+    "line": 179,
+    "menu": "Pokja 4 - Kader Pokja 4",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja4.blade.php",
+    "line": 223,
+    "menu": "Pokja 4 - Kader Pokja 4",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja4.blade.php",
+    "line": 230,
+    "menu": "Pokja 4 - Kader Pokja 4",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galeripangan.blade.php",
+    "line": 25,
+    "menu": "Pokja 3 - Pangan",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galeripangan.blade.php",
+    "line": 179,
+    "menu": "Pokja 3 - Pangan",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galeripangan.blade.php",
+    "line": 223,
+    "menu": "Pokja 3 - Pangan",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galeripangan.blade.php",
+    "line": 230,
+    "menu": "Pokja 3 - Pangan",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galeripendidikan.blade.php",
+    "line": 25,
+    "menu": "Pokja 2 - Pendidikan Dan Ketrampilan",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galeripendidikan.blade.php",
+    "line": 179,
+    "menu": "Pokja 2 - Pendidikan Dan Ketrampilan",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galeripendidikan.blade.php",
+    "line": 223,
+    "menu": "Pokja 2 - Pendidikan Dan Ketrampilan",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galeripendidikan.blade.php",
+    "line": 230,
+    "menu": "Pokja 2 - Pendidikan Dan Ketrampilan",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galeripengembangan.blade.php",
+    "line": 25,
+    "menu": "Pokja 2 - Pengembangan Kehidupan Berkoperasi",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galeripengembangan.blade.php",
+    "line": 179,
+    "menu": "Pokja 2 - Pengembangan Kehidupan Berkoperasi",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galeripengembangan.blade.php",
+    "line": 223,
+    "menu": "Pokja 2 - Pengembangan Kehidupan Berkoperasi",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galeripengembangan.blade.php",
+    "line": 230,
+    "menu": "Pokja 2 - Pengembangan Kehidupan Berkoperasi",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galeripenghayatan.blade.php",
+    "line": 25,
+    "menu": "Pokja 1 - Penghayatan Dan Pengamalan Pancasila",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galeripenghayatan.blade.php",
+    "line": 179,
+    "menu": "Pokja 1 - Penghayatan Dan Pengamalan Pancasila",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galeripenghayatan.blade.php",
+    "line": 223,
+    "menu": "Pokja 1 - Penghayatan Dan Pengamalan Pancasila",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galeripenghayatan.blade.php",
+    "line": 230,
+    "menu": "Pokja 1 - Penghayatan Dan Pengamalan Pancasila",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galeriperencanaan.blade.php",
+    "line": 25,
+    "menu": "Pokja 4 - Perencanaan Sehat",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galeriperencanaan.blade.php",
+    "line": 179,
+    "menu": "Pokja 4 - Perencanaan Sehat",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galeriperencanaan.blade.php",
+    "line": 223,
+    "menu": "Pokja 4 - Perencanaan Sehat",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galeriperencanaan.blade.php",
+    "line": 230,
+    "menu": "Pokja 4 - Perencanaan Sehat",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galeriperumahan.blade.php",
+    "line": 25,
+    "menu": "Pokja 3 - Perumahan dan Tata Laksana Rumah Tangga",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galeriperumahan.blade.php",
+    "line": 179,
+    "menu": "Pokja 3 - Perumahan dan Tata Laksana Rumah Tangga",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galeriperumahan.blade.php",
+    "line": 223,
+    "menu": "Pokja 3 - Perumahan dan Tata Laksana Rumah Tangga",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galeriperumahan.blade.php",
+    "line": 230,
+    "menu": "Pokja 3 - Perumahan dan Tata Laksana Rumah Tangga",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/galerisandang.blade.php",
+    "line": 25,
+    "menu": "Pokja 3 - Sandang",
+    "jenis": "Komentar",
+    "teksSekarang": "/* DESKRIPSI */",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/galerisandang.blade.php",
+    "line": 179,
+    "menu": "Pokja 3 - Sandang",
+    "jenis": "Header Tabel Kegiatan",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom tabel halaman Kegiatan"
+  },
+  {
+    "file": "resources/views/backend/galerisandang.blade.php",
+    "line": 223,
+    "menu": "Pokja 3 - Sandang",
+    "jenis": "Atribut HTML",
+    "teksSekarang": "alt=\"{{ $tampil->deskripsi }}\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Atribut HTML img alt / data-title"
+  },
+  {
+    "file": "resources/views/backend/galerisandang.blade.php",
+    "line": 230,
+    "menu": "Pokja 3 - Sandang",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 52,
+    "menu": "Bidang Umum",
+    "jenis": "Komentar",
+    "teksSekarang": "{{-- DESKRIPSI --}}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Komentar kode"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 55,
+    "menu": "Bidang Umum",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 56,
+    "menu": "Bidang Umum",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 60,
+    "menu": "Bidang Umum",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 61,
+    "menu": "Bidang Umum",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 65,
+    "menu": "Bidang Umum",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 67,
+    "menu": "Bidang Umum",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 68,
+    "menu": "Bidang Umum",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerigotongroyong.blade.php",
+    "line": 26,
+    "menu": "Pokja 1 - Gotong Royong",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">Deskripsi :</label>",
+    "teksBaru": "<label for=\"deskripsi\" class=\"form-label\">Nama Kegiatan :</label>",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerigotongroyong.blade.php",
+    "line": 27,
+    "menu": "Pokja 1 - Gotong Royong",
+    "jenis": "Atribut Form",
+    "teksSekarang": "<input type=\"text\" name=\"deskripsi\" id=\"deskripsi\" class=\"form-control\" required readonly",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerigotongroyong.blade.php",
+    "line": 28,
+    "menu": "Pokja 1 - Gotong Royong",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerigotongroyong.blade.php",
+    "line": 29,
+    "menu": "Pokja 1 - Gotong Royong",
+    "jenis": "Placeholder",
+    "teksSekarang": "oninput=\"this.setCustomValidity('')\" placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerigotongroyong.blade.php",
+    "line": 30,
+    "menu": "Pokja 1 - Gotong Royong",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 50,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 51,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 55,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 56,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 60,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 62,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 63,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 82,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 87,
+    "menu": "Inovasi / Kegiatan Khusus",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 50,
+    "menu": "Pokja 4 - Kelestarian Lingkungan Hidup",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 51,
+    "menu": "Pokja 4 - Kelestarian Lingkungan Hidup",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 55,
+    "menu": "Pokja 4 - Kelestarian Lingkungan Hidup",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 56,
+    "menu": "Pokja 4 - Kelestarian Lingkungan Hidup",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 60,
+    "menu": "Pokja 4 - Kelestarian Lingkungan Hidup",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 62,
+    "menu": "Pokja 4 - Kelestarian Lingkungan Hidup",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 63,
+    "menu": "Pokja 4 - Kelestarian Lingkungan Hidup",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 50,
+    "menu": "Pokja 4 - Kesehatan",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 51,
+    "menu": "Pokja 4 - Kesehatan",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 55,
+    "menu": "Pokja 4 - Kesehatan",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 56,
+    "menu": "Pokja 4 - Kesehatan",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 60,
+    "menu": "Pokja 4 - Kesehatan",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 62,
+    "menu": "Pokja 4 - Kesehatan",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 63,
+    "menu": "Pokja 4 - Kesehatan",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 37,
+    "menu": "Pokja 1 - Kader Pokja 1",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">Deskripsi :</label>",
+    "teksBaru": "<label for=\"deskripsi\" class=\"form-label\">Nama Kegiatan :</label>",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 40,
+    "menu": "Pokja 1 - Kader Pokja 1",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 41,
+    "menu": "Pokja 1 - Kader Pokja 1",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 45,
+    "menu": "Pokja 1 - Kader Pokja 1",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 47,
+    "menu": "Pokja 1 - Kader Pokja 1",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 48,
+    "menu": "Pokja 1 - Kader Pokja 1",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 50,
+    "menu": "Pokja 3 - Kader Pokja 3",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 51,
+    "menu": "Pokja 3 - Kader Pokja 3",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 55,
+    "menu": "Pokja 3 - Kader Pokja 3",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 56,
+    "menu": "Pokja 3 - Kader Pokja 3",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 60,
+    "menu": "Pokja 3 - Kader Pokja 3",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 62,
+    "menu": "Pokja 3 - Kader Pokja 3",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 63,
+    "menu": "Pokja 3 - Kader Pokja 3",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 50,
+    "menu": "Pokja 4 - Kader Pokja 4",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 51,
+    "menu": "Pokja 4 - Kader Pokja 4",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 55,
+    "menu": "Pokja 4 - Kader Pokja 4",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 56,
+    "menu": "Pokja 4 - Kader Pokja 4",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 60,
+    "menu": "Pokja 4 - Kader Pokja 4",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 62,
+    "menu": "Pokja 4 - Kader Pokja 4",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 63,
+    "menu": "Pokja 4 - Kader Pokja 4",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 50,
+    "menu": "Pokja 3 - Pangan",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 51,
+    "menu": "Pokja 3 - Pangan",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 55,
+    "menu": "Pokja 3 - Pangan",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 56,
+    "menu": "Pokja 3 - Pangan",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 60,
+    "menu": "Pokja 3 - Pangan",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 62,
+    "menu": "Pokja 3 - Pangan",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 63,
+    "menu": "Pokja 3 - Pangan",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 50,
+    "menu": "Pokja 2 - Pendidikan Dan Ketrampilan",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 51,
+    "menu": "Pokja 2 - Pendidikan Dan Ketrampilan",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 55,
+    "menu": "Pokja 2 - Pendidikan Dan Ketrampilan",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 56,
+    "menu": "Pokja 2 - Pendidikan Dan Ketrampilan",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 60,
+    "menu": "Pokja 2 - Pendidikan Dan Ketrampilan",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 62,
+    "menu": "Pokja 2 - Pendidikan Dan Ketrampilan",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 63,
+    "menu": "Pokja 2 - Pendidikan Dan Ketrampilan",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 50,
+    "menu": "Pokja 2 - Pengembangan Kehidupan Berkoperasi",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 51,
+    "menu": "Pokja 2 - Pengembangan Kehidupan Berkoperasi",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 55,
+    "menu": "Pokja 2 - Pengembangan Kehidupan Berkoperasi",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 56,
+    "menu": "Pokja 2 - Pengembangan Kehidupan Berkoperasi",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 60,
+    "menu": "Pokja 2 - Pengembangan Kehidupan Berkoperasi",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 62,
+    "menu": "Pokja 2 - Pengembangan Kehidupan Berkoperasi",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 63,
+    "menu": "Pokja 2 - Pengembangan Kehidupan Berkoperasi",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 53,
+    "menu": "Pokja 1 - Penghayatan Dan Pengamalan Pancasila",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 54,
+    "menu": "Pokja 1 - Penghayatan Dan Pengamalan Pancasila",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 58,
+    "menu": "Pokja 1 - Penghayatan Dan Pengamalan Pancasila",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 59,
+    "menu": "Pokja 1 - Penghayatan Dan Pengamalan Pancasila",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 63,
+    "menu": "Pokja 1 - Penghayatan Dan Pengamalan Pancasila",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 65,
+    "menu": "Pokja 1 - Penghayatan Dan Pengamalan Pancasila",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 66,
+    "menu": "Pokja 1 - Penghayatan Dan Pengamalan Pancasila",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 50,
+    "menu": "Pokja 4 - Perencanaan Sehat",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 51,
+    "menu": "Pokja 4 - Perencanaan Sehat",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 55,
+    "menu": "Pokja 4 - Perencanaan Sehat",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 56,
+    "menu": "Pokja 4 - Perencanaan Sehat",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 60,
+    "menu": "Pokja 4 - Perencanaan Sehat",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 62,
+    "menu": "Pokja 4 - Perencanaan Sehat",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 63,
+    "menu": "Pokja 4 - Perencanaan Sehat",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 50,
+    "menu": "Pokja 3 - Perumahan dan Tata Laksana Rumah Tangga",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 51,
+    "menu": "Pokja 3 - Perumahan dan Tata Laksana Rumah Tangga",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 55,
+    "menu": "Pokja 3 - Perumahan dan Tata Laksana Rumah Tangga",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 56,
+    "menu": "Pokja 3 - Perumahan dan Tata Laksana Rumah Tangga",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 60,
+    "menu": "Pokja 3 - Perumahan dan Tata Laksana Rumah Tangga",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 62,
+    "menu": "Pokja 3 - Perumahan dan Tata Laksana Rumah Tangga",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 63,
+    "menu": "Pokja 3 - Perumahan dan Tata Laksana Rumah Tangga",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 50,
+    "menu": "Pokja 3 - Sandang",
+    "jenis": "Tag HTML",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Tag pembuka label (teks label ada di baris berikutnya)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 51,
+    "menu": "Pokja 3 - Sandang",
+    "jenis": "Label Form Detail",
+    "teksSekarang": "Deskripsi :",
+    "teksBaru": "Nama Kegiatan :",
+    "cakupan": "Ya",
+    "alasan": "Label tampilan form detail kegiatan"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 55,
+    "menu": "Pokja 3 - Sandang",
+    "jenis": "Atribut Form",
+    "teksSekarang": "name=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 56,
+    "menu": "Pokja 3 - Sandang",
+    "jenis": "Atribut Form",
+    "teksSekarang": "id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Nama field form/ID elemen (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 60,
+    "menu": "Pokja 3 - Sandang",
+    "jenis": "Validasi Form",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Pesan validasi HTML5 form (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 62,
+    "menu": "Pokja 3 - Sandang",
+    "jenis": "Placeholder",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Placeholder form input (tidak boleh diubah)"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 63,
+    "menu": "Pokja 3 - Sandang",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "value=\"{{ $data->deskripsi }}\" />",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_bidangumum.blade.php",
+    "line": 293,
+    "menu": "Bidang Umum",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_bidangumum.blade.php",
+    "line": 330,
+    "menu": "Bidang Umum",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 255,
+    "menu": "Pokja 1 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 283,
+    "menu": "Pokja 1 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 321,
+    "menu": "Pokja 1 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 349,
+    "menu": "Pokja 1 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil1->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 387,
+    "menu": "Pokja 1 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 415,
+    "menu": "Pokja 1 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil1->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja2.blade.php",
+    "line": 255,
+    "menu": "Pokja 2 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja2.blade.php",
+    "line": 283,
+    "menu": "Pokja 2 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja2.blade.php",
+    "line": 321,
+    "menu": "Pokja 2 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja2.blade.php",
+    "line": 349,
+    "menu": "Pokja 2 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil1->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 255,
+    "menu": "Pokja 3 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 283,
+    "menu": "Pokja 3 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 321,
+    "menu": "Pokja 3 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 349,
+    "menu": "Pokja 3 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil1->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 387,
+    "menu": "Pokja 3 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 415,
+    "menu": "Pokja 3 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil2->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 453,
+    "menu": "Pokja 3 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 481,
+    "menu": "Pokja 3 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil3->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 255,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 283,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 321,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 349,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil1->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 387,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 415,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil2->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 453,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 481,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil3->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 520,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "<th width=\"30%\">Deskripsi</th>",
+    "teksBaru": "<th width=\"30%\">Nama Kegiatan</th>",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 551,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil4->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_bidangumum.blade.php",
+    "line": 295,
+    "menu": "Bidang Umum",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_bidangumum.blade.php",
+    "line": 332,
+    "menu": "Bidang Umum",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja1.blade.php",
+    "line": 305,
+    "menu": "Pokja 1 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja1.blade.php",
+    "line": 348,
+    "menu": "Pokja 1 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $item->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja2.blade.php",
+    "line": 301,
+    "menu": "Pokja 2 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja2.blade.php",
+    "line": 344,
+    "menu": "Pokja 2 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja3.blade.php",
+    "line": 300,
+    "menu": "Pokja 3 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja3.blade.php",
+    "line": 343,
+    "menu": "Pokja 3 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja4.blade.php",
+    "line": 297,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Header Tabel Cetak",
+    "teksSekarang": "Deskripsi",
+    "teksBaru": "Nama Kegiatan",
+    "cakupan": "Ya",
+    "alasan": "Header kolom cetak/PDF kegiatan"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja4.blade.php",
+    "line": 340,
+    "menu": "Pokja 4 (Semua Sub-bidang)",
+    "jenis": "Binding Nilai Data",
+    "teksSekarang": "{{ $tampil->deskripsi }}",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Variabel/nilai data kolom database ($item->deskripsi)"
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 30,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">Deskripsi :</label>",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 31,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "<textarea class=\"form-control\" name=\"deskripsi\" rows=\"4\" id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 32,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "placeholder=\"Masukkan deskripsi berita\" required",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 33,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 64,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "<th scope=\"col\">Deskripsi</th>",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 80,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "<td>{{ Str::limit($berita->deskripsi, 25) }}</td>",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 24,
+    "menu": "Pengumuman",
+    "jenis": "Luar Cakupan (Pengumuman)",
+    "teksSekarang": "<label for=\"deskripsiPengumuman\" class=\"form-label\">Deskripsi :</label>",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Pengumuman)"
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 25,
+    "menu": "Pengumuman",
+    "jenis": "Luar Cakupan (Pengumuman)",
+    "teksSekarang": "<textarea class=\"form-control\" name=\"deskripsiPengumuman\" rows=\"4\" id=\"deskripsiPengumuman\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Pengumuman)"
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 26,
+    "menu": "Pengumuman",
+    "jenis": "Luar Cakupan (Pengumuman)",
+    "teksSekarang": "placeholder=\"Masukkan deskripsi pengumuman\" required",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Pengumuman)"
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 27,
+    "menu": "Pengumuman",
+    "jenis": "Luar Cakupan (Pengumuman)",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Pengumuman)"
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 66,
+    "menu": "Pengumuman",
+    "jenis": "Luar Cakupan (Pengumuman)",
+    "teksSekarang": "<th scope=\"col\">Deskripsi</th>",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Pengumuman)"
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 80,
+    "menu": "Pengumuman",
+    "jenis": "Luar Cakupan (Pengumuman)",
+    "teksSekarang": "<td>{{ Str::limit($peng->deskripsiPengumuman, 25) }}</td>",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Pengumuman)"
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 122,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "<label for=\"deskripsi\" class=\"form-label\">Deskripsi</label>",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 123,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "<textarea class=\"form-control\" name=\"deskripsi\" rows=\"6\" id=\"deskripsi\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 124,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "placeholder=\"Masukkan Deskripsi Berita\" required",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 125,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 126,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "oninput=\"this.setCustomValidity('')\">{{ $data->deskripsi }}</textarea>",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 128,
+    "menu": "Berita",
+    "jenis": "Luar Cakupan (Berita)",
+    "teksSekarang": "Harap lengkapi deskripsi",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Berita)"
+  },
+  {
+    "file": "resources/views/backend/tampil_pengumuman.blade.php",
+    "line": 27,
+    "menu": "Pengumuman",
+    "jenis": "Luar Cakupan (Pengumuman)",
+    "teksSekarang": "<label for=\"deskripsiPengumuman\" class=\"form-label\">Deskripsi :</label>",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Pengumuman)"
+  },
+  {
+    "file": "resources/views/backend/tampil_pengumuman.blade.php",
+    "line": 28,
+    "menu": "Pengumuman",
+    "jenis": "Luar Cakupan (Pengumuman)",
+    "teksSekarang": "<textarea class=\"form-control\" name=\"deskripsiPengumuman\" rows=\"4\" id=\"deskripsiPengumuman\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Pengumuman)"
+  },
+  {
+    "file": "resources/views/backend/tampil_pengumuman.blade.php",
+    "line": 29,
+    "menu": "Pengumuman",
+    "jenis": "Luar Cakupan (Pengumuman)",
+    "teksSekarang": "placeholder=\"Masukkan deskripsi pengumuman\" required",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Pengumuman)"
+  },
+  {
+    "file": "resources/views/backend/tampil_pengumuman.blade.php",
+    "line": 30,
+    "menu": "Pengumuman",
+    "jenis": "Luar Cakupan (Pengumuman)",
+    "teksSekarang": "oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\"",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Pengumuman)"
+  },
+  {
+    "file": "resources/views/backend/tampil_pengumuman.blade.php",
+    "line": 31,
+    "menu": "Pengumuman",
+    "jenis": "Luar Cakupan (Pengumuman)",
+    "teksSekarang": "oninput=\"this.setCustomValidity('')\" style=\"height: auto !important;\">{{ $pengu->deskripsiPengumuman }}</textarea>",
+    "teksBaru": "-",
+    "cakupan": "Tidak",
+    "alasan": "Bukan halaman Kegiatan (modul Pengumuman)"
+  }
+]

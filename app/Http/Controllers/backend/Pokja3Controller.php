@@ -24,6 +24,8 @@ class Pokja3Controller extends Controller
         $modelKedua = 0;   // Program Sandang
         $modelKetiga = 0;  // Perumahan
         $modelKeempat = 0; // Kader Pokja 3
+        $modelKelima = 0;  // Kategori Industri Rumah Tangga
+        $modelKeenam = 0;  // Pemanfaatan Tanah Pekarangan / AKU HATINYA PKK
 
         // =====================================
         // 1. WEB KABUPATEN (ADMIN)
@@ -57,6 +59,7 @@ class Pokja3Controller extends Controller
                     });
                 })->count();
 
+
             $modelKetiga = DB::table('laporan_perumahan')
                 ->leftJoin('users_mobile', 'laporan_perumahan.id_user', '=', 'users_mobile.id')
                 ->where(function ($query) {
@@ -80,6 +83,36 @@ class Pokja3Controller extends Controller
                     ->orWhere(function ($q) {
                         $q->where('users_mobile.id_role', 2)
                             ->whereIn('laporan_kader_pokja3.status', ['Proses', 'proses', 'PROSES', 'Menunggu', 'menunggu', 'MENUNGGU', 'Disetujui2']);
+                    });
+                })->count();
+
+            $modelKelima = DB::table('laporan_industri_rt')
+                ->leftJoin('users_mobile', 'laporan_industri_rt.id_user', '=', 'users_mobile.id')
+                ->where(function ($query) {
+                    $query->where(function ($q) {
+                        $q->where(function ($r) {
+                            $r->where('users_mobile.id_role', 1)
+                              ->orWhereNull('users_mobile.id_role');
+                        })->whereIn('laporan_industri_rt.status', ['Disetujui1', 'disetujui1', 'DISETUJUI1', 'Disetujui2', 'disetujui2', 'DISETUJUI2']);
+                    })
+                    ->orWhere(function ($q) {
+                        $q->where('users_mobile.id_role', 2)
+                            ->whereIn('laporan_industri_rt.status', ['Proses', 'proses', 'PROSES', 'Menunggu', 'menunggu', 'MENUNGGU', 'Disetujui2', 'disetujui2', 'DISETUJUI2']);
+                    });
+                })->count();
+
+            $modelKeenam = DB::table('laporan_tanah_pekarangan')
+                ->leftJoin('users_mobile', 'laporan_tanah_pekarangan.id_user', '=', 'users_mobile.id')
+                ->where(function ($query) {
+                    $query->where(function ($q) {
+                        $q->where(function ($r) {
+                            $r->where('users_mobile.id_role', 1)
+                              ->orWhereNull('users_mobile.id_role');
+                        })->whereIn('laporan_tanah_pekarangan.status', ['Disetujui1', 'disetujui1', 'DISETUJUI1', 'Disetujui2', 'disetujui2', 'DISETUJUI2']);
+                    })
+                    ->orWhere(function ($q) {
+                        $q->where('users_mobile.id_role', 2)
+                            ->whereIn('laporan_tanah_pekarangan.status', ['Proses', 'proses', 'PROSES', 'Menunggu', 'menunggu', 'MENUNGGU', 'Disetujui2', 'disetujui2', 'DISETUJUI2']);
                     });
                 })->count();
         }
@@ -117,6 +150,7 @@ class Pokja3Controller extends Controller
                     })
                     ->whereIn('laporan_sandang.status', $statusKecamatan)
                     ->count();
+
 
                 $modelKetiga = DB::table('laporan_perumahan')
                     ->leftJoin('users_mobile', 'laporan_perumahan.id_user', '=', 'users_mobile.id')
@@ -168,7 +202,33 @@ class Pokja3Controller extends Controller
             }
         }
 
-        return view('backend.pokja3', compact('modelPertama', 'modelKedua', 'modelKetiga', 'modelKeempat'));
+        if (Auth::guard('pengguna')->check()) {
+            $user = Auth::guard('pengguna')->user();
+            if ($user->id_role == 2) {
+                $statusKec = ['Menunggu', 'menunggu', 'MENUNGGU', 'Proses', 'proses', 'PROSES', 'Disetujui1', 'disetujui1', 'DISETUJUI1'];
+                $modelKelima = DB::table('laporan_industri_rt')
+                    ->leftJoin('users_mobile', 'laporan_industri_rt.id_user', '=', 'users_mobile.id')
+                    ->whereRaw('COALESCE(laporan_industri_rt.kecamatan_id, users_mobile.id_subdistrict) = ?', [$user->id_subdistrict])
+                    ->where(function ($r) {
+                        $r->where('users_mobile.id_role', 1)->orWhereNull('users_mobile.id_role');
+                    })
+                    ->whereIn('laporan_industri_rt.status', $statusKec)
+                    ->count();
+                $modelKeenam = DB::table('laporan_tanah_pekarangan')
+                    ->leftJoin('users_mobile', 'laporan_tanah_pekarangan.id_user', '=', 'users_mobile.id')
+                    ->whereRaw('COALESCE(laporan_tanah_pekarangan.kecamatan_id, users_mobile.id_subdistrict) = ?', [$user->id_subdistrict])
+                    ->where(function ($r) {
+                        $r->where('users_mobile.id_role', 1)->orWhereNull('users_mobile.id_role');
+                    })
+                    ->whereIn('laporan_tanah_pekarangan.status', $statusKec)
+                    ->count();
+            } else {
+                $modelKelima = DB::table('laporan_industri_rt')->where('id_user', $user->id)->count();
+                $modelKeenam = DB::table('laporan_tanah_pekarangan')->where('id_user', $user->id)->count();
+            }
+        }
+
+        return view('backend.pokja3', compact('modelPertama', 'modelKedua', 'modelKetiga', 'modelKeempat', 'modelKelima', 'modelKeenam'));
     }
 
     /**
@@ -409,6 +469,64 @@ class Pokja3Controller extends Controller
             ];
         });
 
+        // Rekap gabungan 1 tabel resmi POKJA III per wilayah (Kecamatan untuk Kabupaten, Desa untuk Kecamatan)
+        $isKabupaten = Auth::guard('web')->check();
+        $getWilayah = fn($item) => $isKabupaten
+            ? ($item->nama_kec ?: 'Lainnya')
+            : ($item->nama_desa ?: 'Lainnya');
+
+        $wilayahKeys = collect()
+            ->merge($laporanpokja3->map($getWilayah))
+            ->merge($pangan->map($getWilayah))
+            ->merge($sandang->map($getWilayah))
+            ->merge($perumahan->map($getWilayah))
+            ->unique()
+            ->sort()
+            ->values();
+
+        $kaderByWilayah     = $laporanpokja3->groupBy($getWilayah);
+        $panganByWilayah    = $pangan->groupBy($getWilayah);
+        $sandangByWilayah   = $sandang->groupBy($getWilayah);
+        $perumahanByWilayah = $perumahan->groupBy($getWilayah);
+
+        $rekapPokja3 = $wilayahKeys->map(function ($wilayah) use ($kaderByWilayah, $panganByWilayah, $sandangByWilayah, $perumahanByWilayah) {
+            $kItems = $kaderByWilayah->get($wilayah, collect());
+            $pItems = $panganByWilayah->get($wilayah, collect());
+            $sItems = $sandangByWilayah->get($wilayah, collect());
+            $rItems = $perumahanByWilayah->get($wilayah, collect());
+
+            $catatanList = collect()
+                ->merge($kItems->pluck('catatan'))
+                ->merge($pItems->pluck('catatan'))
+                ->merge($sItems->pluck('catatan'))
+                ->merge($rItems->pluck('catatan'))
+                ->filter(fn($c) => !empty($c) && $c !== '-')
+                ->unique()
+                ->values();
+
+            return [
+                'nama_wilayah'        => $wilayah,
+                'kader_pangan'        => $kItems->sum('pangan'),
+                'kader_sandang'       => $kItems->sum('sandang'),
+                'kader_tata_laksana'  => $kItems->sum('tata_laksana_rumah'),
+                'beras'               => $pItems->sum('beras'),
+                'non_beras'           => $pItems->sum('non_beras'),
+                'peternakan'          => $pItems->sum('peternakan'),
+                'perikanan'           => $pItems->sum('perikanan'),
+                'warung_hidup'        => $pItems->sum('warung_hidup'),
+                'lumbung_hidup'       => $pItems->sum('lumbung_hidup'),
+                'toga'                => $pItems->sum('toga'),
+                'tanaman_keras'       => $pItems->sum('tanaman_keras'),
+                'tanaman_lainnya'     => $pItems->sum('tanaman_lainnya'),
+                'industri_pangan'     => $sItems->sum(fn($i) => $i->industri_pangan ?? $i->pangan ?? 0),
+                'industri_sandang'    => $sItems->sum(fn($i) => $i->industri_sandang ?? $i->sandang ?? 0),
+                'industri_jasa'       => $sItems->sum('jasa'),
+                'rumah_layak'         => $rItems->sum('layak_huni'),
+                'rumah_tidak_layak'   => $rItems->sum('tidak_layak'),
+                'keterangan'          => $catatanList->isNotEmpty() ? $catatanList->implode('; ') : '-',
+            ];
+        });
+
         $wakil = DB::table('ttds')
             ->where('pokja', 'Kelompok Kerja III')
             ->where(function ($q) {
@@ -432,6 +550,7 @@ class Pokja3Controller extends Controller
             'laporanpokja3',
             'rekapPanganKecamatan',
             'rekapSandangKecamatan',
+            'rekapPokja3',
             'wakil',
             'ketua',
             'tanggal',

@@ -115,6 +115,10 @@
         $laporanpokja3 = $laporanpokja3 ?? [];
         @endphp
 
+        @if($bidang == 'semua')
+            @include('backend.partials.tabel_rekap_pokja3')
+        @else
+
         {{-- [PERUBAHAN 2026-10-09] Kode lama tabel pangan dinonaktifkan --}}
         @if($bidang == 'semua' || $bidang == 'pangan')
         <h3>Laporan Program Pangan</h3>
@@ -465,6 +469,8 @@
                 </tr>
             </tfoot>
         </table>
+        @endif
+
         @endif
 
         @php

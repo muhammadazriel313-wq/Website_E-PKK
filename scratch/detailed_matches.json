@@ -1,0 +1,1364 @@
+[
+  {
+    "file": "resources/views/backend/galeribidangumum.blade.php",
+    "line": 253,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galeribidangumum.blade.php",
+    "line": 297,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galeribidangumum.blade.php",
+    "line": 304,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galerigotongroyong.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galerigotongroyong.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galerigotongroyong.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galerigotongroyong.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galeriinovasi.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galeriinovasi.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galeriinovasi.blade.php",
+    "line": 227,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galeriinovasi.blade.php",
+    "line": 234,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galerikelestarian.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galerikelestarian.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galerikelestarian.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galerikelestarian.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galerikesehatan.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galerikesehatan.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galerikesehatan.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galerikesehatan.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja1.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja1.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja1.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja1.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja3.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja3.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja3.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja3.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja4.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja4.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja4.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galerilaporanpokja4.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galeripangan.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galeripangan.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galeripangan.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galeripangan.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galeripendidikan.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galeripendidikan.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galeripendidikan.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galeripendidikan.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galeripengembangan.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galeripengembangan.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galeripengembangan.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galeripengembangan.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galeripenghayatan.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galeripenghayatan.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galeripenghayatan.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galeripenghayatan.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galeriperencanaan.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galeriperencanaan.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galeriperencanaan.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galeriperencanaan.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galeriperumahan.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galeriperumahan.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galeriperumahan.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galeriperumahan.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/galerisandang.blade.php",
+    "line": 25,
+    "raw": "    /* DESKRIPSI */\r",
+    "trimmed": "/* DESKRIPSI */"
+  },
+  {
+    "file": "resources/views/backend/galerisandang.blade.php",
+    "line": 179,
+    "raw": "                            Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/galerisandang.blade.php",
+    "line": 223,
+    "raw": "                                alt=\"{{ $tampil->deskripsi }}\"\r",
+    "trimmed": "alt=\"{{ $tampil->deskripsi }}\""
+  },
+  {
+    "file": "resources/views/backend/galerisandang.blade.php",
+    "line": 230,
+    "raw": "                            {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 52,
+    "raw": "                {{-- DESKRIPSI --}}\r",
+    "trimmed": "{{-- DESKRIPSI --}}"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 55,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 56,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 60,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 61,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 65,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 67,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeribidangumum.blade.php",
+    "line": 68,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerigotongroyong.blade.php",
+    "line": 26,
+    "raw": "                        <label for=\"deskripsi\" class=\"form-label\">Deskripsi :</label>\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">Deskripsi :</label>"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerigotongroyong.blade.php",
+    "line": 27,
+    "raw": "                        <input type=\"text\" name=\"deskripsi\" id=\"deskripsi\" class=\"form-control\" required readonly\r",
+    "trimmed": "<input type=\"text\" name=\"deskripsi\" id=\"deskripsi\" class=\"form-control\" required readonly"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerigotongroyong.blade.php",
+    "line": 28,
+    "raw": "                            oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerigotongroyong.blade.php",
+    "line": 29,
+    "raw": "                            oninput=\"this.setCustomValidity('')\" placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "oninput=\"this.setCustomValidity('')\" placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerigotongroyong.blade.php",
+    "line": 30,
+    "raw": "                            value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 50,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 51,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 55,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 56,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 60,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 62,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 63,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 82,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriinovasi.blade.php",
+    "line": 87,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 50,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 51,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 55,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 56,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 60,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 62,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikelestarian.blade.php",
+    "line": 63,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 50,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 51,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 55,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 56,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 60,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 62,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerikesehatan.blade.php",
+    "line": 63,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 37,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">Deskripsi :</label>\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">Deskripsi :</label>"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 40,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 41,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 45,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 47,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja1.blade.php",
+    "line": 48,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 50,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 51,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 55,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 56,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 60,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 62,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja3.blade.php",
+    "line": 63,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 50,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 51,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 55,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 56,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 60,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 62,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerilaporanpokja4.blade.php",
+    "line": 63,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 50,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 51,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 55,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 56,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 60,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 62,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripangan.blade.php",
+    "line": 63,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 50,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 51,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 55,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 56,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 60,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 62,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripendidikan.blade.php",
+    "line": 63,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 50,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 51,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 55,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 56,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 60,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 62,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripengembangan.blade.php",
+    "line": 63,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 53,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 54,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 58,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 59,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 63,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 65,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeripenghayatan.blade.php",
+    "line": 66,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 50,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 51,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 55,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 56,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 60,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 62,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperencanaan.blade.php",
+    "line": 63,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 50,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 51,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 55,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 56,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 60,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 62,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galeriperumahan.blade.php",
+    "line": 63,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 50,
+    "raw": "                    <label for=\"deskripsi\" class=\"form-label\">\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 51,
+    "raw": "                        Deskripsi :\r",
+    "trimmed": "Deskripsi :"
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 55,
+    "raw": "                        name=\"deskripsi\"\r",
+    "trimmed": "name=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 56,
+    "raw": "                        id=\"deskripsi\"\r",
+    "trimmed": "id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 60,
+    "raw": "                        oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi Deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 62,
+    "raw": "                        placeholder=\"Masukkan Deskripsi\"\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_galerisandang.blade.php",
+    "line": 63,
+    "raw": "                        value=\"{{ $data->deskripsi }}\" />\r",
+    "trimmed": "value=\"{{ $data->deskripsi }}\" />"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_bidangumum.blade.php",
+    "line": 293,
+    "raw": "                        Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_bidangumum.blade.php",
+    "line": 330,
+    "raw": "                        {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 255,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 283,
+    "raw": "                        {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 321,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 349,
+    "raw": "                        {{ $tampil1->deskripsi }}\r",
+    "trimmed": "{{ $tampil1->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 387,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja1.blade.php",
+    "line": 415,
+    "raw": "                        {{ $tampil1->deskripsi }}\r",
+    "trimmed": "{{ $tampil1->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja2.blade.php",
+    "line": 255,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja2.blade.php",
+    "line": 283,
+    "raw": "                        {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja2.blade.php",
+    "line": 321,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja2.blade.php",
+    "line": 349,
+    "raw": "                        {{ $tampil1->deskripsi }}\r",
+    "trimmed": "{{ $tampil1->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 255,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 283,
+    "raw": "                        {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 321,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 349,
+    "raw": "                        {{ $tampil1->deskripsi }}\r",
+    "trimmed": "{{ $tampil1->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 387,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 415,
+    "raw": "                        {{ $tampil2->deskripsi }}\r",
+    "trimmed": "{{ $tampil2->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 453,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja3.blade.php",
+    "line": 481,
+    "raw": "                        {{ $tampil3->deskripsi }}\r",
+    "trimmed": "{{ $tampil3->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 255,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 283,
+    "raw": "                        {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 321,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 349,
+    "raw": "                        {{ $tampil1->deskripsi }}\r",
+    "trimmed": "{{ $tampil1->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 387,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 415,
+    "raw": "                        {{ $tampil2->deskripsi }}\r",
+    "trimmed": "{{ $tampil2->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 453,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 481,
+    "raw": "                        {{ $tampil3->deskripsi }}\r",
+    "trimmed": "{{ $tampil3->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 520,
+    "raw": "                    <th width=\"30%\">Deskripsi</th>\r",
+    "trimmed": "<th width=\"30%\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_bulan_pokja4.blade.php",
+    "line": 551,
+    "raw": "                        {{ $tampil4->deskripsi }}\r",
+    "trimmed": "{{ $tampil4->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_bidangumum.blade.php",
+    "line": 295,
+    "raw": "                        Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_bidangumum.blade.php",
+    "line": 332,
+    "raw": "                        {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja1.blade.php",
+    "line": 305,
+    "raw": "                        Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja1.blade.php",
+    "line": 348,
+    "raw": "                        {{ $item->deskripsi }}\r",
+    "trimmed": "{{ $item->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja2.blade.php",
+    "line": 301,
+    "raw": "                        Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja2.blade.php",
+    "line": 344,
+    "raw": "                        {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja3.blade.php",
+    "line": 300,
+    "raw": "                        Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja3.blade.php",
+    "line": 343,
+    "raw": "                        {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja4.blade.php",
+    "line": 297,
+    "raw": "                        Deskripsi\r",
+    "trimmed": "Deskripsi"
+  },
+  {
+    "file": "resources/views/backend/cetak_galeri_tahun_pokja4.blade.php",
+    "line": 340,
+    "raw": "                        {{ $tampil->deskripsi }}\r",
+    "trimmed": "{{ $tampil->deskripsi }}"
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 30,
+    "raw": "                <label for=\"deskripsi\" class=\"form-label\">Deskripsi :</label>\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">Deskripsi :</label>"
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 31,
+    "raw": "                <textarea class=\"form-control\" name=\"deskripsi\" rows=\"4\" id=\"deskripsi\"\r",
+    "trimmed": "<textarea class=\"form-control\" name=\"deskripsi\" rows=\"4\" id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 32,
+    "raw": "                  placeholder=\"Masukkan deskripsi berita\" required\r",
+    "trimmed": "placeholder=\"Masukkan deskripsi berita\" required"
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 33,
+    "raw": "                  oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 64,
+    "raw": "                  <th scope=\"col\">Deskripsi</th>\r",
+    "trimmed": "<th scope=\"col\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/input_berita.blade.php",
+    "line": 80,
+    "raw": "                    <td>{{ Str::limit($berita->deskripsi, 25) }}</td>\r",
+    "trimmed": "<td>{{ Str::limit($berita->deskripsi, 25) }}</td>"
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 24,
+    "raw": "                <label for=\"deskripsiPengumuman\" class=\"form-label\">Deskripsi :</label>\r",
+    "trimmed": "<label for=\"deskripsiPengumuman\" class=\"form-label\">Deskripsi :</label>"
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 25,
+    "raw": "                <textarea class=\"form-control\" name=\"deskripsiPengumuman\" rows=\"4\" id=\"deskripsiPengumuman\"\r",
+    "trimmed": "<textarea class=\"form-control\" name=\"deskripsiPengumuman\" rows=\"4\" id=\"deskripsiPengumuman\""
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 26,
+    "raw": "                  placeholder=\"Masukkan deskripsi pengumuman\" required\r",
+    "trimmed": "placeholder=\"Masukkan deskripsi pengumuman\" required"
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 27,
+    "raw": "                  oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 66,
+    "raw": "                  <th scope=\"col\">Deskripsi</th>\r",
+    "trimmed": "<th scope=\"col\">Deskripsi</th>"
+  },
+  {
+    "file": "resources/views/backend/input_pengumuman.blade.php",
+    "line": 80,
+    "raw": "                    <td>{{ Str::limit($peng->deskripsiPengumuman, 25) }}</td>\r",
+    "trimmed": "<td>{{ Str::limit($peng->deskripsiPengumuman, 25) }}</td>"
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 122,
+    "raw": "                  <label for=\"deskripsi\" class=\"form-label\">Deskripsi</label>\r",
+    "trimmed": "<label for=\"deskripsi\" class=\"form-label\">Deskripsi</label>"
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 123,
+    "raw": "                  <textarea class=\"form-control\" name=\"deskripsi\" rows=\"6\" id=\"deskripsi\"\r",
+    "trimmed": "<textarea class=\"form-control\" name=\"deskripsi\" rows=\"6\" id=\"deskripsi\""
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 124,
+    "raw": "                    placeholder=\"Masukkan Deskripsi Berita\" required\r",
+    "trimmed": "placeholder=\"Masukkan Deskripsi Berita\" required"
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 125,
+    "raw": "                    oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 126,
+    "raw": "                    oninput=\"this.setCustomValidity('')\">{{ $data->deskripsi }}</textarea>\r",
+    "trimmed": "oninput=\"this.setCustomValidity('')\">{{ $data->deskripsi }}</textarea>"
+  },
+  {
+    "file": "resources/views/backend/tampil_berita.blade.php",
+    "line": 128,
+    "raw": "                    Harap lengkapi deskripsi\r",
+    "trimmed": "Harap lengkapi deskripsi"
+  },
+  {
+    "file": "resources/views/backend/tampil_pengumuman.blade.php",
+    "line": 27,
+    "raw": "                <label for=\"deskripsiPengumuman\" class=\"form-label\">Deskripsi :</label>\r",
+    "trimmed": "<label for=\"deskripsiPengumuman\" class=\"form-label\">Deskripsi :</label>"
+  },
+  {
+    "file": "resources/views/backend/tampil_pengumuman.blade.php",
+    "line": 28,
+    "raw": "                <textarea class=\"form-control\" name=\"deskripsiPengumuman\" rows=\"4\" id=\"deskripsiPengumuman\"\r",
+    "trimmed": "<textarea class=\"form-control\" name=\"deskripsiPengumuman\" rows=\"4\" id=\"deskripsiPengumuman\""
+  },
+  {
+    "file": "resources/views/backend/tampil_pengumuman.blade.php",
+    "line": 29,
+    "raw": "                  placeholder=\"Masukkan deskripsi pengumuman\" required\r",
+    "trimmed": "placeholder=\"Masukkan deskripsi pengumuman\" required"
+  },
+  {
+    "file": "resources/views/backend/tampil_pengumuman.blade.php",
+    "line": 30,
+    "raw": "                  oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\"\r",
+    "trimmed": "oninvalid=\"this.setCustomValidity('Harap lengkapi deskripsi')\""
+  },
+  {
+    "file": "resources/views/backend/tampil_pengumuman.blade.php",
+    "line": 31,
+    "raw": "                  oninput=\"this.setCustomValidity('')\" style=\"height: auto !important;\">{{ $pengu->deskripsiPengumuman }}</textarea>\r",
+    "trimmed": "oninput=\"this.setCustomValidity('')\" style=\"height: auto !important;\">{{ $pengu->deskripsiPengumuman }}</textarea>"
+  }
+]

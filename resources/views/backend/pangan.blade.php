@@ -151,7 +151,6 @@
                   <th scope="col" rowspan="3" class="text-center align-middle">Desa</th>
                 @endif
                 
-                <th scope="col" rowspan="3" class="text-center align-middle header-group-title" style="background-color: #fef9c3;">JML KADER PANGAN</th>
                 <th scope="col" colspan="9" class="text-center header-group-title" style="background-color: #eef2ff;">PANGAN</th>
                 
                 <th scope="col" rowspan="3" class="text-center align-middle">Status</th>
@@ -189,7 +188,6 @@
                     <td class="text-center">{{ $row->nama_desa }}</td>
                   @endif
                   
-                  <td class="text-center fw-semibold text-primary">{{ $row->kader_pangan ?? 0 }}</td>
                   <td class="text-center">{{ $row->beras ?? 0 }}</td>
                   <td class="text-center">{{ $row->non_beras ?? 0 }}</td>
                   <td class="text-center">{{ $row->peternakan ?? 0 }}</td>
@@ -227,7 +225,7 @@
                 </tr>
               @empty
                 <tr>
-                  <td colspan="16" class="text-center py-5">
+                  <td colspan="15" class="text-center py-5">
                     <div class="alert alert-danger mb-0">
                       <i class="bi bi-exclamation-triangle-fill me-2"></i> Tidak ada data laporan program pangan yang menunggu persetujuan.
                     </div>

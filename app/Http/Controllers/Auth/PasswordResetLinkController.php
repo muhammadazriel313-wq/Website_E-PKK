@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -13,7 +14,12 @@ class PasswordResetLinkController extends Controller
 
     public function create(): View
     {
-        return view('auth.forgot-password');
+        $adminContact = User::getPrimaryAdminContact();
+        $adminWaNumber = $adminContact['phone_number'];
+        $adminWaDisplay = $adminContact['display_number'];
+        $adminWaUrl = User::getAdminWhatsAppUrl();
+
+        return view('auth.forgot-password', compact('adminWaNumber', 'adminWaDisplay', 'adminWaUrl'));
     }
 
     public function store(Request $request): RedirectResponse

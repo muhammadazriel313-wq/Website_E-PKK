@@ -124,8 +124,14 @@
 
     <section class="section">
 
-        <h1 class="page-heading">Kegiatan Perencanaan Sehat
-        </h1>
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <a href="{{ route('galeripokja4.index') }}"
+             class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
+             style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
+            <i class="bi bi-arrow-left"></i>
+          </a>
+          <h1 class="page-heading mb-0">Kegiatan Perencanaan Sehat</h1>
+        </div>
 
         @if ($message = Session::get('success'))
 
@@ -176,7 +182,7 @@
                         </th>
 
                         <th>
-                            Deskripsi
+                            Nama Kegiatan
                         </th>
                         <th>
                             Nama Peserta

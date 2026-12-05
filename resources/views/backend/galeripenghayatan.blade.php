@@ -22,19 +22,25 @@
         margin: auto;
     }
 
-    /* DESKRIPSI */
+    /* DESKRIPSI / NAMA KEGIATAN */
     .table-desc {
-        max-width: 220px;
-        word-break: break-word;
+        min-width: 230px;
+        max-width: 290px;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: break-word;
         font-weight: 500;
-        line-height: 1.5;
+        line-height: 1.6;
+        color: #1e293b;
     }
 
     /* LOKASI */
     .table-lokasi {
-        min-width: 240px;
-        max-width: 320px;
-        word-break: break-word;
+        min-width: 180px;
+        max-width: 240px;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: break-word;
         color: #475569;
         line-height: 1.5;
     }
@@ -118,14 +124,38 @@
         color: white !important;
         transform: translateY(-1px);
     }
+
+    /* Kolom Aksi tetap terlihat walau tabel lebih lebar dari layar */
+    .table-card {
+        overflow-x: auto !important;
+    }
+
+    .table-ttd th:last-child,
+    .table-ttd td:last-child {
+        position: sticky;
+        right: 0;
+        background: #fff;
+        box-shadow: -6px 0 10px -6px rgba(15, 23, 42, 0.18);
+        z-index: 1;
+    }
+
+    .table-ttd thead th:last-child {
+        background: #f7fafc;
+    }
 </style>
 
 <main id="main" class="main">
 
     <section class="section">
 
-        <h1 class="page-heading">Kegiatan Penghayatan Dan Pengamalan Pancasila
-        </h1>
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <a href="{{ route('galeripokja1.index') }}"
+             class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
+             style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
+            <i class="bi bi-arrow-left"></i>
+          </a>
+          <h1 class="page-heading mb-0">Kegiatan Penghayatan dan Pengamalan Pancasila - Gotong Royong</h1>
+        </div>
 
         @if ($message = Session::get('success'))
 
@@ -159,42 +189,43 @@
 
         @endif
 
-        <div class="table-card">
+        <div class="table-card" style="max-width: 100%; overflow: hidden;">
+            <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;">
 
-            <table class="table-ttd">
+            <table class="table-ttd" style="min-width: 1120px; width: 100%;">
 
                 <thead>
 
                     <tr>
 
-                        <th style="width: 60px;">
+                        <th style="width: 50px;">
                             No
                         </th>
 
-                        <th style="width: 150px;">
+                        <th style="width: 135px;">
                             Gambar
                         </th>
 
-                        <th>
-                            Deskripsi
+                        <th style="min-width: 230px;">
+                            Nama Kegiatan
                         </th>
-                        <th>
+                        <th style="min-width: 140px;">
                             Nama Peserta
                         </th>
 
-                        <th>
+                        <th style="min-width: 180px;">
                             Lokasi Kegiatan
                         </th>
 
-                        <th style="width: 180px;">
+                        <th style="width: 140px;">
                             Tanggal
                         </th>
 
-                        <th style="width: 120px;">
+                        <th style="width: 110px;">
                             Status
                         </th>
 
-                        <th style="width: 180px; text-align:center;">
+                        <th style="width: 130px; text-align:center;">
                             Aksi
                         </th>
 
@@ -375,6 +406,7 @@
                 </tbody>
 
             </table>
+            </div>
 
         </div>
 

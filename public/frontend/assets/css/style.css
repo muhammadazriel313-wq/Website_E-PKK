@@ -519,8 +519,8 @@ h6 {
 --------------------------------------------------------------*/
 #hero {
   width: 100%;
-  min-height: 90vh;
-  background: url("../img/epkk.jpeg") top left;
+  min-height: 100vh;
+  background: url("../img/epkk.jpeg") center center no-repeat;
   background-size: cover;
   position: relative;
 }

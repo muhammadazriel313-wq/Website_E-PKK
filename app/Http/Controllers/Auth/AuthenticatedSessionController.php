@@ -12,12 +12,16 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Pengguna;
+use App\Models\User;
 
 class AuthenticatedSessionController extends Controller
 {
     public function create(): View
     {
-        return view('auth.login');
+        $adminWaNumber = User::getAdminWhatsAppNumber();
+        $adminWaUrl = User::getAdminWhatsAppUrl();
+
+        return view('auth.login', compact('adminWaNumber', 'adminWaUrl'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -64,6 +68,27 @@ class AuthenticatedSessionController extends Controller
         throw \Illuminate\Validation\ValidationException::withMessages([
             'email' => 'Email / Nomor WhatsApp atau password salah.',
         ]);
+    }
+
+    /**
+     * Dipakai tombol "Masuk Admin" di navbar publik.
+     * Bila sesi masih aktif, sesi diakhiri lebih dulu supaya pengguna
+     * diarahkan ke form login, bukan langsung ke dashboard.
+     */
+    public function masukAdmin(Request $request): RedirectResponse
+    {
+        if (Auth::guard('web')->check()) {
+            Auth::guard('web')->logout();
+        }
+
+        if (Auth::guard('pengguna')->check()) {
+            Auth::guard('pengguna')->logout();
+        }
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
     }
 
     public function destroy(Request $request)

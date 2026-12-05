@@ -99,11 +99,11 @@
   
     /* ===== SIDEBAR & NAVBAR FIX ===== */
     body { background: #f6f9ff !important; }
-    .header { background: #fff !important; box-shadow: 0 2px 4px rgba(0,0,0,0.08) !important; height: 70px !important; padding: 0 20px !important; z-index: 998 !important; }
+    .header { background: #0baaff !important; box-shadow: 0 2px 4px rgba(0,0,0,0.08) !important; height: 70px !important; padding: 0 20px !important; z-index: 998 !important; }
     .header .logo { min-width: auto; padding: 0; margin-left: 15px; }
     .header .logo img { max-height: 50px; width: 50px; border-radius: 50%; margin-right: 15px; flex-shrink: 0; }
-    .header .logo span { font-size: 15px; font-weight: 700; line-height: 1.3; color: #1a1a1a; white-space: nowrap; display: inline-block; }
-    .toggle-sidebar-btn { color: #1a1a1a !important; font-size: 24px !important; cursor: pointer !important; padding: 10px 15px !important; }
+    .header .logo span { font-size: 15px; font-weight: 700; line-height: 1.3; color: #ffffff; white-space: nowrap; display: inline-block; }
+    .toggle-sidebar-btn { color: #ffffff !important; font-size: 24px !important; cursor: pointer !important; padding: 10px 15px !important; }
     .sidebar { width: 300px !important; top: 70px !important; background: #fff !important; border-right: 1px solid #e5e7eb !important; z-index: 997 !important; }
     .toggle-sidebar .sidebar { width: 80px !important; }
     .toggle-sidebar .sidebar .nav-link span { display: none !important; }
@@ -141,7 +141,7 @@
   <main id="main" class="main">
     <div class="pagetitle">
       <div class="d-flex align-items-center gap-3 mb-3">
-        <a href="{{ route('acclaporanpokja1.index') }}" onclick="if (window.history.length > 1) { window.history.back(); return false; }"
+        <a href="{{ route('acclaporanpokja1.index') }}"
           class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
           style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
           <i class="bi bi-arrow-left"></i>
@@ -166,20 +166,16 @@
                 <th scope="col" rowspan="2" class="text-center align-middle">No</th>
                 
                 @if (Auth::guard('web')->check())
-                  <th scope="col" rowspan="2" class="text-center align-middle">Kecamatan</th>
-                  <th scope="col" rowspan="2" class="text-center align-middle">Desa</th>
+                  <th scope="col" class="text-center align-middle">Kecamatan</th>
+                  <th scope="col" class="text-center align-middle">Desa</th>
                 @elseif (Auth::guard('pengguna')->check())
-                  <th scope="col" rowspan="2" class="text-center align-middle">Desa</th>
+                  <th scope="col" class="text-center align-middle">Desa</th>
                 @endif
                 
-                <th scope="col" colspan="2" class="text-center align-middle">JML KADER</th>
-                <th scope="col" rowspan="2" class="text-center align-middle">Status</th>
-                <th scope="col" rowspan="2" class="text-center align-middle">Tanggal</th>
-                <th scope="col" rowspan="2" class="text-center align-middle">Aksi</th>
-              </tr>
-              <tr>
-                <th scope="col" class="text-center align-middle">Umum</th>
-                <th scope="col" class="text-center align-middle">Khusus</th>
+                <th scope="col" class="text-center align-middle">Jumlah Kader</th>
+                <th scope="col" class="text-center align-middle">Status</th>
+                <th scope="col" class="text-center align-middle">Tanggal</th>
+                <th scope="col" class="text-center align-middle">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -195,8 +191,7 @@
                     <td class="text-center">{{ $got1->nama_desa }}</td>
                   @endif
                   
-                  <td class="text-center">{{ $got1->kader_umum ?? '0' }}</td>
-                  <td class="text-center">{{ $got1->kader_khusus ?? '0' }}</td>
+                  <td class="text-center">{{ $got1->jumlah_kader ?? ((($got1->kader_umum ?? null) !== null || ($got1->kader_khusus ?? null) !== null) ? ((int)($got1->kader_umum ?? 0) + (int)($got1->kader_khusus ?? 0)) : '0') }}</td>
                   
                   <td class="text-center">
                     @if(in_array(strtolower($got1->status), ['proses', 'revisi']))

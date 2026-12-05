@@ -145,8 +145,34 @@
         {{-- ========================================================= --}}
         {{-- 1. TABEL PENGHAYATAN DAN PENGAMALAN PANCASILA              --}}
         {{-- ========================================================= --}}
-        @if($bidang == 'semua' || $bidang == 'penghayatan')
-        <h3>Laporan Penghayatan Dan Pengamalan Pancasila</h3>
+        @php
+        $kaderPerDesa = [];
+        foreach ($laporanpokja1 as $kader) {
+            $kunciDesa = strtolower(trim(($kader->nama_kec ?? '') . '|' . ($kader->nama_desa ?? '')));
+            if (!isset($kaderPerDesa[$kunciDesa])) {
+                $kaderPerDesa[$kunciDesa] = $kader;
+            }
+        }
+        $desaAdaPenghayatan = [];
+        foreach ($penghayatan as $ph) {
+            $desaAdaPenghayatan[strtolower(trim(($ph->nama_kec ?? '') . '|' . ($ph->nama_desa ?? '')))] = true;
+        }
+        $kaderTanpaPenghayatan = [];
+        $desaSudahTampil = [];
+        foreach ($laporanpokja1 as $kader) {
+            $kunciDesa = strtolower(trim(($kader->nama_kec ?? '') . '|' . ($kader->nama_desa ?? '')));
+            if (!isset($desaAdaPenghayatan[$kunciDesa]) && !isset($desaSudahTampil[$kunciDesa])) {
+                $desaSudahTampil[$kunciDesa] = true;
+                $kaderTanpaPenghayatan[] = $kader;
+            }
+        }
+        $totalJumlahKader = 0;
+        foreach ($kaderPerDesa as $kader) {
+            $jml = $kader->jumlah_kader ?? ((($kader->kader_umum ?? null) !== null || ($kader->kader_khusus ?? null) !== null) ? ((int) ($kader->kader_umum ?? 0) + (int) ($kader->kader_khusus ?? 0)) : 0);
+            $totalJumlahKader += (int) $jml;
+        }
+        @endphp
+        <h3>Laporan Penghayatan dan Pengamalan Pancasila - Gotong Royong</h3>
         <table align="center" class="table-penghayatan" style="font-size: 8.5px; width: 100%; border-collapse: collapse; margin-bottom: 25px;">
             <thead>
                 {{-- [PERUBAHAN 2026-10-09] Header diselaraskan dengan decpenghayatan (3 baris hierarki) --}}
@@ -158,6 +184,7 @@
                     @elseif (Auth::guard('pengguna')->check())
                     <th scope="col" rowspan="3" align="center" style="vertical-align: middle;">Desa</th>
                     @endif
+                    <th scope="col" rowspan="3" align="center" style="vertical-align: middle;">Jumlah Kader</th>
                     <th scope="col" colspan="24" align="center">PENGHAYATAN DAN PENGAMALAN PANCASILA - GOTONG ROYONG</th>
                 </tr>
                 <tr style="background: #e0f2fe;">
@@ -197,7 +224,11 @@
             </thead>
             <tbody>
                 @php $no_ph = 1; @endphp
-                @forelse($penghayatan as $item)
+                @foreach($penghayatan as $item)
+                @php
+                $kunciBaris = strtolower(trim(($item->nama_kec ?? '') . '|' . ($item->nama_desa ?? '')));
+                $kaderBaris = $kaderPerDesa[$kunciBaris] ?? null;
+                @endphp
                 <tr>
                     <td align="center">{{ $no_ph++ }}</td>
                     @if (Auth::guard('web')->check())
@@ -206,6 +237,7 @@
                     @elseif (Auth::guard('pengguna')->check())
                     <td align="center">{{ $item->nama_desa ?? '-' }}</td>
                     @endif
+                    <td align="center">{{ $kaderBaris ? ($kaderBaris->jumlah_kader ?? ((($kaderBaris->kader_umum ?? null) !== null || ($kaderBaris->kader_khusus ?? null) !== null) ? ((int)($kaderBaris->kader_umum ?? 0) + (int)($kaderBaris->kader_khusus ?? 0)) : '-')) : '-' }}</td>
                     <td align="center">{{ $item->kisah_kegiatan ?? '-' }}</td>
                     <td align="center">{{ $item->kisah_vol ?? '-' }}</td>
                     <td align="center">{{ $item->kisah_metode ?? '-' }}</td>
@@ -236,144 +268,34 @@
                     <td align="center">{{ $item->pkbn_metode ?? '-' }}</td>
                     <td align="center">{{ $item->pkbn_sasaran ?? '-' }}</td>
                 </tr>
-                @empty
+                @endforeach
+                @foreach($kaderTanpaPenghayatan as $item)
                 <tr>
-                    <td colspan="{{ Auth::guard('web')->check() ? 27 : 26 }}" align="center"><i>Tidak ada data laporan untuk dicetak</i></td>
-                </tr>
-                @endforelse
-            </tbody>
-        </table>
-        @endif
-
-        {{-- ========================================================= --}}
-        {{-- 2. TABEL GOTONG ROYONG (DITAMBAHKAN KARENA SEBELUMNYA HILANG) --}}
-        {{-- ========================================================= --}}
-        @if($bidang == 'semua' || $bidang == 'gotongroyong')
-        {{-- [PERUBAHAN 2026-10-09] Menambahkan tabel Gotong Royong sesuai decgotongroyong --}}
-        <h3>Laporan Gotong Royong</h3>
-        <table align="center" style="font-size: 11px; width: 100%; border-collapse: collapse; margin-bottom: 25px;">
-            <thead>
-                <tr style="background: #e0f2fe;">
-                    <th scope="col" align="center" style="vertical-align: middle;">No</th>
-                    @if (Auth::guard('web')->check())
-                    <th scope="col" align="center" style="vertical-align: middle;">Kecamatan</th>
-                    <th scope="col" align="center" style="vertical-align: middle;">Desa</th>
-                    @elseif (Auth::guard('pengguna')->check())
-                    <th scope="col" align="center" style="vertical-align: middle;">Desa</th>
-                    @endif
-                    <th scope="col" align="center" style="vertical-align: middle;">Kerja Bakti</th>
-                    <th scope="col" align="center" style="vertical-align: middle;">Rukun Kematian</th>
-                    <th scope="col" align="center" style="vertical-align: middle;">Keagamaan</th>
-                    <th scope="col" align="center" style="vertical-align: middle;">Jimpitan</th>
-                    <th scope="col" align="center" style="vertical-align: middle;">Arisan</th>
-                </tr>
-            </thead>
-            <tbody>
-                @php
-                $no_gr = 1;
-                $t_kerja_bakti = 0;
-                $t_rukun_kematian = 0;
-                $t_keagamaan = 0;
-                $t_jimpitan = 0;
-                $t_arisan = 0;
-                @endphp
-                @forelse($gotongroyong as $item)
-                @php
-                $t_kerja_bakti += $item->kerja_bakti ?? 0;
-                $t_rukun_kematian += $item->rukun_kematian ?? 0;
-                $t_keagamaan += $item->keagamaan ?? 0;
-                $t_jimpitan += $item->jimpitan ?? 0;
-                $t_arisan += $item->arisan ?? 0;
-                @endphp
-                <tr>
-                    <td align="center">{{ $no_gr++ }}</td>
+                    <td align="center">{{ $no_ph++ }}</td>
                     @if (Auth::guard('web')->check())
                     <td align="center">{{ $item->nama_kec ?? '-' }}</td>
                     <td align="center">{{ $item->nama_desa ?? '-' }}</td>
                     @elseif (Auth::guard('pengguna')->check())
                     <td align="center">{{ $item->nama_desa ?? '-' }}</td>
                     @endif
-                    <td align="center">{{ $item->kerja_bakti ?? '0' }}</td>
-                    <td align="center">{{ $item->rukun_kematian ?? '0' }}</td>
-                    <td align="center">{{ $item->keagamaan ?? '0' }}</td>
-                    <td align="center">{{ $item->jimpitan ?? '0' }}</td>
-                    <td align="center">{{ $item->arisan ?? '0' }}</td>
+                    <td align="center">{{ $item->jumlah_kader ?? ((($item->kader_umum ?? null) !== null || ($item->kader_khusus ?? null) !== null) ? ((int)($item->kader_umum ?? 0) + (int)($item->kader_khusus ?? 0)) : '-') }}</td>
+                    <td align="center" colspan="24">-</td>
                 </tr>
-                @empty
+                @endforeach
+                @if($penghayatan->isEmpty() && empty($kaderTanpaPenghayatan))
                 <tr>
-                    <td colspan="{{ Auth::guard('web')->check() ? 8 : 7 }}" align="center"><i>Tidak ada data laporan gotong royong untuk dicetak</i></td>
+                    <td colspan="{{ Auth::guard('web')->check() ? 29 : 28 }}" align="center"><i>Tidak ada data laporan untuk dicetak</i></td>
                 </tr>
-                @endforelse
+                @endif
             </tbody>
             <tfoot>
                 <tr style="background-color: #f2f2f2; font-weight: bold;">
-                    <td colspan="{{ Auth::guard('web')->check() ? 3 : 2 }}" align="center">TOTAL</td>
-                    <td align="center">{{ $t_kerja_bakti }}</td>
-                    <td align="center">{{ $t_rukun_kematian }}</td>
-                    <td align="center">{{ $t_keagamaan }}</td>
-                    <td align="center">{{ $t_jimpitan }}</td>
-                    <td align="center">{{ $t_arisan }}</td>
+                    <td colspan="{{ Auth::guard('web')->check() ? 3 : 2 }}" align="center">TOTAL KADER</td>
+                    <td align="center">{{ $totalJumlahKader }}</td>
+                    <td colspan="24"></td>
                 </tr>
             </tfoot>
         </table>
-        @endif
-
-        {{-- ========================================================= --}}
-        {{-- 3. TABEL KADER POKJA 1                                     --}}
-        {{-- ========================================================= --}}
-        @if($bidang == 'semua' || $bidang == 'kader')
-        <h3>Laporan Kader Pokja 1</h3>
-        <table align="center" style="font-size: 11px; width: 100%; border-collapse: collapse; margin-bottom: 25px;">
-            <thead>
-                {{-- [PERUBAHAN 2026-10-09] Header diselaraskan dengan declaporanpokja1 (tambah kolom Desa) --}}
-                <tr style="background: #e0f2fe;">
-                    <th scope="col" rowspan="2" align="center" style="vertical-align: middle;">No</th>
-                    @if (Auth::guard('web')->check())
-                    <th scope="col" rowspan="2" align="center" style="vertical-align: middle;">Kecamatan</th>
-                    <th scope="col" rowspan="2" align="center" style="vertical-align: middle;">Desa</th>
-                    @elseif (Auth::guard('pengguna')->check())
-                    <th scope="col" rowspan="2" align="center" style="vertical-align: middle;">Desa</th>
-                    @endif
-                    <th scope="col" colspan="2" align="center">JML KADER</th>
-                </tr>
-                <tr style="background: #e0f2fe;">
-                    <th scope="col" align="center">Umum</th>
-                    <th scope="col" align="center">Khusus</th>
-                </tr>
-            </thead>
-            <tbody>
-                @php $no_pk = 1; $t_umum = 0; $t_khusus = 0; @endphp
-                @forelse($laporanpokja1 as $item)
-                @php
-                $t_umum += $item->kader_umum ?? 0;
-                $t_khusus += $item->kader_khusus ?? 0;
-                @endphp
-                <tr>
-                    <td align="center">{{ $no_pk++ }}</td>
-                    @if (Auth::guard('web')->check())
-                    <td align="center">{{ $item->nama_kec ?? '-' }}</td>
-                    <td align="center">{{ $item->nama_desa ?? '-' }}</td>
-                    @elseif (Auth::guard('pengguna')->check())
-                    <td align="center">{{ $item->nama_desa ?? '-' }}</td>
-                    @endif
-                    <td align="center">{{ $item->kader_umum ?? '-' }}</td>
-                    <td align="center">{{ $item->kader_khusus ?? '-' }}</td>
-                </tr>
-                @empty
-                <tr>
-                    <td colspan="{{ Auth::guard('web')->check() ? 5 : 4 }}" align="center"><i>Tidak ada data laporan untuk dicetak</i></td>
-                </tr>
-                @endforelse
-            </tbody>
-            <tfoot>
-                <tr style="background-color: #f2f2f2; font-weight: bold;">
-                    <td colspan="{{ Auth::guard('web')->check() ? 3 : 2 }}" align="center">TOTAL</td>
-                    <td align="center">{{ $t_umum }}</td>
-                    <td align="center">{{ $t_khusus }}</td>
-                </tr>
-            </tfoot>
-        </table>
-        @endif
 
         @php
 

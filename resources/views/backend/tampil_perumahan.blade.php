@@ -87,7 +87,7 @@
     }
 
     .header {
-      background: #fff !important;
+      background: #0baaff !important;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
       height: 70px !important;
       padding: 0 20px !important;
@@ -113,13 +113,13 @@
       font-weight: 700;
       font-family: "Poppins", sans-serif !important;
       line-height: 1.3;
-      color: #1a1a1a;
+      color: #ffffff;
       white-space: nowrap;
       display: inline-block;
     }
 
     .toggle-sidebar-btn {
-      color: #1a1a1a !important;
+      color: #ffffff !important;
       font-size: 24px !important;
       cursor: pointer !important;
       padding: 10px 15px !important;
@@ -246,7 +246,14 @@
 
           <div class="pagetitle">
 
-            <h1>Review Laporan Program Perumahan Dan Tata Laksana Rumah Tangga</h1>
+            <div class="d-flex align-items-center gap-3 mb-2">
+          <a href="{{ route('perumahan.index') }}"
+             class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
+             style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
+            <i class="bi bi-arrow-left"></i>
+          </a>
+          <h1>Review Laporan Program Perumahan Dan Tata Laksana Rumah Tangga</h1>
+        </div>
 
           </div><!-- End Page Title -->
 
@@ -412,6 +419,15 @@
       alertBox.classList.add('d-none');
 
       if (status === "Revisi") {
+        var catatanInput = document.querySelector('input[name="catatan"], textarea[name="catatan"]');
+        var catatanVal = catatanInput ? catatanInput.value.trim() : '';
+        if (!catatanVal) {
+          alertBox.classList.remove('d-none');
+          alertBox.innerText = 'Catatan wajib diisi jika status laporan adalah Revisi.';
+          if (catatanInput) catatanInput.focus();
+          return;
+        }
+        alertBox.classList.add('d-none');
         Swal.fire({
           title: 'Konfirmasi Revisi',
           text: 'Apakah Anda yakin ingin mengubah status menjadi Revisi? Catatan perlu diisi.',

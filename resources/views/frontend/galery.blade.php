@@ -36,10 +36,11 @@
 
         @forelse ($galerys as $tampil)
 
+        @php $tanggalGaleri = $tampil->tanggal ?? $tampil->created_at; @endphp
         <div class="gallery-card"
           data-image="{{ asset('storage/gallery/'.$tampil->gambar) }}"
           data-title="{{ $tampil->deskripsi }}"
-          data-date="{{ \Carbon\Carbon::parse($tampil->tanggal)->format('Y-m-d H:i:s') }}"
+          data-date="{{ $tanggalGaleri ? \Carbon\Carbon::parse($tanggalGaleri)->format('Y-m-d H:i:s') : '-' }}"
           onclick="openModal(
         this.dataset.image,
         this.dataset.title,

@@ -90,6 +90,7 @@ class GaleriBidangUmumController extends Controller
                 'deskripsi' => $request->deskripsi,
                 'tanggal'   => $request->tanggal,
                 'lokasi'    => $request->tempat_kegiatan,
+                'jabatan'   => $request->has('jabatan') ? $request->jabatan : $data->jabatan,
                 'nama_peserta' => $request->has('nama_peserta') ? (function() use ($request, $data) {
                     $val = $request->nama_peserta;
                     if (is_array($val)) return json_encode(array_values(array_filter(array_map('trim', $val))));
@@ -111,6 +112,7 @@ class GaleriBidangUmumController extends Controller
                 'deskripsi' => $request->deskripsi,
                 'tanggal'   => $request->tanggal,
                 'lokasi'    => $request->tempat_kegiatan,
+                'jabatan'   => $request->has('jabatan') ? $request->jabatan : $data->jabatan,
                 'nama_peserta' => $request->has('nama_peserta') ? (function() use ($request, $data) {
                     $val = $request->nama_peserta;
                     if (is_array($val)) return json_encode(array_values(array_filter(array_map('trim', $val))));
@@ -144,7 +146,6 @@ class GaleriBidangUmumController extends Controller
     }
 
     // Biarkan fungsi filter lama sebagai fallback (walaupun jarang dipakai)
-    // Biarkan fungsi filter lama sebagai fallback
     public function filter(Request $request)
     {
         // Gunakan filled() agar mengabaikan parameter 'search' yang kosong
@@ -188,7 +189,7 @@ class GaleriBidangUmumController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | FUNGSI CETAK GALERI BIDANG UMUM (SUPER CERDAS)
+    | FUNGSI CETAK GALERI BIDANG UMUM
     |--------------------------------------------------------------------------
     */
     public function cetak(Request $request)
@@ -245,26 +246,32 @@ class GaleriBidangUmumController extends Controller
 
             if ($user->id_role == 2) {
 
+                // PERBAIKAN: status upload2 ikut dicetak
+                // (sebelumnya hanya upload1, sehingga data upload2 kosong)
                 $query->where('users_mobile.id_subdistrict', $user->id_subdistrict)
                     ->where('galerys.id_role', 1)
                     ->whereIn(
                         'galerys.status',
-                        ['upload1', 'UPLOAD1']
+                        ['upload1', 'UPLOAD1', 'upload2', 'UPLOAD2']
                     );
             }
         }
 
         // =====================================================
         // FILTER BULAN / TAHUN
+        // PERBAIKAN: pakai tanggal kegiatan (cadangan created_at),
+        // sama seperti tabel di layar
         // =====================================================
+
+        $tanggalExpr = 'COALESCE(galerys.tanggal, galerys.created_at)';
 
         if ($tipeCetak == 'perbulan') {
 
-            $query->whereMonth('galerys.created_at', $bulan)
-                ->whereYear('galerys.created_at', $tahun);
+            $query->whereRaw("MONTH($tanggalExpr) = ?", [(int) $bulan])
+                ->whereRaw("YEAR($tanggalExpr) = ?", [(int) $tahun]);
         } else {
 
-            $query->whereYear('galerys.created_at', $tahun);
+            $query->whereRaw("YEAR($tanggalExpr) = ?", [(int) $tahun]);
         }
 
         // =====================================================
@@ -272,7 +279,7 @@ class GaleriBidangUmumController extends Controller
         // =====================================================
 
         $data = $query
-            ->orderBy('galerys.created_at', 'desc')
+            ->orderByRaw("$tanggalExpr desc")
             ->get();
 
         // =====================================================
@@ -317,25 +324,25 @@ class GaleriBidangUmumController extends Controller
         if ($tipeCetak == 'perbulan') {
 
             return view($viewName, [
-                'bidangumum'  => $data,
-                'wakil'       => $wakil,
-                'ketua'       => $ketua,
-                'tanggal'     => $tanggal,
-                'tanggal2'    => $tahun,
+                'bidangumum'    => $data,
+                'wakil'         => $wakil,
+                'ketua'         => $ketua,
+                'tanggal'       => $tanggal,
+                'tanggal2'      => $tahun,
                 'formattedDate' => $formattedDate,
             ]);
         }
 
         // =====================================================
         // CETAK TAHUNAN
+        // Filter tahun sudah ada di $query, jadi di sini cukup filter bulan
         // =====================================================
 
-        $getData = function ($month) use ($tahun, $query) {
+        $getData = function ($month) use ($query, $tanggalExpr) {
 
             return (clone $query)
-                ->whereMonth('galerys.created_at', $month)
-                ->whereYear('galerys.created_at', $tahun)
-                ->orderBy('galerys.created_at', 'desc')
+                ->whereRaw("MONTH($tanggalExpr) = ?", [$month])
+                ->orderByRaw("$tanggalExpr desc")
                 ->get();
         };
 
@@ -353,13 +360,14 @@ class GaleriBidangUmumController extends Controller
             'nov' => $getData(11),
             'des' => $getData(12),
 
-            'wakil'        => $wakil,
-            'ketua'        => $ketua,
-            'tanggal'      => $tanggal,
-            'tanggal2' => $tahun,
+            'wakil'         => $wakil,
+            'ketua'         => $ketua,
+            'tanggal'       => $tanggal,
+            'tanggal2'      => $tahun,
             'formattedDate' => $formattedDate,
         ]);
     }
+
     public function show($id)
     {
         return redirect()->route('galeribidangumum.index');

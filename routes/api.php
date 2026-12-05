@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\AnnouncementController;
+use App\Http\Controllers\Api\PeringkatController;
+use App\Http\Controllers\Api\Pokja1ExportApiController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProfileController;
@@ -16,10 +18,16 @@ use App\Http\Controllers\Api\RiwayatController;
 //  AUTH GROUP
 Route::prefix('auth')->group(function () {
 
-    //  LOGIN
+    // LOGIN
     Route::post('/login', [AuthController::class, 'login']);
 
-    //  REGISTER
+    // KONTAK ADMIN WHATSAPP
+    Route::get('/admin-contact', [AuthController::class, 'getAdminContact']);
+
+    // CEK BATASAN 1 AKUN PER WILAYAH SEBELUM OTP
+    Route::match(['get', 'post'], '/check-region', [AuthController::class, 'checkRegion']);
+
+    // REGISTER
     Route::post('/register', [AuthController::class, 'register']);
 
     //  GET ROLE
@@ -63,6 +71,7 @@ Route::get('/report', [RiwayatController::class, 'getReport']);
 Route::get('/report/detail', [RiwayatController::class, 'getDetailReport']);
 Route::post('/report/cancel', [RiwayatController::class, 'cancelReport']);
 Route::post('/report/update', [RiwayatController::class, 'updateLaporan']);
+Route::post('/report/resubmit', [RiwayatController::class, 'resubmitLaporan']);
 
 
 // LAPORAN
@@ -73,7 +82,6 @@ Route::post('/report/laporan-umum', [ReportController::class, 'storeLaporanUmum'
 // POKJA 1
 Route::get('/export/pokja1', [Pokja1ExportApiController::class, 'index']);
 Route::post('/report/kader-pokja1', [ReportController::class, 'insertKaderPokja1']);
-Route::post('/report/gotong-royong', [ReportController::class, 'insertGotongRoyong']);
 Route::post('/report/penghayatan', [ReportController::class, 'insertPenghayatan']);
 
 // POKJA 2

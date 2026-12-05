@@ -5,7 +5,14 @@
 <main id="main" class="main">
 
     <section class="section">
-        <h1 class="page-heading">Review Kegiatan</h1>
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <a href="{{ route('galerilaporanpokja1.index') }}"
+             class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center"
+             style="width: 40px; height: 40px; padding: 0; flex: 0 0 40px;" aria-label="Kembali" title="Kembali">
+            <i class="bi bi-arrow-left"></i>
+          </a>
+          <h1 class="page-heading mb-0">Review Kegiatan</h1>
+        </div>
 
         <div class="form-card">
             <form action="{{ route('galerilaporanpokja1.update', $data->id) }}" method="POST" enctype="multipart/form-data">
@@ -34,7 +41,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="deskripsi" class="form-label">Deskripsi :</label>
+                    <label for="deskripsi" class="form-label">Nama Kegiatan :</label>
 
                     <input type="text"
                         name="deskripsi"
@@ -42,9 +49,9 @@
                         class="form-control"
                         required
                         readonly
-                        oninvalid="this.setCustomValidity('Harap lengkapi Deskripsi')"
+                        oninvalid="this.setCustomValidity('Harap lengkapi Nama Kegiatan')"
                         oninput="this.setCustomValidity('')"
-                        placeholder="Masukkan Deskripsi"
+                        placeholder="Masukkan Nama Kegiatan"
                         value="{{ $data->deskripsi }}" />
                 </div>
 

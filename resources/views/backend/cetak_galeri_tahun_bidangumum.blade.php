@@ -1,10 +1,26 @@
+@php
+    // Jabatan tampil Romawi (nilai di database tetap angka)
+    $jabatanRomawi = function ($j) {
+        $map = [1 => 'I', 2 => 'II', 3 => 'III', 4 => 'IV'];
+        return preg_replace_callback('/\b(\d+)\b/', function ($m) use ($map) {
+            return $map[(int) $m[1]] ?? $m[0];
+        }, (string) $j);
+    };
+@endphp
 <!DOCTYPE html>
 <html>
 
 <head>
-    <title>Cetak Kegiatan Tahunan</title>
+    {{-- PERBAIKAN CETAK: judul tab/nama file PDF --}}
+    <title>Kegiatan Bidang Umum</title>
 
     <style>
+        /* PERBAIKAN CETAK: margin 0 supaya browser tidak mencetak
+           tanggal, judul halaman, dan alamat URL (header/footer bawaan) */
+        @page {
+            margin: 0;
+        }
+
         body {
             font-family: Arial, sans-serif;
             color: #000;
@@ -18,10 +34,14 @@
             padding: 20px;
         }
 
-        /* =========================
-           HEADER
-        ========================= */
+        /* PERBAIKAN CETAK: jarak tepi kertas diganti padding */
+        @media print {
+            .container {
+                padding: 15mm 12mm;
+            }
+        }
 
+        /* HEADER */
         .header {
             width: 100%;
             margin-bottom: 20px;
@@ -49,10 +69,7 @@
             font-size: 16px;
         }
 
-        /* =========================
-           JUDUL
-        ========================= */
-
+        /* JUDUL */
         .judul {
             text-align: center;
             margin-top: 40px;
@@ -77,30 +94,21 @@
             font-weight: bold;
         }
 
-        /* =========================
-           GARIS
-        ========================= */
-
+        /* GARIS */
         .separator {
             border-top: 2px solid #000;
             margin-top: 20px;
             margin-bottom: 20px;
         }
 
-        /* =========================
-           TANGGAL CETAK
-        ========================= */
-
+        /* TANGGAL CETAK */
         .tanggal-cetak {
             text-align: right;
             font-size: 16px;
             margin-bottom: 20px;
         }
 
-        /* =========================
-           JUDUL BULAN
-        ========================= */
-
+        /* JUDUL BULAN */
         .judul-bulan {
             width: 100%;
             background: #b5b5b5;
@@ -113,10 +121,7 @@
             box-sizing: border-box;
         }
 
-        /* =========================
-           TABEL
-        ========================= */
-
+        /* TABEL */
         table {
             width: 100%;
             border-collapse: collapse;
@@ -126,33 +131,36 @@
         table th {
             background: #d9d9d9;
             border: 1px solid #000;
-            padding: 12px;
-            font-size: 16px;
+            padding: 10px;
+            font-size: 15px;
             text-align: center;
         }
 
         table td {
             border: 1px solid #000;
-            padding: 12px;
-            font-size: 15px;
+            padding: 10px;
+            font-size: 14px;
             vertical-align: top;
+        }
+
+        table tr {
+            page-break-inside: avoid;
         }
 
         .center {
             text-align: center;
         }
 
-        .kosong {
-            text-align: center;
-            padding: 10px;
-            margin-bottom: 20px;
-            font-style: italic;
+        .foto-cetak {
+            width: 100%;
+            max-width: 140px;
+            height: 100px;
+            object-fit: cover;
+            display: block;
+            margin: auto;
         }
 
-        /* =========================
-           TTD
-        ========================= */
-
+        /* TTD */
         .ttd-wrapper {
             width: 100%;
             margin-top: 70px;
@@ -179,10 +187,7 @@
 
     <div class="container">
 
-        {{-- =========================
-         HEADER
-    ========================== --}}
-
+        {{-- HEADER --}}
         <div class="header">
 
             <div class="logo-wrapper">
@@ -193,37 +198,17 @@
                     alt="Logo PKK">
 
                 <div class="instansi">
-
-                    <h2>
-                        Pemberdayaan Kesejahteraan Keluarga
-                    </h2>
-
-                    <p>
-                        Kab. Nganjuk, Jawa Timur
-                    </p>
-
+                    <h2>Pemberdayaan Kesejahteraan Keluarga</h2>
+                    <p>Kab. Nganjuk, Jawa Timur</p>
                 </div>
 
             </div>
 
             <div class="judul">
-
-                <h1>
-                    REKAPITULASI
-                </h1>
-
-                <h2>
-                    JADWAL KEGIATAN TIM PENGGERAK PKK
-                </h2>
-
-                <h3>
-                    KABUPATEN NGANJUK
-                </h3>
-
-                <h3>
-                    TAHUN {{ $tanggal2 }}
-                </h3>
-
+                <h1>REKAPITULASI</h1>
+                <h2>JADWAL KEGIATAN TIM PENGGERAK PKK</h2>
+                <h3>KABUPATEN NGANJUK</h3>
+                <h3>TAHUN {{ $tanggal2 }}</h3>
             </div>
 
         </div>
@@ -232,16 +217,11 @@
 
         {{-- TANGGAL CETAK --}}
         <div class="tanggal-cetak">
-
             Tanggal Cetak :
             {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}
-
         </div>
 
-        {{-- =========================
-         ARRAY BULAN
-    ========================== --}}
-
+        {{-- ARRAY BULAN --}}
         @php
 
         $bulanData = [
@@ -261,16 +241,11 @@
 
         @endphp
 
-        {{-- =========================
-         LOOP BULAN
-    ========================== --}}
-
+        {{-- LOOP BULAN --}}
         @foreach($bulanData as $namaBulan => $dataBulan)
 
         <div class="judul-bulan">
-
             Bulan {{ $namaBulan }}
-
         </div>
 
         <table>
@@ -278,21 +253,17 @@
             <thead>
 
                 <tr>
-
                     <th rowspan="2" width="4%">NO</th>
-                    <th rowspan="2" width="16%">NAMA</th>
+                    <th rowspan="2" width="17%">NAMA</th>
                     <th rowspan="2" width="12%">JABATAN</th>
                     <th colspan="3">KEGIATAN</th>
-                    <th rowspan="2" width="16%">TANDA TANGAN</th>
-
+                    <th rowspan="2" width="16%">FOTO KEGIATAN</th>
                 </tr>
 
                 <tr>
-
-                    <th width="12%">TANGGAL</th>
+                    <th width="11%">TANGGAL</th>
                     <th width="16%">TEMPAT</th>
                     <th width="24%">URAIAN</th>
-
                 </tr>
 
             </thead>
@@ -307,11 +278,7 @@
 
                 <tr>
 
-                    <td class="center">
-
-                        {{ $no++ }}
-
-                    </td>
+                    <td class="center">{{ $no++ }}</td>
 
                     <td>
                         @php
@@ -326,40 +293,33 @@
                         @endif
                     </td>
 
-                    <td>{{ $tampil->jabatan }}</td>
+                    <td>{{ $tampil->jabatan ? $jabatanRomawi($tampil->jabatan) : '-' }}</td>
 
                     <td class="center">
-
-                        {{ \Carbon\Carbon::parse($tampil->tanggal)->isoFormat('D MMMM Y') }}
-
+                        {{ \Carbon\Carbon::parse($tampil->tanggal ?: $tampil->created_at)->isoFormat('D MMMM Y') }}
                     </td>
 
-                    <td>
+                    <td>{{ $tampil->lokasi ?? '-' }}</td>
 
-                        {{ $tampil->lokasi ?? '-' }}
+                    <td>{{ $tampil->deskripsi }}</td>
 
+                    <td class="center">
+                        @if($tampil->gambar)
+                            <img
+                                class="foto-cetak"
+                                src="{{ asset('storage/gallery/' . $tampil->gambar) }}"
+                                alt="Foto Kegiatan">
+                        @else
+                            -
+                        @endif
                     </td>
-
-                    <td>
-
-                        {{ $tampil->deskripsi }}
-
-                    </td>
-
-                    <td></td>
 
                 </tr>
 
                 @empty
 
                 <tr>
-
-                    <td colspan="7" class="center">
-
-                        Tidak ada data pada bulan ini.
-
-                    </td>
-
+                    <td colspan="7" class="center">Tidak ada data pada bulan ini.</td>
                 </tr>
 
                 @endforelse
@@ -370,10 +330,7 @@
 
         @endforeach
 
-        {{-- =========================
-         TANDA TANGAN
-    ========================== --}}
-
+        {{-- TANDA TANGAN --}}
         <div class="ttd-wrapper">
 
             <div class="ttd">
@@ -381,28 +338,18 @@
                 @forelse($ketua as $ketuaa)
 
                 <div>
-
                     Nganjuk,
                     {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}
-
                 </div>
 
-                <div>
-                    TP PKK Kabupaten Nganjuk
-                </div>
+                <div>TP PKK Kabupaten Nganjuk</div>
 
-                <div>
-                    {{ $ketuaa->pokja }}
-                </div>
+                <div>{{ $ketuaa->pokja }}</div>
 
-                <div>
-                    {{ $ketuaa->jabatan }}
-                </div>
+                <div>{{ $ketuaa->jabatan }}</div>
 
                 <div class="nama-ttd">
-
                     {{ $ketuaa->nama_terang }}
-
                 </div>
 
                 @empty
@@ -419,9 +366,7 @@
 
     <script>
         window.onload = function() {
-
             window.print();
-
         }
     </script>
 

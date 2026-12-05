@@ -128,7 +128,7 @@
             <p class="mb-2" style="font-size:12px; color:#475569;">Data akan diekspor ke dalam tab di Google Sheets berikut:</p>
             {{-- [PERUBAHAN 2026-10-09] Mengambil URL Spreadsheet dari config services; URL hardcode dinonaktifkan --}}
             {{-- <a href="https://docs.google.com/spreadsheets/d/1icxYCki722NJEAdQEKUCqFbrQaLQGahoYUazoHW4PAU/edit?usp=sharing" target="_blank" class="btn btn-sm btn-light text-primary" style="font-size:12px; font-weight:600; border: 1px solid #cce3fd;"> --}}
-            <a id="linkSheetPokja2" href="{{ config('services.sheets.spreadsheet_url') ?: '#' }}" target="_blank" class="btn btn-sm btn-light text-primary" style="font-size:12px; font-weight:600; border: 1px solid #cce3fd;">
+            <a id="linkSheetPokja2" href="{{ config('services.pokja2.spreadsheet_url') ?: '#' }}" target="_blank" class="btn btn-sm btn-light text-primary" style="font-size:12px; font-weight:600; border: 1px solid #cce3fd;">
               <i class="bi bi-box-arrow-up-right"></i> Buka Spreadsheet Pokja 2
             </a>
           </div>
@@ -144,11 +144,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-  // [PERUBAHAN 2026-10-09] Mengambil URL Apps Script dan Spreadsheet dari config services; URL hardcode dinonaktifkan
-  // const APPS_SCRIPT_URL_POKJA2 = "https://script.google.com/macros/s/AKfycby79VqaZVq-vQVI5ItFvJK6nS_qj3mzzCLcVx4YyOD8wgFWgzGFBZaGZi0-sjhFIzuFrw/exec"; 
-  const APPS_SCRIPT_URL_POKJA2 = "{{ config('services.sheets.script_url') }}";
+  // [PERUBAHAN 2026-11-29] URL Apps Script tidak dikirim ke browser; ekspor lewat Laravel.
   // const SHEET_HREF = "https://docs.google.com/spreadsheets/d/1icxYCki722NJEAdQEKUCqFbrQaLQGahoYUazoHW4PAU/edit?usp=sharing";
-  const SHEET_HREF = "{{ config('services.sheets.spreadsheet_url') }}";
+  const SHEET_HREF = "{{ config('services.pokja2.spreadsheet_url') }}";
 
   // [PERUBAHAN 2026-10-09] Fungsi navigasi langsung ke tab Google Sheets Pokja 2
   function updateLinkPokja2() {
@@ -213,20 +211,6 @@
          return;
       }
 
-      // [PERUBAHAN 2026-10-09] Validasi URL Apps Script dari .env; kode lama dinonaktifkan
-      // if(APPS_SCRIPT_URL_POKJA2 === "TARUH_LINK_APPS_SCRIPT_DISINI") {
-      //     Swal.fire('URL Belum Diatur!', 'Komandan, kamu belum menaruh URL Google Script di file Blade.', 'error');
-      //     return;
-      // }
-      if (!APPS_SCRIPT_URL_POKJA2 || APPS_SCRIPT_URL_POKJA2.trim() === '') {
-        Swal.fire({
-          icon: 'warning',
-          title: 'URL Belum Diatur!',
-          text: 'URL Google Sheets belum diatur di .env'
-        });
-        return;
-      }
-
       const confirmExport = await Swal.fire({
         title: 'Mulai Ekspor?',
         html: `Data akan ditimpa/diperbarui ke dalam <b>Google Sheets Pokja 2</b>.<br><br>
@@ -245,69 +229,63 @@
       Swal.fire({ title: 'Mengekspor data...', text: 'Sedang mengambil data dari Database...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
 
       try {
-        const urlTarget = `{{ route('pokja2.exportJson') }}?bulan=${bulan}&tahun=${tahun}&bidang=${bidang}`;
-        const dbResponse = await fetch(urlTarget);
-        
-        if (!dbResponse.ok) {
-            const textError = await dbResponse.text();
-            let realErrorMsg = `Status HTTP: ${dbResponse.status}`;
-            try {
-                const jsonError = JSON.parse(textError);
-                if(jsonError.message) realErrorMsg = jsonError.message;
-            } catch(e) {
-                realErrorMsg = `Laravel Error 500. Pastikan nama tabel Pokja 2 di database sudah benar.`;
-            }
-            throw new Error(realErrorMsg);
-        }
-        
-        const dbResult = await dbResponse.json();
-        
-        if (!dbResult.data || dbResult.data.length === 0) {
-          Swal.fire('Data Kosong', 'Tidak ada laporan yang Disetujui pada periode tersebut.', 'info');
-          btn.disabled = false; btnText.textContent = 'Export'; return;
-        }
+        Swal.update({ text: 'Mengirim data laporan ke Google Sheets...' });
 
-        // [PERUBAHAN 2026-10-09] Lengkapi metadata identitas pokja dan periode
-        dbResult.pokja = 'POKJA 2';
-        dbResult.bulan = bulan;
-        dbResult.tahun = tahun;
-
-        Swal.update({ text: `Ditemukan ${dbResult.data.length} baris data. Mengirim ke Google Sheets...` });
-
-        const googleResponse = await fetch(APPS_SCRIPT_URL_POKJA2, {
-          method: 'POST', redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(dbResult)
+        const googleResponse = await fetch("{{ route('pokja2.sheets.export') }}", {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': formData.get('_token')
+          },
+          body: JSON.stringify({ bulan: bulan || null, tahun: tahun, bidang: bidang })
         });
-        
+
         const textResult = await googleResponse.text();
-        
+
         try {
             const result = JSON.parse(textResult);
-            if (result.status === "success") {
-              const directTabUrl = result.tab_url || SHEET_HREF;
-              if (result.tab_url) {
-                try {
-                  localStorage.setItem('sheet_tab_pokja2_' + bidang, result.tab_url);
-                  localStorage.setItem('sheet_tab_pokja2', result.tab_url);
-                  const el = document.getElementById("linkSheetPokja2");
-                  if (el) el.href = result.tab_url;
-                } catch(e) {}
-              }
-              Swal.fire({
-                icon: 'success',
-                title: 'Berhasil!',
-                html: `✅ ${result.message}<br><br><a href="${directTabUrl}" target="_blank" class="btn btn-sm btn-primary text-white" style="font-weight:600;"><i class="bi bi-box-arrow-up-right"></i> Buka Langsung Tab Laporan</a>`,
-                confirmButtonText: 'Tutup'
-              }).then(() => {
-                form.reset();
-                document.getElementById("infoLinkSheet").style.display = "none";
-                bootstrap.Modal.getInstance(document.getElementById('modalLaporanPokja2'))?.hide();
-              });
-            } else { throw new Error(result.message); }
+
+            if (result.status === 'empty') {
+              Swal.fire('Data Kosong', result.message || 'Tidak ada laporan pada periode tersebut.', 'info');
+              return;
+            }
+
+            if (result.status !== "success") {
+              throw new Error(result.message || 'Ekspor gagal. Coba lagi.');
+            }
+
+            const directTabUrl = result.file_url || result.tab_url || SHEET_HREF;
+            try {
+              localStorage.setItem('sheet_tab_pokja2_' + bidang, directTabUrl);
+              localStorage.setItem('sheet_tab_pokja2', directTabUrl);
+              const el = document.getElementById("linkSheetPokja2");
+              if (el) el.href = directTabUrl;
+            } catch(e) {}
+
+            const summary = (result.results || [])
+              .map(item => `${item.tab}: ${item.count} laporan`)
+              .join(' | ');
+            const successMessage = result.message || (summary
+              ? 'Data berhasil diekspor. ' + summary
+              : 'Data berhasil diekspor ke Google Sheets.');
+
+            Swal.fire({
+              icon: 'success',
+              title: 'Berhasil!',
+              html: `✅ ${successMessage}<br><br><a href="${directTabUrl}" target="_blank" class="btn btn-sm btn-primary text-white" style="font-weight:600;"><i class="bi bi-box-arrow-up-right"></i> Buka Spreadsheet Pokja 2</a>`,
+              confirmButtonText: 'Tutup'
+            }).then(() => {
+              form.reset();
+              document.getElementById("infoLinkSheet").style.display = "none";
+              bootstrap.Modal.getInstance(document.getElementById('modalLaporanPokja2'))?.hide();
+            });
         } catch(e) {
-            let debugHTML = textResult.substring(0, 150).replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            throw new Error(`Google Apps Script Error. Pastikan Deploy as Web App di-set ke 'Anyone'.<br><br><small style="color:red;">${debugHTML}...</small>`);
+            if (e instanceof SyntaxError) {
+              let debugHTML = textResult.substring(0, 150).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+              throw new Error(`Respons Google Apps Script tidak dapat dibaca.<br><br><small style="color:red;">${debugHTML}...</small>`);
+            }
+            throw e;
         }
 
       } catch (error) {

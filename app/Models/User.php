@@ -28,4 +28,83 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    /**
+     * Normalisasi nomor telepon ke format WhatsApp internasional (628...).
+     */
+    public static function normalizeWhatsAppNumber($rawNumber): string
+    {
+        $digits = preg_replace('/\D/', '', (string) $rawNumber);
+
+        if ($digits === '') {
+            return '';
+        }
+
+        if (str_starts_with($digits, '0')) {
+            return '62' . substr($digits, 1);
+        }
+
+        // Kolom nomer_telepon bertipe bigint sehingga angka 0 di depan bisa terpotong (mis. 82142568403)
+        if (str_starts_with($digits, '8')) {
+            return '62' . $digits;
+        }
+
+        if (!str_starts_with($digits, '62')) {
+            return '62' . $digits;
+        }
+
+        return $digits;
+    }
+
+    /**
+     * Ambil data akun Admin utama beserta nomor WhatsApp aktifnya.
+     */
+    public static function getPrimaryAdminContact(): array
+    {
+        $envPhone = env('ADMIN_WHATSAPP_NUMBER');
+        $adminName = 'Admin E-PKK Kabupaten Nganjuk';
+
+        // Nomor resmi admin, disamakan dengan aplikasi mobile.
+        $officialNumber = '6285732425272';
+
+        foreach ([$envPhone, $officialNumber] as $candidate) {
+            if (empty($candidate)) {
+                continue;
+            }
+
+            $normalized = self::normalizeWhatsAppNumber($candidate);
+            if (strlen($normalized) >= 10) {
+                return [
+                    'phone_number' => $normalized,
+                    'display_number' => '0' . substr($normalized, 2),
+                    'name' => $adminName,
+                ];
+            }
+        }
+
+        return [
+            'phone_number' => $officialNumber,
+            'display_number' => '0' . substr($officialNumber, 2),
+            'name' => $adminName,
+        ];
+    }
+
+    /**
+     * Ambil nomor WhatsApp admin format 628...
+     */
+    public static function getAdminWhatsAppNumber(): string
+    {
+        return self::getPrimaryAdminContact()['phone_number'];
+    }
+
+    /**
+     * Bangun tautan WhatsApp admin (wa.me) beserta pesan opsional.
+     */
+    public static function getAdminWhatsAppUrl(?string $message = null): string
+    {
+        $number = self::getAdminWhatsAppNumber();
+        $defaultMessage = $message ?? 'Halo Admin E-PKK Kabupaten Nganjuk, saya lupa kata sandi akun saya. Mohon bantuan untuk reset kata sandi.';
+
+        return 'https://wa.me/' . $number . '?text=' . rawurlencode($defaultMessage);
+    }
 }

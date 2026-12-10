@@ -88,6 +88,7 @@ require __DIR__ . '/auth.php';
 |--------------------------------------------------------------------------
 | Semua route di dalam blok ini dilindungi dengan aman.
 */
+// FILE 1/8 - semua rute di grup ini wajib login.
 Route::middleware(['auth:web,pengguna', 'prevent-back-history'])->group(function () {
 
     // =========================================================================
@@ -105,6 +106,7 @@ Route::middleware(['auth:web,pengguna', 'prevent-back-history'])->group(function
     // === DASHBOARD ===
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    // /peringkat -> index() -> view backend.peringkat. Nama 'peringkat' dipakai sidebar.
     // === PERINGKAT DESA & KECAMATAN ===
     Route::get('/peringkat', [App\Http\Controllers\backend\PeringkatController::class, 'index'])->name('peringkat');
 

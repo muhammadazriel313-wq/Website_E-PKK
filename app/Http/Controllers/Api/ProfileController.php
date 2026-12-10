@@ -95,12 +95,14 @@ class ProfileController extends Controller
 
     // [PERUBAHAN 08-10-2026] UNGGAH / PERBARUI FOTO PROFIL
     
+    // FILE 8/8 - getPhoto(): melayani foto profil, dipakai peringkat untuk foto desa/kecamatan.
     // [PERUBAHAN 08-10-2026] Mengambil file foto profil dengan header CORS agar dapat dimuat di browser Chrome maupun emulator
     public function getPhoto($filename)
     {
         $filename = basename($filename);
         $path = public_path('storage/profile/' . $filename);
 
+        // Foto tidak ada -> 404 (web pakai huruf awal, mobile ikon rumah).
         if (!File::exists($path)) {
             return response()->json([
                 'statusCode' => 404,

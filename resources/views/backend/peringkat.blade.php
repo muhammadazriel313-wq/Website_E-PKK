@@ -1,7 +1,9 @@
+{{-- FILE 3/8 - TAMPILAN + JavaScript. Halaman dibuka kosong, JavaScript memanggil API lalu menggambar daftar. --}}
 @extends('backend.layouts.template')
 
 @section('content1')
 
+{{-- CSS di bawah: warna, baris peringkat (emas/perak/perunggu), kalender, tampilan HP. --}}
 @verbatim
 <style>
   .pk { --pk-blue:#016AA3; --pk-blue-dark:#014d77; --pk-blue-soft:#e6f2f9; --pk-ink:#1e293b; --pk-muted:#64748b; --pk-line:#e2e8f0; --pk-bg:#f8fafc;
@@ -83,6 +85,7 @@
 </style>
 @endverbatim
 
+{{-- HTML: kerangka kosong. Blade hanya menaruh alamat API di data-desa dan data-kecamatan. --}}
 <main id="main" class="main">
   <section class="section">
     <div class="pk" id="pk"
@@ -95,11 +98,13 @@
       </div>
 
       <div class="pk-bar">
+        {{-- Tombol Desa | Kecamatan. --}}
         <div class="pk-seg" role="tablist" aria-label="Jenis peringkat">
           <button type="button" role="tab" data-jenis="desa" aria-selected="true">Desa</button>
           <button type="button" role="tab" data-jenis="kecamatan" aria-selected="false">Kecamatan</button>
         </div>
 
+        {{-- Chip periode. data-periode = kode yang dikirim ke API. --}}
         <div class="pk-chips" id="pkChips">
           <button type="button" class="pk-chip" data-periode="bulan_ini" aria-pressed="false">Bulan ini</button>
           <button type="button" class="pk-chip" data-periode="bulan_lalu" aria-pressed="false">Bulan lalu</button>
@@ -128,6 +133,7 @@
         </div>
       </div>
 
+      {{-- Info periode, kotak cari, dan tempat daftar digambar (#pkList). --}}
       <div class="pk-meta">
         <div class="pk-per" id="pkPer">Memuat peringkat...</div>
         <input type="search" class="pk-search" id="pkSearch" placeholder="Cari nama desa atau kecamatan" aria-label="Cari">
@@ -139,6 +145,7 @@
   </section>
 </main>
 
+{{-- JavaScript halaman. --}}
 @push('scripts')
 @verbatim
 <script>
@@ -149,6 +156,7 @@
   var BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   var BULAN_S = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 
+  // [1] state = ingatan halaman: jenis, periode, hasil (items), nomor permintaan (req).
   var state = { jenis: 'desa', periode: DEFAULT_PERIODE, mulai: null, akhir: null, items: [], meta: null, req: 0 };
 
   // ---------- util ----------
@@ -166,6 +174,7 @@
   var today = new Date(), TODAY = iso(today.getFullYear(), today.getMonth(), today.getDate());
 
   // ---------- ambil data ----------
+  // [2] buildUrl(): susun alamat API, mis. /api/ranking/desa?periode=tahun_ini.
   function buildUrl() {
     var q = new URLSearchParams();
     if (state.periode === 'custom') { q.set('periode', 'custom'); q.set('mulai', state.mulai); q.set('akhir', state.akhir); }
@@ -173,7 +182,9 @@
     return API[state.jenis] + '?' + q.toString();
   }
 
+  // [3] load(): panggil API dengan fetch, simpan ke state.items, lalu render().
   function load() {
+    // Nomor permintaan: jawaban lama dibuang kalau sudah ada yang baru.
     var my = ++state.req;
     renderControls();
     document.getElementById('pkPer').textContent = 'Memuat peringkat...';
@@ -214,6 +225,7 @@
   }
 
   // ---------- tampilan daftar ----------
+  // [4] render(): gambar daftar dari state.items. Kotak cari hanya menyaring di browser.
   function render() {
     var m = state.meta, p = m.periode;
     var unit = state.jenis === 'desa' ? 'desa' : 'kecamatan';
@@ -244,6 +256,7 @@
     list.appendChild(frag);
   }
 
+  // row(): satu baris = nomor, foto (atau huruf awal), nama, bar poin, angka poin.
   function row(it, max) {
     var r = el('div', 'pk-row' + (it.rank <= 3 && it.poin > 0 ? ' r' + it.rank : '') + (it.poin === 0 ? ' zero' : ''));
     r.appendChild(el('div', 'pk-rank', it.rank));
@@ -271,6 +284,7 @@
   }
 
   // ---------- kontrol ----------
+  // [5] Kontrol: tandai tombol aktif; klik tombol/periode mengubah state lalu load() lagi.
   function renderControls() {
     document.querySelectorAll('.pk-seg button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.jenis === state.jenis); });
     document.querySelectorAll('.pk-chip[data-periode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.periode === state.periode); });
@@ -283,6 +297,7 @@
   document.querySelectorAll('.pk-chip[data-periode]').forEach(function (b) { b.addEventListener('click', function () { state.periode = b.dataset.periode; closePop(); load(); }); });
   document.getElementById('pkSearch').addEventListener('input', function () { if (state.meta) render(); });
 
+  // [6] Kalender buatan sendiri untuk periode custom.
   // ---------- kalender rentang tanggal ----------
   var pop = document.getElementById('pkPop'), body = document.getElementById('pkBody');
   var cal = { y: today.getFullYear(), m: today.getMonth(), a: null, b: null, mode: 'days', yearView: today.getFullYear() };
@@ -382,6 +397,7 @@
     });
   }
 
+  // [7] Mulai: baca ?jenis & ?periode dari URL, lalu load() pertama kali.
   // ---------- mulai ----------
   var qs = new URLSearchParams(location.search);
   if (qs.get('jenis') === 'kecamatan') state.jenis = 'kecamatan';

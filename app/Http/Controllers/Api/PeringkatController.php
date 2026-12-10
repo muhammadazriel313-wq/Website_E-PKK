@@ -1,5 +1,7 @@
 <?php
 
+// FILE 7/8 - OTAK peringkat: menghitung poin lalu membalas JSON.
+// Dipakai website dan mobile, jadi aturan poin cukup ditulis di sini.
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
@@ -21,14 +23,17 @@ use Illuminate\Support\Facades\Schema;
  */
 class PeringkatController extends Controller
 {
+    // [1] ATURAN: hanya status 'disetujui2' (ACC akhir kabupaten) yang dihitung 1 poin.
     private const STATUS_FINAL = 'disetujui2';
 
+    // Pengecualian: galeri memakai status 'upload2'.
     // Tabel yang status persetujuan akhirnya bukan 'disetujui2'.
     private const STATUS_KHUSUS = [
         'galerys' => 'upload2',
     ];
 
     // Semua tabel yang jadi sumber poin (laporan mobile + galeri kegiatan).
+    // 19 tabel sumber poin. Ada jenis laporan baru? Tambah di sini.
     private const TABEL_LAPORAN = [
         'laporan_kader_pokja1',
         'laporan_gotong_royong',
@@ -51,6 +56,7 @@ class PeringkatController extends Controller
         'galerys',
     ];
 
+    // [2] PINTU MASUK: desa() dan kecamatan() sama-sama memanggil buat().
     // GET /api/ranking/desa?periode=bulan_ini&limit=3&id=<id user mobile>
     public function desa(Request $request)
     {
@@ -63,19 +69,23 @@ class PeringkatController extends Controller
         return $this->buat($request, 'kecamatan');
     }
 
+    // [3] buat() = FUNGSI UTAMA: periode -> hitung poin -> semua desa -> urutkan -> JSON.
     private function buat(Request $request, string $jenis)
     {
         try {
+            // Ubah kode periode jadi tanggal. Kode salah -> error 400.
             $periode = $this->tentukanPeriode($request);
             if (isset($periode['error'])) {
                 return $this->gagal(400, $periode['error']);
             }
 
+            // Desa = akun id_role 1 per id_village. Kecamatan = id_role 2 per id_subdistrict.
             $role   = $jenis === 'desa' ? 1 : 2;
             $kolom  = $jenis === 'desa' ? 'id_village' : 'id_subdistrict';
             $mulai  = $periode['mulai']->format('Y-m-d H:i:s');
             $akhir  = $periode['akhir']->format('Y-m-d H:i:s');
 
+            // Hitung poin: gabungan laporan final -> JOIN pengirim -> GROUP BY desa. COUNT(*) = poin.
             // Poin per desa / kecamatan
             $agg = DB::query()
                 ->fromSub($this->laporanDisetujui($mulai, $akhir), 'r')
@@ -84,6 +94,7 @@ class PeringkatController extends Controller
                 ->groupBy("u.$kolom")
                 ->selectRaw("u.$kolom as kunci, COUNT(*) as poin, MAX(r.created_at) as terakhir");
 
+            // LEFT JOIN dari daftar SEMUA desa, jadi yang belum punya laporan tetap tampil (poin 0).
             if ($jenis === 'desa') {
                 $baris = DB::table('village as v')
                     ->join('subdistrict as s', 's.id', '=', 'v.id_subdistrict')
@@ -97,6 +108,7 @@ class PeringkatController extends Controller
                 $namaUrut = 's.name';
             }
 
+            // URUTAN: poin terbesar, lalu upload terakhir paling awal, lalu nama A-Z.
             $baris = $baris
                 ->orderByDesc('poin')
                 ->orderByRaw('a.terakhir IS NULL')
@@ -104,6 +116,7 @@ class PeringkatController extends Controller
                 ->orderBy($namaUrut)
                 ->get();
 
+            // Lengkapi tiap baris: foto, rank (urutan + 1), nama, poin.
             $foto = $this->ambilFoto($request, $role, $kolom, $mulai, $akhir);
             $meKunci = $this->kunciAkunSaya($request, $role, $kolom);
 
@@ -125,12 +138,14 @@ class PeringkatController extends Controller
                 $items[] = $item;
             }
 
+            // limit (mis. 3 dari beranda mobile) memotong daftar.
             $total = count($items);
             $limit = (int) $request->query('limit', 0);
             if ($limit > 0) {
                 $items = array_slice($items, 0, min($limit, 500));
             }
 
+            // Balasan sukses: data.items dibaca website dan mobile.
             return response()->json([
                 'statusCode' => 200,
                 'message'    => 'Berhasil mengambil peringkat ' . $jenis,
@@ -152,12 +167,15 @@ class PeringkatController extends Controller
         }
     }
 
+    // [4] laporanDisetujui(): menempel 19 tabel (UNION ALL) berisi id_user + created_at
+    // laporan berstatus final dalam periode. Tanggal yang dipakai created_at (tanggal dibuat).
     // Gabungan (UNION ALL) semua laporan dan galeri yang sudah ACC akhir pada rentang tanggal.
     private function laporanDisetujui(string $mulai, string $akhir)
     {
         $union = null;
         foreach (self::TABEL_LAPORAN as $tabel) {
             // Lewati tabel yang belum punya kolom yang dibutuhkan
+            // Lewati tabel yang kolomnya belum lengkap agar peringkat tidak rusak.
             if (!Schema::hasColumns($tabel, ['id_user', 'status', 'created_at'])) {
                 continue;
             }
@@ -171,6 +189,7 @@ class PeringkatController extends Controller
         return $union;
     }
 
+    // [5] ambilFoto(): foto akun dengan laporan terbanyak, cadangan akun pertama yang punya foto.
     // Foto profil per desa/kecamatan: akun dengan laporan terbanyak di periode itu,
     // kalau belum ada laporan, pakai akun pertama yang punya foto.
     private function ambilFoto(Request $request, int $role, string $kolom, string $mulai, string $akhir): array
@@ -207,6 +226,7 @@ class PeringkatController extends Controller
         return $hasil;
     }
 
+    // [6] kunciAkunSaya(): fitur cadangan penanda 'Anda' (is_me), belum dipakai web/mobile.
     // Untuk penanda "Anda": desa/kecamatan milik akun yang login (kalau jenis akunnya cocok).
     private function kunciAkunSaya(Request $request, int $role, string $kolom): ?int
     {
@@ -221,6 +241,7 @@ class PeringkatController extends Controller
         return (int) $u->{$kolom};
     }
 
+    // [7] tentukanPeriode(): kode periode -> tanggal mulai-akhir (zona Asia/Jakarta).
     private function tentukanPeriode(Request $request): array
     {
         $kode = $request->query('periode', 'bulan_ini');
@@ -258,6 +279,7 @@ class PeringkatController extends Controller
         return ['kode' => $kode, 'label' => $label, 'mulai' => $mulai, 'akhir' => $akhir];
     }
 
+    // [8] gagal(): format balasan error yang seragam.
     private function gagal(int $kode, string $pesan, ?string $detail = null)
     {
         return response()->json([

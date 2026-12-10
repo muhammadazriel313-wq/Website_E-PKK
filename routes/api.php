@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AnnouncementController;
+// FILE 5/8 - controller yang menghitung peringkat.
 use App\Http\Controllers\Api\PeringkatController;
 use App\Http\Controllers\Api\Pokja1ExportApiController;
 use Illuminate\Support\Facades\Route;
@@ -58,6 +59,7 @@ Route::post('/profile/update', [ProfileController::class, 'updateProfile']);
 // [PERUBAHAN 08-10-2026] Endpoint unggah foto profil
 Route::post('/profile/photo', [ProfileController::class, 'updatePhoto']);
 // [PERUBAHAN 08-10-2026] Endpoint ambil berkas foto profil dengan header CORS agar tampil di Chrome dan Emulator
+// Alamat foto yang dibuat ambilFoto() (file 8).
 Route::get('/profile/photo/{filename}', [ProfileController::class, 'getPhoto']);
 // [PERUBAHAN 08-10-2026] Endpoint hapus foto profil
 Route::post('/profile/photo/delete', [ProfileController::class, 'deletePhoto']);
@@ -105,6 +107,7 @@ Route::post('/report/posyandu', [ ReportController::class, 'insertPosyandu']);
 Route::post('/report/kegiatan-pokja4', [ ReportController::class, 'insertKegiatanPokja4']);
 
 
+// API PERINGKAT: /api/ranking/desa dan /api/ranking/kecamatan (awalan api dari file 6). Dipakai website dan mobile.
 // PERINGKAT (fitur baru)
 // contoh: /api/ranking/desa?periode=bulan_ini&limit=3&id=13
 // periode: bulan_ini | bulan_lalu | tahun_ini | tahun_lalu | custom (+ mulai & akhir, format YYYY-MM-DD)
